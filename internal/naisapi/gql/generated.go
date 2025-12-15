@@ -323,6 +323,29 @@ func (v *DeleteValkeyResponse) GetDeleteValkey() DeleteValkeyDeleteValkeyDeleteV
 	return v.DeleteValkey
 }
 
+// Possible states of a deployment status.
+type DeploymentStatusState string
+
+const (
+	DeploymentStatusStateSuccess    DeploymentStatusState = "SUCCESS"
+	DeploymentStatusStateError      DeploymentStatusState = "ERROR"
+	DeploymentStatusStateFailure    DeploymentStatusState = "FAILURE"
+	DeploymentStatusStateInactive   DeploymentStatusState = "INACTIVE"
+	DeploymentStatusStateInProgress DeploymentStatusState = "IN_PROGRESS"
+	DeploymentStatusStateQueued     DeploymentStatusState = "QUEUED"
+	DeploymentStatusStatePending    DeploymentStatusState = "PENDING"
+)
+
+var AllDeploymentStatusState = []DeploymentStatusState{
+	DeploymentStatusStateSuccess,
+	DeploymentStatusStateError,
+	DeploymentStatusStateFailure,
+	DeploymentStatusStateInactive,
+	DeploymentStatusStateInProgress,
+	DeploymentStatusStateQueued,
+	DeploymentStatusStatePending,
+}
+
 // EnvironmentsEnvironmentsEnvironmentConnection includes the requested fields of the GraphQL type EnvironmentConnection.
 // The GraphQL type's documentation follows.
 //
@@ -2796,6 +2819,2169 @@ func (v *GetAllValkeysTeamValkeysValkeyConnectionNodesValkeyTeamEnvironmentEnvir
 	return v.Name
 }
 
+// GetApplicationDetailsResponse is returned by GetApplicationDetails on success.
+type GetApplicationDetailsResponse struct {
+	// Get a team by its slug.
+	Team GetApplicationDetailsTeam `json:"team"`
+}
+
+// GetTeam returns GetApplicationDetailsResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsResponse) GetTeam() GetApplicationDetailsTeam { return v.Team }
+
+// GetApplicationDetailsTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetApplicationDetailsTeam struct {
+	// Nais applications owned by the team.
+	Applications GetApplicationDetailsTeamApplicationsApplicationConnection `json:"applications"`
+}
+
+// GetApplications returns GetApplicationDetailsTeam.Applications, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeam) GetApplications() GetApplicationDetailsTeamApplicationsApplicationConnection {
+	return v.Applications
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnection includes the requested fields of the GraphQL type ApplicationConnection.
+// The GraphQL type's documentation follows.
+//
+// Application connection.
+type GetApplicationDetailsTeamApplicationsApplicationConnection struct {
+	// List of nodes.
+	Nodes []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication `json:"nodes"`
+}
+
+// GetNodes returns GetApplicationDetailsTeamApplicationsApplicationConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnection) GetNodes() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication {
+	return v.Nodes
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication includes the requested fields of the GraphQL type Application.
+// The GraphQL type's documentation follows.
+//
+// An application lets you run one or more instances of a container image on the [Nais platform](https://nais.io/).
+//
+// Learn more about how to create and configure your applications in the [Nais documentation](https://docs.nais.io/workloads/application/).
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication struct {
+	// The globally unique ID of the application.
+	Id string `json:"id"`
+	// The name of the application.
+	Name string `json:"name"`
+	// The application state.
+	State ApplicationState `json:"state"`
+	// The team environment for the application.
+	TeamEnvironment GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment `json:"teamEnvironment"`
+	// The container image of the application.
+	Image GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage `json:"image"`
+	// Resources for the application.
+	Resources GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources `json:"resources"`
+	// List of ingresses for the application.
+	Ingresses []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIngressesIngress `json:"ingresses"`
+	// The application manifest.
+	Manifest GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationManifest `json:"manifest"`
+	// The application instances.
+	Instances GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection `json:"instances"`
+	// Issues that affects the workload.
+	Issues GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection `json:"issues"`
+	// List of deployments for the application.
+	Deployments GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnection `json:"deployments"`
+	// Network policies for the application.
+	NetworkPolicy GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy `json:"networkPolicy"`
+	// List of authentication and authorization for the application.
+	AuthIntegrations []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations `json:"-"`
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetId() string {
+	return v.Id
+}
+
+// GetName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetName() string {
+	return v.Name
+}
+
+// GetState returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.State, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetState() ApplicationState {
+	return v.State
+}
+
+// GetTeamEnvironment returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetTeamEnvironment() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetImage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Image, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetImage() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage {
+	return v.Image
+}
+
+// GetResources returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Resources, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetResources() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources {
+	return v.Resources
+}
+
+// GetIngresses returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Ingresses, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetIngresses() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIngressesIngress {
+	return v.Ingresses
+}
+
+// GetManifest returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Manifest, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetManifest() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationManifest {
+	return v.Manifest
+}
+
+// GetInstances returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Instances, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetInstances() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection {
+	return v.Instances
+}
+
+// GetIssues returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Issues, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetIssues() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection {
+	return v.Issues
+}
+
+// GetDeployments returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.Deployments, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetDeployments() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnection {
+	return v.Deployments
+}
+
+// GetNetworkPolicy returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.NetworkPolicy, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetNetworkPolicy() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy {
+	return v.NetworkPolicy
+}
+
+// GetAuthIntegrations returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.AuthIntegrations, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) GetAuthIntegrations() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations {
+	return v.AuthIntegrations
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication
+		AuthIntegrations []json.RawMessage `json:"authIntegrations"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.AuthIntegrations
+		src := firstPass.AuthIntegrations
+		*dst = make(
+			[]GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			if len(src) != 0 && string(src) != "null" {
+				err = __unmarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations(
+					src, dst)
+				if err != nil {
+					return fmt.Errorf(
+						"unable to unmarshal GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.AuthIntegrations: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication struct {
+	Id string `json:"id"`
+
+	Name string `json:"name"`
+
+	State ApplicationState `json:"state"`
+
+	TeamEnvironment GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment `json:"teamEnvironment"`
+
+	Image GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage `json:"image"`
+
+	Resources GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources `json:"resources"`
+
+	Ingresses []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIngressesIngress `json:"ingresses"`
+
+	Manifest GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationManifest `json:"manifest"`
+
+	Instances GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection `json:"instances"`
+
+	Issues GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection `json:"issues"`
+
+	Deployments GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnection `json:"deployments"`
+
+	NetworkPolicy GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy `json:"networkPolicy"`
+
+	AuthIntegrations []json.RawMessage `json:"authIntegrations"`
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication) __premarshalJSON() (*__premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication, error) {
+	var retval __premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication
+
+	retval.Id = v.Id
+	retval.Name = v.Name
+	retval.State = v.State
+	retval.TeamEnvironment = v.TeamEnvironment
+	retval.Image = v.Image
+	retval.Resources = v.Resources
+	retval.Ingresses = v.Ingresses
+	retval.Manifest = v.Manifest
+	retval.Instances = v.Instances
+	retval.Issues = v.Issues
+	retval.Deployments = v.Deployments
+	retval.NetworkPolicy = v.NetworkPolicy
+	{
+
+		dst := &retval.AuthIntegrations
+		src := v.AuthIntegrations
+		*dst = make(
+			[]json.RawMessage,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			var err error
+			*dst, err = __marshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations(
+				&src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication.AuthIntegrations: %w", err)
+			}
+		}
+	}
+	return &retval, nil
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations includes the requested fields of the GraphQL interface ApplicationAuthIntegrations.
+//
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations is implemented by the following types:
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration
+// The GraphQL type's documentation follows.
+//
+// Authentication integrations for the application.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations interface {
+	implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() string
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations() {
+}
+
+func __unmarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations(b []byte, v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "EntraIDAuthIntegration":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration)
+		return json.Unmarshal(b, *v)
+	case "IDPortenAuthIntegration":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration)
+		return json.Unmarshal(b, *v)
+	case "MaskinportenAuthIntegration":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration)
+		return json.Unmarshal(b, *v)
+	case "TokenXAuthIntegration":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing ApplicationAuthIntegrations.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations(v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration:
+		typename = "EntraIDAuthIntegration"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration:
+		typename = "IDPortenAuthIntegration"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration:
+		typename = "MaskinportenAuthIntegration"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration:
+		typename = "TokenXAuthIntegration"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrations: "%T"`, v)
+	}
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration includes the requested fields of the GraphQL type EntraIDAuthIntegration.
+// The GraphQL type's documentation follows.
+//
+// Entra ID (f.k.a. Azure AD) authentication.
+//
+// Read more: https://docs.nais.io/auth/entra-id/
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration struct {
+	Typename string `json:"__typename"`
+	// The name of the integration.
+	Name string `json:"name"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration) GetTypename() string {
+	return v.Typename
+}
+
+// GetName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsEntraIDAuthIntegration) GetName() string {
+	return v.Name
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration includes the requested fields of the GraphQL type IDPortenAuthIntegration.
+// The GraphQL type's documentation follows.
+//
+// ID-porten authentication.
+//
+// Read more: https://docs.nais.io/auth/idporten/
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration struct {
+	Typename string `json:"__typename"`
+	// The name of the integration.
+	Name string `json:"name"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration) GetTypename() string {
+	return v.Typename
+}
+
+// GetName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsIDPortenAuthIntegration) GetName() string {
+	return v.Name
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration includes the requested fields of the GraphQL type MaskinportenAuthIntegration.
+// The GraphQL type's documentation follows.
+//
+// Maskinporten authentication.
+//
+// Read more: https://docs.nais.io/auth/maskinporten/
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration struct {
+	Typename string `json:"__typename"`
+	// The name of the integration.
+	Name string `json:"name"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration) GetTypename() string {
+	return v.Typename
+}
+
+// GetName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsMaskinportenAuthIntegration) GetName() string {
+	return v.Name
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration includes the requested fields of the GraphQL type TokenXAuthIntegration.
+// The GraphQL type's documentation follows.
+//
+// TokenX authentication.
+//
+// Read more: https://docs.nais.io/auth/tokenx/
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration struct {
+	Typename string `json:"__typename"`
+	// The name of the integration.
+	Name string `json:"name"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration) GetTypename() string {
+	return v.Typename
+}
+
+// GetName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationAuthIntegrationsTokenXAuthIntegration) GetName() string {
+	return v.Name
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnection includes the requested fields of the GraphQL type DeploymentConnection.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnection struct {
+	// List of nodes.
+	Nodes []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment `json:"nodes"`
+}
+
+// GetNodes returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnection) GetNodes() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment {
+	return v.Nodes
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment includes the requested fields of the GraphQL type Deployment.
+// The GraphQL type's documentation follows.
+//
+// Description of a deployment.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment struct {
+	// ID of the deployment.
+	Id string `json:"id"`
+	// Creation timestamp of the deployment.
+	CreatedAt time.Time `json:"createdAt"`
+	// The repository that triggered the deployment.
+	Repository string `json:"repository"`
+	// Username of the actor who initiated the deployment.
+	DeployerUsername string `json:"deployerUsername"`
+	// The git commit SHA that was deployed.
+	CommitSha string `json:"commitSha"`
+	// Statuses of the deployment.
+	Statuses GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection `json:"statuses"`
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment) GetId() string {
+	return v.Id
+}
+
+// GetCreatedAt returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment.CreatedAt, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment) GetCreatedAt() time.Time {
+	return v.CreatedAt
+}
+
+// GetRepository returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment.Repository, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment) GetRepository() string {
+	return v.Repository
+}
+
+// GetDeployerUsername returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment.DeployerUsername, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment) GetDeployerUsername() string {
+	return v.DeployerUsername
+}
+
+// GetCommitSha returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment.CommitSha, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment) GetCommitSha() string {
+	return v.CommitSha
+}
+
+// GetStatuses returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment.Statuses, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment) GetStatuses() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection {
+	return v.Statuses
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection includes the requested fields of the GraphQL type DeploymentStatusConnection.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection struct {
+	// List of nodes.
+	Nodes []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus `json:"nodes"`
+}
+
+// GetNodes returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection) GetNodes() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus {
+	return v.Nodes
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus includes the requested fields of the GraphQL type DeploymentStatus.
+// The GraphQL type's documentation follows.
+//
+// Resource connected to a deployment.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus struct {
+	// State of the deployment.
+	State DeploymentStatusState `json:"state"`
+	// Message describing the deployment status.
+	Message string `json:"message"`
+	// Creation timestamp of the deployment status.
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// GetState returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.State, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetState() DeploymentStatusState {
+	return v.State
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetMessage() string {
+	return v.Message
+}
+
+// GetCreatedAt returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.CreatedAt, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetCreatedAt() time.Time {
+	return v.CreatedAt
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage includes the requested fields of the GraphQL type ContainerImage.
+// The GraphQL type's documentation follows.
+//
+// Container image.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage struct {
+	// Name of the container image.
+	Name string `json:"name"`
+	// Tag of the container image.
+	Tag string `json:"tag"`
+	// Get the summary of the vulnerabilities of the image.
+	VulnerabilitySummary GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary `json:"vulnerabilitySummary"`
+}
+
+// GetName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage) GetName() string {
+	return v.Name
+}
+
+// GetTag returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage.Tag, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage) GetTag() string {
+	return v.Tag
+}
+
+// GetVulnerabilitySummary returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage.VulnerabilitySummary, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage) GetVulnerabilitySummary() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary {
+	return v.VulnerabilitySummary
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary includes the requested fields of the GraphQL type ImageVulnerabilitySummary.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary struct {
+	// Total number of vulnerabilities.
+	Total int `json:"total"`
+	// Number of vulnerabilities with severity CRITICAL.
+	Critical int `json:"critical"`
+	// Number of vulnerabilities with severity HIGH.
+	High int `json:"high"`
+	// Number of vulnerabilities with severity MEDIUM.
+	Medium int `json:"medium"`
+	// Number of vulnerabilities with severity LOW.
+	Low int `json:"low"`
+	// Number of vulnerabilities with severity UNASSIGNED.
+	Unassigned int `json:"unassigned"`
+	// Risk score of the image.
+	RiskScore int `json:"riskScore"`
+}
+
+// GetTotal returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary.Total, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary) GetTotal() int {
+	return v.Total
+}
+
+// GetCritical returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary.Critical, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary) GetCritical() int {
+	return v.Critical
+}
+
+// GetHigh returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary.High, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary) GetHigh() int {
+	return v.High
+}
+
+// GetMedium returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary.Medium, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary) GetMedium() int {
+	return v.Medium
+}
+
+// GetLow returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary.Low, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary) GetLow() int {
+	return v.Low
+}
+
+// GetUnassigned returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary.Unassigned, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary) GetUnassigned() int {
+	return v.Unassigned
+}
+
+// GetRiskScore returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary.RiskScore, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary) GetRiskScore() int {
+	return v.RiskScore
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIngressesIngress includes the requested fields of the GraphQL type Ingress.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIngressesIngress struct {
+	// URL for the ingress.
+	Url string `json:"url"`
+}
+
+// GetUrl returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIngressesIngress.Url, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIngressesIngress) GetUrl() string {
+	return v.Url
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection includes the requested fields of the GraphQL type ApplicationInstanceConnection.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection struct {
+	// List of nodes.
+	Nodes []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance `json:"nodes"`
+}
+
+// GetNodes returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection) GetNodes() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance {
+	return v.Nodes
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance includes the requested fields of the GraphQL type ApplicationInstance.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance struct {
+	Id       string                                                                                                                                         `json:"id"`
+	Name     string                                                                                                                                         `json:"name"`
+	Restarts int                                                                                                                                            `json:"restarts"`
+	Created  time.Time                                                                                                                                      `json:"created"`
+	Status   GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus `json:"status"`
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetId() string {
+	return v.Id
+}
+
+// GetName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetName() string {
+	return v.Name
+}
+
+// GetRestarts returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Restarts, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetRestarts() int {
+	return v.Restarts
+}
+
+// GetCreated returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Created, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetCreated() time.Time {
+	return v.Created
+}
+
+// GetStatus returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Status, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetStatus() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus {
+	return v.Status
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus includes the requested fields of the GraphQL type ApplicationInstanceStatus.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus struct {
+	State   ApplicationInstanceState `json:"state"`
+	Message string                   `json:"message"`
+}
+
+// GetState returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus.State, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus) GetState() ApplicationInstanceState {
+	return v.State
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection includes the requested fields of the GraphQL type IssueConnection.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection struct {
+	// List of nodes.
+	Nodes []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue `json:"-"`
+}
+
+// GetNodes returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection) GetNodes() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue {
+	return v.Nodes
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection
+		Nodes []json.RawMessage `json:"nodes"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Nodes
+		src := firstPass.Nodes
+		*dst = make(
+			[]GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			if len(src) != 0 && string(src) != "null" {
+				err = __unmarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue(
+					src, dst)
+				if err != nil {
+					return fmt.Errorf(
+						"unable to unmarshal GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection.Nodes: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection struct {
+	Nodes []json.RawMessage `json:"nodes"`
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection) __premarshalJSON() (*__premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection, error) {
+	var retval __premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection
+
+	{
+
+		dst := &retval.Nodes
+		src := v.Nodes
+		*dst = make(
+			[]json.RawMessage,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			var err error
+			*dst, err = __marshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue(
+				&src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection.Nodes: %w", err)
+			}
+		}
+	}
+	return &retval, nil
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue includes the requested fields of the GraphQL type DeprecatedIngressIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue includes the requested fields of the GraphQL type DeprecatedRegistryIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue includes the requested fields of the GraphQL type FailedSynchronizationIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue includes the requested fields of the GraphQL type InvalidSpecIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue includes the requested fields of the GraphQL interface Issue.
+//
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue is implemented by the following types:
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue interface {
+	implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() string
+	// GetId returns the interface-field "id" from its implementation.
+	GetId() string
+	// GetSeverity returns the interface-field "severity" from its implementation.
+	GetSeverity() Severity
+	// GetMessage returns the interface-field "message" from its implementation.
+	GetMessage() string
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue() {
+}
+
+func __unmarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue(b []byte, v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "DeprecatedIngressIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue)
+		return json.Unmarshal(b, *v)
+	case "DeprecatedRegistryIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue)
+		return json.Unmarshal(b, *v)
+	case "FailedSynchronizationIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue)
+		return json.Unmarshal(b, *v)
+	case "InvalidSpecIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue)
+		return json.Unmarshal(b, *v)
+	case "LastRunFailedIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue)
+		return json.Unmarshal(b, *v)
+	case "MissingSbomIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue)
+		return json.Unmarshal(b, *v)
+	case "NoRunningInstancesIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue)
+		return json.Unmarshal(b, *v)
+	case "OpenSearchIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue)
+		return json.Unmarshal(b, *v)
+	case "SqlInstanceStateIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue)
+		return json.Unmarshal(b, *v)
+	case "SqlInstanceVersionIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue)
+		return json.Unmarshal(b, *v)
+	case "ValkeyIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue)
+		return json.Unmarshal(b, *v)
+	case "VulnerableImageIssue":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing Issue.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue(v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue:
+		typename = "DeprecatedIngressIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedIngressIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue:
+		typename = "DeprecatedRegistryIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesDeprecatedRegistryIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue:
+		typename = "FailedSynchronizationIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesFailedSynchronizationIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue:
+		typename = "InvalidSpecIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesInvalidSpecIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue:
+		typename = "LastRunFailedIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue:
+		typename = "MissingSbomIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue:
+		typename = "NoRunningInstancesIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue:
+		typename = "OpenSearchIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue:
+		typename = "SqlInstanceStateIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue:
+		typename = "SqlInstanceVersionIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue:
+		typename = "ValkeyIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue:
+		typename = "VulnerableImageIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue: "%T"`, v)
+	}
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue includes the requested fields of the GraphQL type LastRunFailedIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesLastRunFailedIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue includes the requested fields of the GraphQL type MissingSbomIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesMissingSbomIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue includes the requested fields of the GraphQL type NoRunningInstancesIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesNoRunningInstancesIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue includes the requested fields of the GraphQL type OpenSearchIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesOpenSearchIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue includes the requested fields of the GraphQL type SqlInstanceStateIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceStateIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue includes the requested fields of the GraphQL type SqlInstanceVersionIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue includes the requested fields of the GraphQL type ValkeyIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesValkeyIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue includes the requested fields of the GraphQL type VulnerableImageIssue.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesVulnerableImageIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationManifest includes the requested fields of the GraphQL type ApplicationManifest.
+// The GraphQL type's documentation follows.
+//
+// The manifest that describes the application.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationManifest struct {
+	// The manifest content, serialized as a YAML document.
+	Content string `json:"content"`
+}
+
+// GetContent returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationManifest.Content, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationManifest) GetContent() string {
+	return v.Content
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy includes the requested fields of the GraphQL type NetworkPolicy.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy struct {
+	Inbound  GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicy   `json:"inbound"`
+	Outbound GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy `json:"outbound"`
+}
+
+// GetInbound returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy.Inbound, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy) GetInbound() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicy {
+	return v.Inbound
+}
+
+// GetOutbound returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy.Outbound, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicy) GetOutbound() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy {
+	return v.Outbound
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicy includes the requested fields of the GraphQL type InboundNetworkPolicy.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicy struct {
+	Rules []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule `json:"rules"`
+}
+
+// GetRules returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicy.Rules, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicy) GetRules() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule {
+	return v.Rules
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule includes the requested fields of the GraphQL type NetworkPolicyRule.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule struct {
+	TargetWorkloadName string `json:"targetWorkloadName"`
+	TargetTeamSlug     string `json:"targetTeamSlug"`
+	Mutual             bool   `json:"mutual"`
+}
+
+// GetTargetWorkloadName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule.TargetWorkloadName, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule) GetTargetWorkloadName() string {
+	return v.TargetWorkloadName
+}
+
+// GetTargetTeamSlug returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule.TargetTeamSlug, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule) GetTargetTeamSlug() string {
+	return v.TargetTeamSlug
+}
+
+// GetMutual returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule.Mutual, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyInboundInboundNetworkPolicyRulesNetworkPolicyRule) GetMutual() bool {
+	return v.Mutual
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy includes the requested fields of the GraphQL type OutboundNetworkPolicy.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy struct {
+	Rules    []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule              `json:"rules"`
+	External []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget `json:"-"`
+}
+
+// GetRules returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy.Rules, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy) GetRules() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule {
+	return v.Rules
+}
+
+// GetExternal returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy.External, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy) GetExternal() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget {
+	return v.External
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy
+		External []json.RawMessage `json:"external"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.External
+		src := firstPass.External
+		*dst = make(
+			[]GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			if len(src) != 0 && string(src) != "null" {
+				err = __unmarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget(
+					src, dst)
+				if err != nil {
+					return fmt.Errorf(
+						"unable to unmarshal GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy.External: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy struct {
+	Rules []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule `json:"rules"`
+
+	External []json.RawMessage `json:"external"`
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy) __premarshalJSON() (*__premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy, error) {
+	var retval __premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy
+
+	retval.Rules = v.Rules
+	{
+
+		dst := &retval.External
+		src := v.External
+		*dst = make(
+			[]json.RawMessage,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			var err error
+			*dst, err = __marshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget(
+				&src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicy.External: %w", err)
+			}
+		}
+	}
+	return &retval, nil
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost includes the requested fields of the GraphQL type ExternalNetworkPolicyHost.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost struct {
+	Typename string `json:"__typename"`
+	Target   string `json:"target"`
+	Ports    []int  `json:"ports"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost) GetTypename() string {
+	return v.Typename
+}
+
+// GetTarget returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost.Target, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost) GetTarget() string {
+	return v.Target
+}
+
+// GetPorts returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost.Ports, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost) GetPorts() []int {
+	return v.Ports
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4 includes the requested fields of the GraphQL type ExternalNetworkPolicyIpv4.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4 struct {
+	Typename string `json:"__typename"`
+	Target   string `json:"target"`
+	Ports    []int  `json:"ports"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4) GetTypename() string {
+	return v.Typename
+}
+
+// GetTarget returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4.Target, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4) GetTarget() string {
+	return v.Target
+}
+
+// GetPorts returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4.Ports, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4) GetPorts() []int {
+	return v.Ports
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget includes the requested fields of the GraphQL interface ExternalNetworkPolicyTarget.
+//
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget is implemented by the following types:
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget interface {
+	implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() string
+	// GetTarget returns the interface-field "target" from its implementation.
+	GetTarget() string
+	// GetPorts returns the interface-field "ports" from its implementation.
+	GetPorts() []int
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget() {
+}
+
+func __unmarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget(b []byte, v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "ExternalNetworkPolicyHost":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost)
+		return json.Unmarshal(b, *v)
+	case "ExternalNetworkPolicyIpv4":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing ExternalNetworkPolicyTarget.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget(v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost:
+		typename = "ExternalNetworkPolicyHost"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyHost
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4:
+		typename = "ExternalNetworkPolicyIpv4"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyIpv4
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyExternalExternalNetworkPolicyTarget: "%T"`, v)
+	}
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule includes the requested fields of the GraphQL type NetworkPolicyRule.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule struct {
+	TargetWorkloadName string `json:"targetWorkloadName"`
+	TargetTeamSlug     string `json:"targetTeamSlug"`
+	Mutual             bool   `json:"mutual"`
+}
+
+// GetTargetWorkloadName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule.TargetWorkloadName, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule) GetTargetWorkloadName() string {
+	return v.TargetWorkloadName
+}
+
+// GetTargetTeamSlug returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule.TargetTeamSlug, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule) GetTargetTeamSlug() string {
+	return v.TargetTeamSlug
+}
+
+// GetMutual returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule.Mutual, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationNetworkPolicyOutboundOutboundNetworkPolicyRulesNetworkPolicyRule) GetMutual() bool {
+	return v.Mutual
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources includes the requested fields of the GraphQL type ApplicationResources.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources struct {
+	// How many resources are allocated to each instance.
+	Requests GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity `json:"requests"`
+	// Instances using resources above this threshold will be killed.
+	Limits GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity `json:"limits"`
+	// Scaling strategies for the application.
+	Scaling GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling `json:"scaling"`
+}
+
+// GetRequests returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources.Requests, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources) GetRequests() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity {
+	return v.Requests
+}
+
+// GetLimits returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources.Limits, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources) GetLimits() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity {
+	return v.Limits
+}
+
+// GetScaling returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources.Scaling, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources) GetScaling() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling {
+	return v.Scaling
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity includes the requested fields of the GraphQL type WorkloadResourceQuantity.
+// The GraphQL type's documentation follows.
+//
+// Resource quantities for a workload.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity struct {
+	// The number of CPU cores.
+	Cpu float64 `json:"cpu"`
+	// The amount of memory in bytes.
+	Memory int `json:"memory"`
+}
+
+// GetCpu returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity.Cpu, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity) GetCpu() float64 {
+	return v.Cpu
+}
+
+// GetMemory returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity.Memory, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity) GetMemory() int {
+	return v.Memory
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity includes the requested fields of the GraphQL type WorkloadResourceQuantity.
+// The GraphQL type's documentation follows.
+//
+// Resource quantities for a workload.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity struct {
+	// The number of CPU cores.
+	Cpu float64 `json:"cpu"`
+	// The amount of memory in bytes.
+	Memory int `json:"memory"`
+}
+
+// GetCpu returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity.Cpu, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity) GetCpu() float64 {
+	return v.Cpu
+}
+
+// GetMemory returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity.Memory, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity) GetMemory() int {
+	return v.Memory
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling includes the requested fields of the GraphQL type ApplicationScaling.
+// The GraphQL type's documentation follows.
+//
+// The scaling configuration of an application.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling struct {
+	// The minimum number of application instances.
+	MinInstances int `json:"minInstances"`
+	// The maximum number of application instances.
+	MaxInstances int `json:"maxInstances"`
+	// Scaling strategies for the application.
+	Strategies []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy `json:"-"`
+}
+
+// GetMinInstances returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling.MinInstances, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling) GetMinInstances() int {
+	return v.MinInstances
+}
+
+// GetMaxInstances returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling.MaxInstances, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling) GetMaxInstances() int {
+	return v.MaxInstances
+}
+
+// GetStrategies returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling.Strategies, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling) GetStrategies() []GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy {
+	return v.Strategies
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling
+		Strategies []json.RawMessage `json:"strategies"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Strategies
+		src := firstPass.Strategies
+		*dst = make(
+			[]GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			if len(src) != 0 && string(src) != "null" {
+				err = __unmarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy(
+					src, dst)
+				if err != nil {
+					return fmt.Errorf(
+						"unable to unmarshal GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling.Strategies: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling struct {
+	MinInstances int `json:"minInstances"`
+
+	MaxInstances int `json:"maxInstances"`
+
+	Strategies []json.RawMessage `json:"strategies"`
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling) __premarshalJSON() (*__premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling, error) {
+	var retval __premarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling
+
+	retval.MinInstances = v.MinInstances
+	retval.MaxInstances = v.MaxInstances
+	{
+
+		dst := &retval.Strategies
+		src := v.Strategies
+		*dst = make(
+			[]json.RawMessage,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			var err error
+			*dst, err = __marshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy(
+				&src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling.Strategies: %w", err)
+			}
+		}
+	}
+	return &retval, nil
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy includes the requested fields of the GraphQL type CPUScalingStrategy.
+// The GraphQL type's documentation follows.
+//
+// # A scaling strategy based on CPU usage
+//
+// Read more: https://docs.nais.io/workloads/application/reference/automatic-scaling/#cpu-based-scaling
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy struct {
+	Typename string `json:"__typename"`
+	// The threshold that must be met for the scaling to trigger.
+	Threshold int `json:"threshold"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy) GetTypename() string {
+	return v.Typename
+}
+
+// GetThreshold returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy.Threshold, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy) GetThreshold() int {
+	return v.Threshold
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy includes the requested fields of the GraphQL type KafkaLagScalingStrategy.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy struct {
+	Typename string `json:"__typename"`
+	// The threshold that must be met for the scaling to trigger.
+	Threshold int `json:"threshold"`
+	// The consumer group of the topic.
+	ConsumerGroup string `json:"consumerGroup"`
+	// The name of the Kafka topic.
+	TopicName string `json:"topicName"`
+}
+
+// GetTypename returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy.Typename, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy) GetTypename() string {
+	return v.Typename
+}
+
+// GetThreshold returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy.Threshold, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy) GetThreshold() int {
+	return v.Threshold
+}
+
+// GetConsumerGroup returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy.ConsumerGroup, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy) GetConsumerGroup() string {
+	return v.ConsumerGroup
+}
+
+// GetTopicName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy.TopicName, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy) GetTopicName() string {
+	return v.TopicName
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy includes the requested fields of the GraphQL interface ScalingStrategy.
+//
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy is implemented by the following types:
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy
+// The GraphQL type's documentation follows.
+//
+// Types of scaling strategies.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy interface {
+	implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() string
+}
+
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy() {
+}
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy) implementsGraphQLInterfaceGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy() {
+}
+
+func __unmarshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy(b []byte, v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "CPUScalingStrategy":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy)
+		return json.Unmarshal(b, *v)
+	case "KafkaLagScalingStrategy":
+		*v = new(GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing ScalingStrategy.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy(v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy:
+		typename = "CPUScalingStrategy"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesCPUScalingStrategy
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy:
+		typename = "KafkaLagScalingStrategy"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesKafkaLagScalingStrategy
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScalingStrategiesScalingStrategy: "%T"`, v)
+	}
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment struct {
+	// Get the environment.
+	Environment GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment `json:"environment"`
+	// The Slack alerts channel for the team environment.
+	SlackAlertsChannel string `json:"slackAlertsChannel"`
+}
+
+// GetEnvironment returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment) GetEnvironment() GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// GetSlackAlertsChannel returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment.SlackAlertsChannel, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment) GetSlackAlertsChannel() string {
+	return v.SlackAlertsChannel
+}
+
+// GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// GetApplicationInstancesDetailedResponse is returned by GetApplicationInstancesDetailed on success.
+type GetApplicationInstancesDetailedResponse struct {
+	// Get a team by its slug.
+	Team GetApplicationInstancesDetailedTeam `json:"team"`
+}
+
+// GetTeam returns GetApplicationInstancesDetailedResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedResponse) GetTeam() GetApplicationInstancesDetailedTeam {
+	return v.Team
+}
+
+// GetApplicationInstancesDetailedTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetApplicationInstancesDetailedTeam struct {
+	// Nais applications owned by the team.
+	Applications GetApplicationInstancesDetailedTeamApplicationsApplicationConnection `json:"applications"`
+}
+
+// GetApplications returns GetApplicationInstancesDetailedTeam.Applications, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeam) GetApplications() GetApplicationInstancesDetailedTeamApplicationsApplicationConnection {
+	return v.Applications
+}
+
+// GetApplicationInstancesDetailedTeamApplicationsApplicationConnection includes the requested fields of the GraphQL type ApplicationConnection.
+// The GraphQL type's documentation follows.
+//
+// Application connection.
+type GetApplicationInstancesDetailedTeamApplicationsApplicationConnection struct {
+	// List of nodes.
+	Nodes []GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication `json:"nodes"`
+}
+
+// GetNodes returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnection) GetNodes() []GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication {
+	return v.Nodes
+}
+
+// GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication includes the requested fields of the GraphQL type Application.
+// The GraphQL type's documentation follows.
+//
+// An application lets you run one or more instances of a container image on the [Nais platform](https://nais.io/).
+//
+// Learn more about how to create and configure your applications in the [Nais documentation](https://docs.nais.io/workloads/application/).
+type GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication struct {
+	// The name of the application.
+	Name string `json:"name"`
+	// The team environment for the application.
+	TeamEnvironment GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment `json:"teamEnvironment"`
+	// The application instances.
+	Instances GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection `json:"instances"`
+}
+
+// GetName returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication) GetName() string {
+	return v.Name
+}
+
+// GetTeamEnvironment returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication) GetTeamEnvironment() GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetInstances returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication.Instances, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplication) GetInstances() GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection {
+	return v.Instances
+}
+
+// GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection includes the requested fields of the GraphQL type ApplicationInstanceConnection.
+type GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection struct {
+	// List of nodes.
+	Nodes []GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance `json:"nodes"`
+}
+
+// GetNodes returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection) GetNodes() []GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance {
+	return v.Nodes
+}
+
+// GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance includes the requested fields of the GraphQL type ApplicationInstance.
+type GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance struct {
+	Id       string                                                                                                                                                                `json:"id"`
+	Name     string                                                                                                                                                                `json:"name"`
+	Restarts int                                                                                                                                                                   `json:"restarts"`
+	Created  time.Time                                                                                                                                                             `json:"created"`
+	Status   GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus              `json:"status"`
+	Image    GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceImageContainerImage `json:"image"`
+}
+
+// GetId returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Id, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetId() string {
+	return v.Id
+}
+
+// GetName returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetName() string {
+	return v.Name
+}
+
+// GetRestarts returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Restarts, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetRestarts() int {
+	return v.Restarts
+}
+
+// GetCreated returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Created, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetCreated() time.Time {
+	return v.Created
+}
+
+// GetStatus returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Status, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetStatus() GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus {
+	return v.Status
+}
+
+// GetImage returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance.Image, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance) GetImage() GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceImageContainerImage {
+	return v.Image
+}
+
+// GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceImageContainerImage includes the requested fields of the GraphQL type ContainerImage.
+// The GraphQL type's documentation follows.
+//
+// Container image.
+type GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceImageContainerImage struct {
+	// Name of the container image.
+	Name string `json:"name"`
+	// Tag of the container image.
+	Tag string `json:"tag"`
+}
+
+// GetName returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceImageContainerImage.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceImageContainerImage) GetName() string {
+	return v.Name
+}
+
+// GetTag returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceImageContainerImage.Tag, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceImageContainerImage) GetTag() string {
+	return v.Tag
+}
+
+// GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus includes the requested fields of the GraphQL type ApplicationInstanceStatus.
+type GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus struct {
+	State   ApplicationInstanceState `json:"state"`
+	Message string                   `json:"message"`
+}
+
+// GetState returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus.State, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus) GetState() ApplicationInstanceState {
+	return v.State
+}
+
+// GetMessage returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus.Message, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus) GetMessage() string {
+	return v.Message
+}
+
+// GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment struct {
+	// Get the environment.
+	Environment GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment) GetEnvironment() GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *GetApplicationInstancesDetailedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
 // GetApplicationInstancesResponse is returned by GetApplicationInstances on success.
 type GetApplicationInstancesResponse struct {
 	// Get a team by its slug.
@@ -3586,6 +5772,1128 @@ type GetApplicationNamesTeamApplicationsApplicationConnectionNodesApplication st
 
 // GetName returns GetApplicationNamesTeamApplicationsApplicationConnectionNodesApplication.Name, and is useful for accessing the field via an interface.
 func (v *GetApplicationNamesTeamApplicationsApplicationConnectionNodesApplication) GetName() string {
+	return v.Name
+}
+
+// GetJobDetailsResponse is returned by GetJobDetails on success.
+type GetJobDetailsResponse struct {
+	// Get a team by its slug.
+	Team GetJobDetailsTeam `json:"team"`
+}
+
+// GetTeam returns GetJobDetailsResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsResponse) GetTeam() GetJobDetailsTeam { return v.Team }
+
+// GetJobDetailsTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetJobDetailsTeam struct {
+	// Nais jobs owned by the team.
+	Jobs GetJobDetailsTeamJobsJobConnection `json:"jobs"`
+}
+
+// GetJobs returns GetJobDetailsTeam.Jobs, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeam) GetJobs() GetJobDetailsTeamJobsJobConnection { return v.Jobs }
+
+// GetJobDetailsTeamJobsJobConnection includes the requested fields of the GraphQL type JobConnection.
+type GetJobDetailsTeamJobsJobConnection struct {
+	// List of nodes.
+	Nodes []GetJobDetailsTeamJobsJobConnectionNodesJob `json:"nodes"`
+}
+
+// GetNodes returns GetJobDetailsTeamJobsJobConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnection) GetNodes() []GetJobDetailsTeamJobsJobConnectionNodesJob {
+	return v.Nodes
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJob includes the requested fields of the GraphQL type Job.
+type GetJobDetailsTeamJobsJobConnectionNodesJob struct {
+	// The globally unique ID of the job.
+	Id string `json:"id"`
+	// The name of the job.
+	Name string `json:"name"`
+	// The state of the Job
+	State JobState `json:"state"`
+	// Optional schedule for the job. Jobs with no schedule are run once.
+	Schedule GetJobDetailsTeamJobsJobConnectionNodesJobSchedule `json:"schedule"`
+	// The team environment for the job.
+	TeamEnvironment GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment `json:"teamEnvironment"`
+	// The container image of the job.
+	Image GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage `json:"image"`
+	// Resources for the job.
+	Resources GetJobDetailsTeamJobsJobConnectionNodesJobResources `json:"resources"`
+	// The job manifest.
+	Manifest GetJobDetailsTeamJobsJobConnectionNodesJobManifest `json:"manifest"`
+	// The job runs.
+	Runs GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnection `json:"runs"`
+	// Issues that affects the workload.
+	Issues GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection `json:"issues"`
+	// List of deployments for the job.
+	Deployments GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnection `json:"deployments"`
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJob.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetId() string { return v.Id }
+
+// GetName returns GetJobDetailsTeamJobsJobConnectionNodesJob.Name, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetName() string { return v.Name }
+
+// GetState returns GetJobDetailsTeamJobsJobConnectionNodesJob.State, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetState() JobState { return v.State }
+
+// GetSchedule returns GetJobDetailsTeamJobsJobConnectionNodesJob.Schedule, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetSchedule() GetJobDetailsTeamJobsJobConnectionNodesJobSchedule {
+	return v.Schedule
+}
+
+// GetTeamEnvironment returns GetJobDetailsTeamJobsJobConnectionNodesJob.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetTeamEnvironment() GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetImage returns GetJobDetailsTeamJobsJobConnectionNodesJob.Image, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetImage() GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage {
+	return v.Image
+}
+
+// GetResources returns GetJobDetailsTeamJobsJobConnectionNodesJob.Resources, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetResources() GetJobDetailsTeamJobsJobConnectionNodesJobResources {
+	return v.Resources
+}
+
+// GetManifest returns GetJobDetailsTeamJobsJobConnectionNodesJob.Manifest, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetManifest() GetJobDetailsTeamJobsJobConnectionNodesJobManifest {
+	return v.Manifest
+}
+
+// GetRuns returns GetJobDetailsTeamJobsJobConnectionNodesJob.Runs, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetRuns() GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnection {
+	return v.Runs
+}
+
+// GetIssues returns GetJobDetailsTeamJobsJobConnectionNodesJob.Issues, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetIssues() GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection {
+	return v.Issues
+}
+
+// GetDeployments returns GetJobDetailsTeamJobsJobConnectionNodesJob.Deployments, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJob) GetDeployments() GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnection {
+	return v.Deployments
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnection includes the requested fields of the GraphQL type DeploymentConnection.
+type GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnection struct {
+	// List of nodes.
+	Nodes []GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment `json:"nodes"`
+}
+
+// GetNodes returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnection) GetNodes() []GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment {
+	return v.Nodes
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment includes the requested fields of the GraphQL type Deployment.
+// The GraphQL type's documentation follows.
+//
+// Description of a deployment.
+type GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment struct {
+	// ID of the deployment.
+	Id string `json:"id"`
+	// Creation timestamp of the deployment.
+	CreatedAt time.Time `json:"createdAt"`
+	// The repository that triggered the deployment.
+	Repository string `json:"repository"`
+	// Username of the actor who initiated the deployment.
+	DeployerUsername string `json:"deployerUsername"`
+	// The git commit SHA that was deployed.
+	CommitSha string `json:"commitSha"`
+	// Statuses of the deployment.
+	Statuses GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection `json:"statuses"`
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment) GetId() string {
+	return v.Id
+}
+
+// GetCreatedAt returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment.CreatedAt, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment) GetCreatedAt() time.Time {
+	return v.CreatedAt
+}
+
+// GetRepository returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment.Repository, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment) GetRepository() string {
+	return v.Repository
+}
+
+// GetDeployerUsername returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment.DeployerUsername, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment) GetDeployerUsername() string {
+	return v.DeployerUsername
+}
+
+// GetCommitSha returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment.CommitSha, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment) GetCommitSha() string {
+	return v.CommitSha
+}
+
+// GetStatuses returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment.Statuses, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment) GetStatuses() GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection {
+	return v.Statuses
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection includes the requested fields of the GraphQL type DeploymentStatusConnection.
+type GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection struct {
+	// List of nodes.
+	Nodes []GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus `json:"nodes"`
+}
+
+// GetNodes returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection) GetNodes() []GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus {
+	return v.Nodes
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus includes the requested fields of the GraphQL type DeploymentStatus.
+// The GraphQL type's documentation follows.
+//
+// Resource connected to a deployment.
+type GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus struct {
+	// State of the deployment.
+	State DeploymentStatusState `json:"state"`
+	// Message describing the deployment status.
+	Message string `json:"message"`
+	// Creation timestamp of the deployment status.
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// GetState returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.State, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetState() DeploymentStatusState {
+	return v.State
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetMessage() string {
+	return v.Message
+}
+
+// GetCreatedAt returns GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.CreatedAt, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetCreatedAt() time.Time {
+	return v.CreatedAt
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage includes the requested fields of the GraphQL type ContainerImage.
+// The GraphQL type's documentation follows.
+//
+// Container image.
+type GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage struct {
+	// Name of the container image.
+	Name string `json:"name"`
+	// Tag of the container image.
+	Tag string `json:"tag"`
+	// Get the summary of the vulnerabilities of the image.
+	VulnerabilitySummary GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary `json:"vulnerabilitySummary"`
+}
+
+// GetName returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage.Name, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage) GetName() string {
+	return v.Name
+}
+
+// GetTag returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage.Tag, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage) GetTag() string { return v.Tag }
+
+// GetVulnerabilitySummary returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage.VulnerabilitySummary, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage) GetVulnerabilitySummary() GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary {
+	return v.VulnerabilitySummary
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary includes the requested fields of the GraphQL type ImageVulnerabilitySummary.
+type GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary struct {
+	// Total number of vulnerabilities.
+	Total int `json:"total"`
+	// Number of vulnerabilities with severity CRITICAL.
+	Critical int `json:"critical"`
+	// Number of vulnerabilities with severity HIGH.
+	High int `json:"high"`
+	// Number of vulnerabilities with severity MEDIUM.
+	Medium int `json:"medium"`
+	// Number of vulnerabilities with severity LOW.
+	Low int `json:"low"`
+	// Number of vulnerabilities with severity UNASSIGNED.
+	Unassigned int `json:"unassigned"`
+	// Risk score of the image.
+	RiskScore int `json:"riskScore"`
+}
+
+// GetTotal returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary.Total, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary) GetTotal() int {
+	return v.Total
+}
+
+// GetCritical returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary.Critical, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary) GetCritical() int {
+	return v.Critical
+}
+
+// GetHigh returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary.High, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary) GetHigh() int {
+	return v.High
+}
+
+// GetMedium returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary.Medium, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary) GetMedium() int {
+	return v.Medium
+}
+
+// GetLow returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary.Low, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary) GetLow() int {
+	return v.Low
+}
+
+// GetUnassigned returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary.Unassigned, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary) GetUnassigned() int {
+	return v.Unassigned
+}
+
+// GetRiskScore returns GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary.RiskScore, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary) GetRiskScore() int {
+	return v.RiskScore
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection includes the requested fields of the GraphQL type IssueConnection.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection struct {
+	// List of nodes.
+	Nodes []GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue `json:"-"`
+}
+
+// GetNodes returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection) GetNodes() []GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue {
+	return v.Nodes
+}
+
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection
+		Nodes []json.RawMessage `json:"nodes"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Nodes
+		src := firstPass.Nodes
+		*dst = make(
+			[]GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			if len(src) != 0 && string(src) != "null" {
+				err = __unmarshalGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue(
+					src, dst)
+				if err != nil {
+					return fmt.Errorf(
+						"unable to unmarshal GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection.Nodes: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection struct {
+	Nodes []json.RawMessage `json:"nodes"`
+}
+
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection) __premarshalJSON() (*__premarshalGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection, error) {
+	var retval __premarshalGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection
+
+	{
+
+		dst := &retval.Nodes
+		src := v.Nodes
+		*dst = make(
+			[]json.RawMessage,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			var err error
+			*dst, err = __marshalGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue(
+				&src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection.Nodes: %w", err)
+			}
+		}
+	}
+	return &retval, nil
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue includes the requested fields of the GraphQL type DeprecatedIngressIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue includes the requested fields of the GraphQL type DeprecatedRegistryIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue includes the requested fields of the GraphQL type FailedSynchronizationIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue includes the requested fields of the GraphQL type InvalidSpecIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue includes the requested fields of the GraphQL interface Issue.
+//
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue is implemented by the following types:
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue interface {
+	implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() string
+	// GetId returns the interface-field "id" from its implementation.
+	GetId() string
+	// GetSeverity returns the interface-field "severity" from its implementation.
+	GetSeverity() Severity
+	// GetMessage returns the interface-field "message" from its implementation.
+	GetMessage() string
+}
+
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue) implementsGraphQLInterfaceGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue() {
+}
+
+func __unmarshalGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue(b []byte, v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "DeprecatedIngressIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue)
+		return json.Unmarshal(b, *v)
+	case "DeprecatedRegistryIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue)
+		return json.Unmarshal(b, *v)
+	case "FailedSynchronizationIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue)
+		return json.Unmarshal(b, *v)
+	case "InvalidSpecIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue)
+		return json.Unmarshal(b, *v)
+	case "LastRunFailedIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue)
+		return json.Unmarshal(b, *v)
+	case "MissingSbomIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue)
+		return json.Unmarshal(b, *v)
+	case "NoRunningInstancesIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue)
+		return json.Unmarshal(b, *v)
+	case "OpenSearchIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue)
+		return json.Unmarshal(b, *v)
+	case "SqlInstanceStateIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue)
+		return json.Unmarshal(b, *v)
+	case "SqlInstanceVersionIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue)
+		return json.Unmarshal(b, *v)
+	case "ValkeyIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue)
+		return json.Unmarshal(b, *v)
+	case "VulnerableImageIssue":
+		*v = new(GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing Issue.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue(v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue:
+		typename = "DeprecatedIngressIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedIngressIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue:
+		typename = "DeprecatedRegistryIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesDeprecatedRegistryIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue:
+		typename = "FailedSynchronizationIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesFailedSynchronizationIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue:
+		typename = "InvalidSpecIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesInvalidSpecIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue:
+		typename = "LastRunFailedIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue:
+		typename = "MissingSbomIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue:
+		typename = "NoRunningInstancesIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue:
+		typename = "OpenSearchIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue:
+		typename = "SqlInstanceStateIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue:
+		typename = "SqlInstanceVersionIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue:
+		typename = "ValkeyIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue:
+		typename = "VulnerableImageIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue: "%T"`, v)
+	}
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue includes the requested fields of the GraphQL type LastRunFailedIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesLastRunFailedIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue includes the requested fields of the GraphQL type MissingSbomIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesMissingSbomIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue includes the requested fields of the GraphQL type NoRunningInstancesIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesNoRunningInstancesIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue includes the requested fields of the GraphQL type OpenSearchIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesOpenSearchIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue includes the requested fields of the GraphQL type SqlInstanceStateIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceStateIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue includes the requested fields of the GraphQL type SqlInstanceVersionIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue includes the requested fields of the GraphQL type ValkeyIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesValkeyIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue includes the requested fields of the GraphQL type VulnerableImageIssue.
+type GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue struct {
+	Typename string   `json:"__typename"`
+	Id       string   `json:"id"`
+	Severity Severity `json:"severity"`
+	Message  string   `json:"message"`
+}
+
+// GetTypename returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue) GetId() string {
+	return v.Id
+}
+
+// GetSeverity returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesVulnerableImageIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobManifest includes the requested fields of the GraphQL type JobManifest.
+type GetJobDetailsTeamJobsJobConnectionNodesJobManifest struct {
+	// The manifest content, serialized as a YAML document.
+	Content string `json:"content"`
+}
+
+// GetContent returns GetJobDetailsTeamJobsJobConnectionNodesJobManifest.Content, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobManifest) GetContent() string { return v.Content }
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobResources includes the requested fields of the GraphQL type JobResources.
+type GetJobDetailsTeamJobsJobConnectionNodesJobResources struct {
+	Requests GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity `json:"requests"`
+	Limits   GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity   `json:"limits"`
+}
+
+// GetRequests returns GetJobDetailsTeamJobsJobConnectionNodesJobResources.Requests, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobResources) GetRequests() GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity {
+	return v.Requests
+}
+
+// GetLimits returns GetJobDetailsTeamJobsJobConnectionNodesJobResources.Limits, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobResources) GetLimits() GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity {
+	return v.Limits
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity includes the requested fields of the GraphQL type WorkloadResourceQuantity.
+// The GraphQL type's documentation follows.
+//
+// Resource quantities for a workload.
+type GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity struct {
+	// The number of CPU cores.
+	Cpu float64 `json:"cpu"`
+	// The amount of memory in bytes.
+	Memory int `json:"memory"`
+}
+
+// GetCpu returns GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity.Cpu, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity) GetCpu() float64 {
+	return v.Cpu
+}
+
+// GetMemory returns GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity.Memory, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity) GetMemory() int {
+	return v.Memory
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity includes the requested fields of the GraphQL type WorkloadResourceQuantity.
+// The GraphQL type's documentation follows.
+//
+// Resource quantities for a workload.
+type GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity struct {
+	// The number of CPU cores.
+	Cpu float64 `json:"cpu"`
+	// The amount of memory in bytes.
+	Memory int `json:"memory"`
+}
+
+// GetCpu returns GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity.Cpu, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity) GetCpu() float64 {
+	return v.Cpu
+}
+
+// GetMemory returns GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity.Memory, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity) GetMemory() int {
+	return v.Memory
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnection includes the requested fields of the GraphQL type JobRunConnection.
+type GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnection struct {
+	// List of nodes.
+	Nodes []GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun `json:"nodes"`
+}
+
+// GetNodes returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnection) GetNodes() []GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun {
+	return v.Nodes
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun includes the requested fields of the GraphQL type JobRun.
+type GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun struct {
+	// The globally unique ID of the job run.
+	Id string `json:"id"`
+	// The name of the job run.
+	Name string `json:"name"`
+	// The start time of the job.
+	StartTime time.Time `json:"startTime"`
+	// The completion time of the job.
+	CompletionTime time.Time `json:"completionTime"`
+	// Duration of the job in seconds.
+	Duration int `json:"duration"`
+	// The status of the job run.
+	Status GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus `json:"status"`
+}
+
+// GetId returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun.Id, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun) GetId() string {
+	return v.Id
+}
+
+// GetName returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun.Name, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun) GetName() string {
+	return v.Name
+}
+
+// GetStartTime returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun.StartTime, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun) GetStartTime() time.Time {
+	return v.StartTime
+}
+
+// GetCompletionTime returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun.CompletionTime, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun) GetCompletionTime() time.Time {
+	return v.CompletionTime
+}
+
+// GetDuration returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun.Duration, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun) GetDuration() int {
+	return v.Duration
+}
+
+// GetStatus returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun.Status, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun) GetStatus() GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus {
+	return v.Status
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus includes the requested fields of the GraphQL type JobRunStatus.
+type GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus struct {
+	// The state of the job run.
+	State JobRunState `json:"state"`
+	// Human readable job run status.
+	Message string `json:"message"`
+}
+
+// GetState returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus.State, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus) GetState() JobRunState {
+	return v.State
+}
+
+// GetMessage returns GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus.Message, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus) GetMessage() string {
+	return v.Message
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobSchedule includes the requested fields of the GraphQL type JobSchedule.
+type GetJobDetailsTeamJobsJobConnectionNodesJobSchedule struct {
+	// The cron expression for the job.
+	Expression string `json:"expression"`
+	// The time zone for the job. Defaults to UTC.
+	TimeZone string `json:"timeZone"`
+}
+
+// GetExpression returns GetJobDetailsTeamJobsJobConnectionNodesJobSchedule.Expression, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobSchedule) GetExpression() string {
+	return v.Expression
+}
+
+// GetTimeZone returns GetJobDetailsTeamJobsJobConnectionNodesJobSchedule.TimeZone, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobSchedule) GetTimeZone() string { return v.TimeZone }
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment struct {
+	// Get the environment.
+	Environment GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment `json:"environment"`
+	// The Slack alerts channel for the team environment.
+	SlackAlertsChannel string `json:"slackAlertsChannel"`
+}
+
+// GetEnvironment returns GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment) GetEnvironment() GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// GetSlackAlertsChannel returns GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment.SlackAlertsChannel, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment) GetSlackAlertsChannel() string {
+	return v.SlackAlertsChannel
+}
+
+// GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment) GetName() string {
 	return v.Name
 }
 
@@ -4627,6 +7935,1754 @@ func (v *GetTeamApplicationsTeamApplicationsApplicationConnectionNodesApplicatio
 	return v.Name
 }
 
+// GetTeamBySlugResponse is returned by GetTeamBySlug on success.
+type GetTeamBySlugResponse struct {
+	// Get a team by its slug.
+	Team GetTeamBySlugTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamBySlugResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugResponse) GetTeam() GetTeamBySlugTeam { return v.Team }
+
+// GetTeamBySlugTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamBySlugTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+	// Purpose of the team.
+	Purpose string `json:"purpose"`
+	// Main Slack channel for the team.
+	SlackChannel string `json:"slackChannel"`
+	// Timestamp of the last successful synchronization of the team.
+	LastSuccessfulSync time.Time `json:"lastSuccessfulSync"`
+	// Whether or not the team is currently being deleted.
+	DeletionInProgress bool `json:"deletionInProgress"`
+	// Whether or not the viewer is an owner of the team.
+	ViewerIsOwner bool `json:"viewerIsOwner"`
+	// Whether or not the viewer is a member of the team.
+	ViewerIsMember bool `json:"viewerIsMember"`
+	// External resources for the team.
+	ExternalResources GetTeamBySlugTeamExternalResources `json:"externalResources"`
+	// Overall inventory of resources for the team.
+	InventoryCounts GetTeamBySlugTeamInventoryCounts `json:"inventoryCounts"`
+}
+
+// GetSlug returns GetTeamBySlugTeam.Slug, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetSlug() string { return v.Slug }
+
+// GetPurpose returns GetTeamBySlugTeam.Purpose, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetPurpose() string { return v.Purpose }
+
+// GetSlackChannel returns GetTeamBySlugTeam.SlackChannel, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetSlackChannel() string { return v.SlackChannel }
+
+// GetLastSuccessfulSync returns GetTeamBySlugTeam.LastSuccessfulSync, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetLastSuccessfulSync() time.Time { return v.LastSuccessfulSync }
+
+// GetDeletionInProgress returns GetTeamBySlugTeam.DeletionInProgress, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetDeletionInProgress() bool { return v.DeletionInProgress }
+
+// GetViewerIsOwner returns GetTeamBySlugTeam.ViewerIsOwner, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetViewerIsOwner() bool { return v.ViewerIsOwner }
+
+// GetViewerIsMember returns GetTeamBySlugTeam.ViewerIsMember, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetViewerIsMember() bool { return v.ViewerIsMember }
+
+// GetExternalResources returns GetTeamBySlugTeam.ExternalResources, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetExternalResources() GetTeamBySlugTeamExternalResources {
+	return v.ExternalResources
+}
+
+// GetInventoryCounts returns GetTeamBySlugTeam.InventoryCounts, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeam) GetInventoryCounts() GetTeamBySlugTeamInventoryCounts {
+	return v.InventoryCounts
+}
+
+// GetTeamBySlugTeamExternalResources includes the requested fields of the GraphQL type TeamExternalResources.
+type GetTeamBySlugTeamExternalResources struct {
+	// The Entra ID (f.k.a. Azure AD) group for the team.
+	EntraIDGroup GetTeamBySlugTeamExternalResourcesEntraIDGroupTeamEntraIDGroup `json:"entraIDGroup"`
+	// The teams GitHub team.
+	GitHubTeam GetTeamBySlugTeamExternalResourcesGitHubTeamTeamGitHubTeam `json:"gitHubTeam"`
+	// The Google group for the team.
+	GoogleGroup GetTeamBySlugTeamExternalResourcesGoogleGroupTeamGoogleGroup `json:"googleGroup"`
+	// Google Artifact Registry.
+	GoogleArtifactRegistry GetTeamBySlugTeamExternalResourcesGoogleArtifactRegistryTeamGoogleArtifactRegistry `json:"googleArtifactRegistry"`
+}
+
+// GetEntraIDGroup returns GetTeamBySlugTeamExternalResources.EntraIDGroup, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamExternalResources) GetEntraIDGroup() GetTeamBySlugTeamExternalResourcesEntraIDGroupTeamEntraIDGroup {
+	return v.EntraIDGroup
+}
+
+// GetGitHubTeam returns GetTeamBySlugTeamExternalResources.GitHubTeam, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamExternalResources) GetGitHubTeam() GetTeamBySlugTeamExternalResourcesGitHubTeamTeamGitHubTeam {
+	return v.GitHubTeam
+}
+
+// GetGoogleGroup returns GetTeamBySlugTeamExternalResources.GoogleGroup, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamExternalResources) GetGoogleGroup() GetTeamBySlugTeamExternalResourcesGoogleGroupTeamGoogleGroup {
+	return v.GoogleGroup
+}
+
+// GetGoogleArtifactRegistry returns GetTeamBySlugTeamExternalResources.GoogleArtifactRegistry, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamExternalResources) GetGoogleArtifactRegistry() GetTeamBySlugTeamExternalResourcesGoogleArtifactRegistryTeamGoogleArtifactRegistry {
+	return v.GoogleArtifactRegistry
+}
+
+// GetTeamBySlugTeamExternalResourcesEntraIDGroupTeamEntraIDGroup includes the requested fields of the GraphQL type TeamEntraIDGroup.
+type GetTeamBySlugTeamExternalResourcesEntraIDGroupTeamEntraIDGroup struct {
+	// The ID of the Entra ID (f.k.a. Azure AD) group for the team.
+	GroupID string `json:"groupID"`
+}
+
+// GetGroupID returns GetTeamBySlugTeamExternalResourcesEntraIDGroupTeamEntraIDGroup.GroupID, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamExternalResourcesEntraIDGroupTeamEntraIDGroup) GetGroupID() string {
+	return v.GroupID
+}
+
+// GetTeamBySlugTeamExternalResourcesGitHubTeamTeamGitHubTeam includes the requested fields of the GraphQL type TeamGitHubTeam.
+type GetTeamBySlugTeamExternalResourcesGitHubTeamTeamGitHubTeam struct {
+	// The slug of the GitHub team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns GetTeamBySlugTeamExternalResourcesGitHubTeamTeamGitHubTeam.Slug, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamExternalResourcesGitHubTeamTeamGitHubTeam) GetSlug() string { return v.Slug }
+
+// GetTeamBySlugTeamExternalResourcesGoogleArtifactRegistryTeamGoogleArtifactRegistry includes the requested fields of the GraphQL type TeamGoogleArtifactRegistry.
+type GetTeamBySlugTeamExternalResourcesGoogleArtifactRegistryTeamGoogleArtifactRegistry struct {
+	// The Google Artifact Registry for the team.
+	Repository string `json:"repository"`
+}
+
+// GetRepository returns GetTeamBySlugTeamExternalResourcesGoogleArtifactRegistryTeamGoogleArtifactRegistry.Repository, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamExternalResourcesGoogleArtifactRegistryTeamGoogleArtifactRegistry) GetRepository() string {
+	return v.Repository
+}
+
+// GetTeamBySlugTeamExternalResourcesGoogleGroupTeamGoogleGroup includes the requested fields of the GraphQL type TeamGoogleGroup.
+type GetTeamBySlugTeamExternalResourcesGoogleGroupTeamGoogleGroup struct {
+	// The email address of the Google Workspace group for the team.
+	Email string `json:"email"`
+}
+
+// GetEmail returns GetTeamBySlugTeamExternalResourcesGoogleGroupTeamGoogleGroup.Email, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamExternalResourcesGoogleGroupTeamGoogleGroup) GetEmail() string {
+	return v.Email
+}
+
+// GetTeamBySlugTeamInventoryCounts includes the requested fields of the GraphQL type TeamInventoryCounts.
+type GetTeamBySlugTeamInventoryCounts struct {
+	// Application inventory count for a team.
+	Applications     GetTeamBySlugTeamInventoryCountsApplicationsTeamInventoryCountApplications         `json:"applications"`
+	Jobs             GetTeamBySlugTeamInventoryCountsJobsTeamInventoryCountJobs                         `json:"jobs"`
+	SqlInstances     GetTeamBySlugTeamInventoryCountsSqlInstancesTeamInventoryCountSqlInstances         `json:"sqlInstances"`
+	Buckets          GetTeamBySlugTeamInventoryCountsBucketsTeamInventoryCountBuckets                   `json:"buckets"`
+	BigQueryDatasets GetTeamBySlugTeamInventoryCountsBigQueryDatasetsTeamInventoryCountBigQueryDatasets `json:"bigQueryDatasets"`
+	KafkaTopics      GetTeamBySlugTeamInventoryCountsKafkaTopicsTeamInventoryCountKafkaTopics           `json:"kafkaTopics"`
+	OpenSearches     GetTeamBySlugTeamInventoryCountsOpenSearchesTeamInventoryCountOpenSearches         `json:"openSearches"`
+	Valkeys          GetTeamBySlugTeamInventoryCountsValkeysTeamInventoryCountValkeys                   `json:"valkeys"`
+}
+
+// GetApplications returns GetTeamBySlugTeamInventoryCounts.Applications, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCounts) GetApplications() GetTeamBySlugTeamInventoryCountsApplicationsTeamInventoryCountApplications {
+	return v.Applications
+}
+
+// GetJobs returns GetTeamBySlugTeamInventoryCounts.Jobs, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCounts) GetJobs() GetTeamBySlugTeamInventoryCountsJobsTeamInventoryCountJobs {
+	return v.Jobs
+}
+
+// GetSqlInstances returns GetTeamBySlugTeamInventoryCounts.SqlInstances, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCounts) GetSqlInstances() GetTeamBySlugTeamInventoryCountsSqlInstancesTeamInventoryCountSqlInstances {
+	return v.SqlInstances
+}
+
+// GetBuckets returns GetTeamBySlugTeamInventoryCounts.Buckets, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCounts) GetBuckets() GetTeamBySlugTeamInventoryCountsBucketsTeamInventoryCountBuckets {
+	return v.Buckets
+}
+
+// GetBigQueryDatasets returns GetTeamBySlugTeamInventoryCounts.BigQueryDatasets, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCounts) GetBigQueryDatasets() GetTeamBySlugTeamInventoryCountsBigQueryDatasetsTeamInventoryCountBigQueryDatasets {
+	return v.BigQueryDatasets
+}
+
+// GetKafkaTopics returns GetTeamBySlugTeamInventoryCounts.KafkaTopics, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCounts) GetKafkaTopics() GetTeamBySlugTeamInventoryCountsKafkaTopicsTeamInventoryCountKafkaTopics {
+	return v.KafkaTopics
+}
+
+// GetOpenSearches returns GetTeamBySlugTeamInventoryCounts.OpenSearches, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCounts) GetOpenSearches() GetTeamBySlugTeamInventoryCountsOpenSearchesTeamInventoryCountOpenSearches {
+	return v.OpenSearches
+}
+
+// GetValkeys returns GetTeamBySlugTeamInventoryCounts.Valkeys, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCounts) GetValkeys() GetTeamBySlugTeamInventoryCountsValkeysTeamInventoryCountValkeys {
+	return v.Valkeys
+}
+
+// GetTeamBySlugTeamInventoryCountsApplicationsTeamInventoryCountApplications includes the requested fields of the GraphQL type TeamInventoryCountApplications.
+// The GraphQL type's documentation follows.
+//
+// Application inventory count for a team.
+type GetTeamBySlugTeamInventoryCountsApplicationsTeamInventoryCountApplications struct {
+	// Total number of applications.
+	Total int `json:"total"`
+}
+
+// GetTotal returns GetTeamBySlugTeamInventoryCountsApplicationsTeamInventoryCountApplications.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCountsApplicationsTeamInventoryCountApplications) GetTotal() int {
+	return v.Total
+}
+
+// GetTeamBySlugTeamInventoryCountsBigQueryDatasetsTeamInventoryCountBigQueryDatasets includes the requested fields of the GraphQL type TeamInventoryCountBigQueryDatasets.
+type GetTeamBySlugTeamInventoryCountsBigQueryDatasetsTeamInventoryCountBigQueryDatasets struct {
+	// Total number of BigQuery datasets.
+	Total int `json:"total"`
+}
+
+// GetTotal returns GetTeamBySlugTeamInventoryCountsBigQueryDatasetsTeamInventoryCountBigQueryDatasets.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCountsBigQueryDatasetsTeamInventoryCountBigQueryDatasets) GetTotal() int {
+	return v.Total
+}
+
+// GetTeamBySlugTeamInventoryCountsBucketsTeamInventoryCountBuckets includes the requested fields of the GraphQL type TeamInventoryCountBuckets.
+type GetTeamBySlugTeamInventoryCountsBucketsTeamInventoryCountBuckets struct {
+	// Total number of Google Cloud Storage buckets.
+	Total int `json:"total"`
+}
+
+// GetTotal returns GetTeamBySlugTeamInventoryCountsBucketsTeamInventoryCountBuckets.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCountsBucketsTeamInventoryCountBuckets) GetTotal() int {
+	return v.Total
+}
+
+// GetTeamBySlugTeamInventoryCountsJobsTeamInventoryCountJobs includes the requested fields of the GraphQL type TeamInventoryCountJobs.
+type GetTeamBySlugTeamInventoryCountsJobsTeamInventoryCountJobs struct {
+	// Total number of jobs.
+	Total int `json:"total"`
+}
+
+// GetTotal returns GetTeamBySlugTeamInventoryCountsJobsTeamInventoryCountJobs.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCountsJobsTeamInventoryCountJobs) GetTotal() int { return v.Total }
+
+// GetTeamBySlugTeamInventoryCountsKafkaTopicsTeamInventoryCountKafkaTopics includes the requested fields of the GraphQL type TeamInventoryCountKafkaTopics.
+type GetTeamBySlugTeamInventoryCountsKafkaTopicsTeamInventoryCountKafkaTopics struct {
+	// Total number of Kafka topics.
+	Total int `json:"total"`
+}
+
+// GetTotal returns GetTeamBySlugTeamInventoryCountsKafkaTopicsTeamInventoryCountKafkaTopics.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCountsKafkaTopicsTeamInventoryCountKafkaTopics) GetTotal() int {
+	return v.Total
+}
+
+// GetTeamBySlugTeamInventoryCountsOpenSearchesTeamInventoryCountOpenSearches includes the requested fields of the GraphQL type TeamInventoryCountOpenSearches.
+type GetTeamBySlugTeamInventoryCountsOpenSearchesTeamInventoryCountOpenSearches struct {
+	// Total number of OpenSearch instances.
+	Total int `json:"total"`
+}
+
+// GetTotal returns GetTeamBySlugTeamInventoryCountsOpenSearchesTeamInventoryCountOpenSearches.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCountsOpenSearchesTeamInventoryCountOpenSearches) GetTotal() int {
+	return v.Total
+}
+
+// GetTeamBySlugTeamInventoryCountsSqlInstancesTeamInventoryCountSqlInstances includes the requested fields of the GraphQL type TeamInventoryCountSqlInstances.
+type GetTeamBySlugTeamInventoryCountsSqlInstancesTeamInventoryCountSqlInstances struct {
+	// Total number of SQL instances.
+	Total int `json:"total"`
+}
+
+// GetTotal returns GetTeamBySlugTeamInventoryCountsSqlInstancesTeamInventoryCountSqlInstances.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCountsSqlInstancesTeamInventoryCountSqlInstances) GetTotal() int {
+	return v.Total
+}
+
+// GetTeamBySlugTeamInventoryCountsValkeysTeamInventoryCountValkeys includes the requested fields of the GraphQL type TeamInventoryCountValkeys.
+type GetTeamBySlugTeamInventoryCountsValkeysTeamInventoryCountValkeys struct {
+	// Total number of Valkey instances.
+	Total int `json:"total"`
+}
+
+// GetTotal returns GetTeamBySlugTeamInventoryCountsValkeysTeamInventoryCountValkeys.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamBySlugTeamInventoryCountsValkeysTeamInventoryCountValkeys) GetTotal() int {
+	return v.Total
+}
+
+// GetTeamCostResponse is returned by GetTeamCost on success.
+type GetTeamCostResponse struct {
+	// Get a team by its slug.
+	Team GetTeamCostTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamCostResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamCostResponse) GetTeam() GetTeamCostTeam { return v.Team }
+
+// GetTeamCostTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamCostTeam struct {
+	// The cost for the team.
+	Cost GetTeamCostTeamCost `json:"cost"`
+}
+
+// GetCost returns GetTeamCostTeam.Cost, and is useful for accessing the field via an interface.
+func (v *GetTeamCostTeam) GetCost() GetTeamCostTeamCost { return v.Cost }
+
+// GetTeamCostTeamCost includes the requested fields of the GraphQL type TeamCost.
+type GetTeamCostTeamCost struct {
+	MonthlySummary GetTeamCostTeamCostMonthlySummary `json:"monthlySummary"`
+}
+
+// GetMonthlySummary returns GetTeamCostTeamCost.MonthlySummary, and is useful for accessing the field via an interface.
+func (v *GetTeamCostTeamCost) GetMonthlySummary() GetTeamCostTeamCostMonthlySummary {
+	return v.MonthlySummary
+}
+
+// GetTeamCostTeamCostMonthlySummary includes the requested fields of the GraphQL type TeamCostMonthlySummary.
+type GetTeamCostTeamCostMonthlySummary struct {
+	// The total cost for the last 12 months.
+	Sum float64 `json:"sum"`
+	// The cost series.
+	Series []GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample `json:"series"`
+}
+
+// GetSum returns GetTeamCostTeamCostMonthlySummary.Sum, and is useful for accessing the field via an interface.
+func (v *GetTeamCostTeamCostMonthlySummary) GetSum() float64 { return v.Sum }
+
+// GetSeries returns GetTeamCostTeamCostMonthlySummary.Series, and is useful for accessing the field via an interface.
+func (v *GetTeamCostTeamCostMonthlySummary) GetSeries() []GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample {
+	return v.Series
+}
+
+// GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample includes the requested fields of the GraphQL type TeamCostMonthlySample.
+type GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample struct {
+	// The last date with cost data in the month.
+	Date time.Time `json:"date"`
+	// The total cost for the month.
+	Cost float64 `json:"cost"`
+}
+
+// GetDate returns GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample.Date, and is useful for accessing the field via an interface.
+func (v *GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample) GetDate() time.Time {
+	return v.Date
+}
+
+// GetCost returns GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample.Cost, and is useful for accessing the field via an interface.
+func (v *GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample) GetCost() float64 {
+	return v.Cost
+}
+
+// GetTeamDeploymentsResponse is returned by GetTeamDeployments on success.
+type GetTeamDeploymentsResponse struct {
+	// Get a team by its slug.
+	Team GetTeamDeploymentsTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamDeploymentsResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsResponse) GetTeam() GetTeamDeploymentsTeam { return v.Team }
+
+// GetTeamDeploymentsTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamDeploymentsTeam struct {
+	// List deployments for a team.
+	Deployments GetTeamDeploymentsTeamDeploymentsDeploymentConnection `json:"deployments"`
+}
+
+// GetDeployments returns GetTeamDeploymentsTeam.Deployments, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeam) GetDeployments() GetTeamDeploymentsTeamDeploymentsDeploymentConnection {
+	return v.Deployments
+}
+
+// GetTeamDeploymentsTeamDeploymentsDeploymentConnection includes the requested fields of the GraphQL type DeploymentConnection.
+type GetTeamDeploymentsTeamDeploymentsDeploymentConnection struct {
+	// List of nodes.
+	Nodes []GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment `json:"nodes"`
+	// Pagination information.
+	PageInfo GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetNodes returns GetTeamDeploymentsTeamDeploymentsDeploymentConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnection) GetNodes() []GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment {
+	return v.Nodes
+}
+
+// GetPageInfo returns GetTeamDeploymentsTeamDeploymentsDeploymentConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnection) GetPageInfo() GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo {
+	return v.PageInfo
+}
+
+// GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment includes the requested fields of the GraphQL type Deployment.
+// The GraphQL type's documentation follows.
+//
+// Description of a deployment.
+type GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment struct {
+	// ID of the deployment.
+	Id string `json:"id"`
+	// Creation timestamp of the deployment.
+	CreatedAt time.Time `json:"createdAt"`
+	// Team slug that the deployment belongs to.
+	TeamSlug string `json:"teamSlug"`
+	// Name of the environment that the deployment belongs to.
+	EnvironmentName string `json:"environmentName"`
+	// The repository that triggered the deployment.
+	Repository string `json:"repository"`
+	// Username of the actor who initiated the deployment.
+	DeployerUsername string `json:"deployerUsername"`
+	// The git commit SHA that was deployed.
+	CommitSha string `json:"commitSha"`
+	// The URL of the workflow that triggered the deployment.
+	TriggerUrl string `json:"triggerUrl"`
+	// Resources that were deployed.
+	Resources GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnection `json:"resources"`
+	// Statuses of the deployment.
+	Statuses GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection `json:"statuses"`
+}
+
+// GetId returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetId() string {
+	return v.Id
+}
+
+// GetCreatedAt returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.CreatedAt, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetCreatedAt() time.Time {
+	return v.CreatedAt
+}
+
+// GetTeamSlug returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.TeamSlug, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetTeamSlug() string {
+	return v.TeamSlug
+}
+
+// GetEnvironmentName returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.EnvironmentName, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetEnvironmentName() string {
+	return v.EnvironmentName
+}
+
+// GetRepository returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.Repository, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetRepository() string {
+	return v.Repository
+}
+
+// GetDeployerUsername returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.DeployerUsername, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetDeployerUsername() string {
+	return v.DeployerUsername
+}
+
+// GetCommitSha returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.CommitSha, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetCommitSha() string {
+	return v.CommitSha
+}
+
+// GetTriggerUrl returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.TriggerUrl, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetTriggerUrl() string {
+	return v.TriggerUrl
+}
+
+// GetResources returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.Resources, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetResources() GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnection {
+	return v.Resources
+}
+
+// GetStatuses returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment.Statuses, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeployment) GetStatuses() GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection {
+	return v.Statuses
+}
+
+// GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnection includes the requested fields of the GraphQL type DeploymentResourceConnection.
+type GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnection struct {
+	// List of nodes.
+	Nodes []GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource `json:"nodes"`
+}
+
+// GetNodes returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnection) GetNodes() []GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource {
+	return v.Nodes
+}
+
+// GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource includes the requested fields of the GraphQL type DeploymentResource.
+// The GraphQL type's documentation follows.
+//
+// Resource connected to a deployment.
+type GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource struct {
+	// Globally unique ID of the deployment resource.
+	Id string `json:"id"`
+	// Deployment resource kind.
+	Kind string `json:"kind"`
+	// The name of the resource.
+	Name string `json:"name"`
+}
+
+// GetId returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource) GetId() string {
+	return v.Id
+}
+
+// GetKind returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource.Kind, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource) GetKind() string {
+	return v.Kind
+}
+
+// GetName returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentResourcesDeploymentResourceConnectionNodesDeploymentResource) GetName() string {
+	return v.Name
+}
+
+// GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection includes the requested fields of the GraphQL type DeploymentStatusConnection.
+type GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection struct {
+	// List of nodes.
+	Nodes []GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus `json:"nodes"`
+}
+
+// GetNodes returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection) GetNodes() []GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus {
+	return v.Nodes
+}
+
+// GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus includes the requested fields of the GraphQL type DeploymentStatus.
+// The GraphQL type's documentation follows.
+//
+// Resource connected to a deployment.
+type GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus struct {
+	// Globally unique ID of the deployment resource.
+	Id string `json:"id"`
+	// State of the deployment.
+	State DeploymentStatusState `json:"state"`
+	// Message describing the deployment status.
+	Message string `json:"message"`
+	// Creation timestamp of the deployment status.
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// GetId returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetId() string {
+	return v.Id
+}
+
+// GetState returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.State, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetState() DeploymentStatusState {
+	return v.State
+}
+
+// GetMessage returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetMessage() string {
+	return v.Message
+}
+
+// GetCreatedAt returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus.CreatedAt, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus) GetCreatedAt() time.Time {
+	return v.CreatedAt
+}
+
+// GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// # This type is used for paginating the connection
+//
+// Learn more about how we have implemented pagination in the [GraphQL Best Practices documentation](https://graphql.org/learn/pagination/).
+type GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo struct {
+	// Whether or not there exists a next page in the connection.
+	HasNextPage bool `json:"hasNextPage"`
+	// The cursor for the last item in the edges. This cursor is used when paginating forwards.
+	EndCursor string `json:"endCursor"`
+	// The total amount of items in the connection.
+	TotalCount int `json:"totalCount"`
+}
+
+// GetHasNextPage returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo) GetHasNextPage() bool {
+	return v.HasNextPage
+}
+
+// GetEndCursor returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo) GetEndCursor() string {
+	return v.EndCursor
+}
+
+// GetTotalCount returns GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo.TotalCount, and is useful for accessing the field via an interface.
+func (v *GetTeamDeploymentsTeamDeploymentsDeploymentConnectionPageInfo) GetTotalCount() int {
+	return v.TotalCount
+}
+
+// GetTeamEnvironmentsResponse is returned by GetTeamEnvironments on success.
+type GetTeamEnvironmentsResponse struct {
+	// Get a team by its slug.
+	Team GetTeamEnvironmentsTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamEnvironmentsResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamEnvironmentsResponse) GetTeam() GetTeamEnvironmentsTeam { return v.Team }
+
+// GetTeamEnvironmentsTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamEnvironmentsTeam struct {
+	// Environments for the team.
+	Environments []GetTeamEnvironmentsTeamEnvironmentsTeamEnvironment `json:"environments"`
+}
+
+// GetEnvironments returns GetTeamEnvironmentsTeam.Environments, and is useful for accessing the field via an interface.
+func (v *GetTeamEnvironmentsTeam) GetEnvironments() []GetTeamEnvironmentsTeamEnvironmentsTeamEnvironment {
+	return v.Environments
+}
+
+// GetTeamEnvironmentsTeamEnvironmentsTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type GetTeamEnvironmentsTeamEnvironmentsTeamEnvironment struct {
+	// Get the environment.
+	Environment GetTeamEnvironmentsTeamEnvironmentsTeamEnvironmentEnvironment `json:"environment"`
+	// The Slack alerts channel for the team environment.
+	SlackAlertsChannel string `json:"slackAlertsChannel"`
+}
+
+// GetEnvironment returns GetTeamEnvironmentsTeamEnvironmentsTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *GetTeamEnvironmentsTeamEnvironmentsTeamEnvironment) GetEnvironment() GetTeamEnvironmentsTeamEnvironmentsTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// GetSlackAlertsChannel returns GetTeamEnvironmentsTeamEnvironmentsTeamEnvironment.SlackAlertsChannel, and is useful for accessing the field via an interface.
+func (v *GetTeamEnvironmentsTeamEnvironmentsTeamEnvironment) GetSlackAlertsChannel() string {
+	return v.SlackAlertsChannel
+}
+
+// GetTeamEnvironmentsTeamEnvironmentsTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type GetTeamEnvironmentsTeamEnvironmentsTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns GetTeamEnvironmentsTeamEnvironmentsTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamEnvironmentsTeamEnvironmentsTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// GetTeamIssuesResponse is returned by GetTeamIssues on success.
+type GetTeamIssuesResponse struct {
+	// Get a team by its slug.
+	Team GetTeamIssuesTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamIssuesResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesResponse) GetTeam() GetTeamIssuesTeam { return v.Team }
+
+// GetTeamIssuesTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamIssuesTeam struct {
+	// Issues that affects the team.
+	Issues GetTeamIssuesTeamIssuesIssueConnection `json:"issues"`
+}
+
+// GetIssues returns GetTeamIssuesTeam.Issues, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeam) GetIssues() GetTeamIssuesTeamIssuesIssueConnection { return v.Issues }
+
+// GetTeamIssuesTeamIssuesIssueConnection includes the requested fields of the GraphQL type IssueConnection.
+type GetTeamIssuesTeamIssuesIssueConnection struct {
+	// List of nodes.
+	Nodes []GetTeamIssuesTeamIssuesIssueConnectionNodesIssue `json:"-"`
+	// Pagination information.
+	PageInfo GetTeamIssuesTeamIssuesIssueConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetNodes returns GetTeamIssuesTeamIssuesIssueConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnection) GetNodes() []GetTeamIssuesTeamIssuesIssueConnectionNodesIssue {
+	return v.Nodes
+}
+
+// GetPageInfo returns GetTeamIssuesTeamIssuesIssueConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnection) GetPageInfo() GetTeamIssuesTeamIssuesIssueConnectionPageInfo {
+	return v.PageInfo
+}
+
+func (v *GetTeamIssuesTeamIssuesIssueConnection) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetTeamIssuesTeamIssuesIssueConnection
+		Nodes []json.RawMessage `json:"nodes"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetTeamIssuesTeamIssuesIssueConnection = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Nodes
+		src := firstPass.Nodes
+		*dst = make(
+			[]GetTeamIssuesTeamIssuesIssueConnectionNodesIssue,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			if len(src) != 0 && string(src) != "null" {
+				err = __unmarshalGetTeamIssuesTeamIssuesIssueConnectionNodesIssue(
+					src, dst)
+				if err != nil {
+					return fmt.Errorf(
+						"unable to unmarshal GetTeamIssuesTeamIssuesIssueConnection.Nodes: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetTeamIssuesTeamIssuesIssueConnection struct {
+	Nodes []json.RawMessage `json:"nodes"`
+
+	PageInfo GetTeamIssuesTeamIssuesIssueConnectionPageInfo `json:"pageInfo"`
+}
+
+func (v *GetTeamIssuesTeamIssuesIssueConnection) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetTeamIssuesTeamIssuesIssueConnection) __premarshalJSON() (*__premarshalGetTeamIssuesTeamIssuesIssueConnection, error) {
+	var retval __premarshalGetTeamIssuesTeamIssuesIssueConnection
+
+	{
+
+		dst := &retval.Nodes
+		src := v.Nodes
+		*dst = make(
+			[]json.RawMessage,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			var err error
+			*dst, err = __marshalGetTeamIssuesTeamIssuesIssueConnectionNodesIssue(
+				&src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal GetTeamIssuesTeamIssuesIssueConnection.Nodes: %w", err)
+			}
+		}
+	}
+	retval.PageInfo = v.PageInfo
+	return &retval, nil
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue includes the requested fields of the GraphQL type DeprecatedIngressIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue) GetId() string {
+	return v.Id
+}
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue includes the requested fields of the GraphQL type DeprecatedRegistryIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetId() string {
+	return v.Id
+}
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue includes the requested fields of the GraphQL type FailedSynchronizationIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue) GetId() string {
+	return v.Id
+}
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue includes the requested fields of the GraphQL type InvalidSpecIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue) GetId() string { return v.Id }
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesIssue includes the requested fields of the GraphQL interface Issue.
+//
+// GetTeamIssuesTeamIssuesIssueConnectionNodesIssue is implemented by the following types:
+// GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue
+// GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue
+type GetTeamIssuesTeamIssuesIssueConnectionNodesIssue interface {
+	implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() string
+	// GetId returns the interface-field "id" from its implementation.
+	GetId() string
+	// GetTeamEnvironment returns the interface-field "teamEnvironment" from its implementation.
+	GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment
+	// GetSeverity returns the interface-field "severity" from its implementation.
+	GetSeverity() Severity
+	// GetMessage returns the interface-field "message" from its implementation.
+	GetMessage() string
+}
+
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue) implementsGraphQLInterfaceGetTeamIssuesTeamIssuesIssueConnectionNodesIssue() {
+}
+
+func __unmarshalGetTeamIssuesTeamIssuesIssueConnectionNodesIssue(b []byte, v *GetTeamIssuesTeamIssuesIssueConnectionNodesIssue) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "DeprecatedIngressIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue)
+		return json.Unmarshal(b, *v)
+	case "DeprecatedRegistryIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue)
+		return json.Unmarshal(b, *v)
+	case "FailedSynchronizationIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue)
+		return json.Unmarshal(b, *v)
+	case "InvalidSpecIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue)
+		return json.Unmarshal(b, *v)
+	case "LastRunFailedIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue)
+		return json.Unmarshal(b, *v)
+	case "MissingSbomIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue)
+		return json.Unmarshal(b, *v)
+	case "NoRunningInstancesIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue)
+		return json.Unmarshal(b, *v)
+	case "OpenSearchIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue)
+		return json.Unmarshal(b, *v)
+	case "SqlInstanceStateIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue)
+		return json.Unmarshal(b, *v)
+	case "SqlInstanceVersionIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue)
+		return json.Unmarshal(b, *v)
+	case "ValkeyIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue)
+		return json.Unmarshal(b, *v)
+	case "VulnerableImageIssue":
+		*v = new(GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing Issue.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetTeamIssuesTeamIssuesIssueConnectionNodesIssue: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetTeamIssuesTeamIssuesIssueConnectionNodesIssue(v *GetTeamIssuesTeamIssuesIssueConnectionNodesIssue) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue:
+		typename = "DeprecatedIngressIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedIngressIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue:
+		typename = "DeprecatedRegistryIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesDeprecatedRegistryIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue:
+		typename = "FailedSynchronizationIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesFailedSynchronizationIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue:
+		typename = "InvalidSpecIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesInvalidSpecIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue:
+		typename = "LastRunFailedIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue:
+		typename = "MissingSbomIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue:
+		typename = "NoRunningInstancesIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue:
+		typename = "OpenSearchIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue:
+		typename = "SqlInstanceStateIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue:
+		typename = "SqlInstanceVersionIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue:
+		typename = "ValkeyIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue:
+		typename = "VulnerableImageIssue"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetTeamIssuesTeamIssuesIssueConnectionNodesIssue: "%T"`, v)
+	}
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment struct {
+	// Get the environment.
+	Environment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment) GetEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue includes the requested fields of the GraphQL type LastRunFailedIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue) GetId() string { return v.Id }
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesLastRunFailedIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue includes the requested fields of the GraphQL type MissingSbomIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue) GetId() string { return v.Id }
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesMissingSbomIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue includes the requested fields of the GraphQL type NoRunningInstancesIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue) GetId() string {
+	return v.Id
+}
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesNoRunningInstancesIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue includes the requested fields of the GraphQL type OpenSearchIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue) GetId() string { return v.Id }
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesOpenSearchIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue includes the requested fields of the GraphQL type SqlInstanceStateIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue) GetId() string {
+	return v.Id
+}
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceStateIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue includes the requested fields of the GraphQL type SqlInstanceVersionIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetId() string {
+	return v.Id
+}
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesSqlInstanceVersionIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue includes the requested fields of the GraphQL type ValkeyIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue) GetId() string { return v.Id }
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesValkeyIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue includes the requested fields of the GraphQL type VulnerableImageIssue.
+type GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	TeamEnvironment GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment `json:"teamEnvironment"`
+	Severity        Severity                                                        `json:"severity"`
+	Message         string                                                          `json:"message"`
+}
+
+// GetTypename returns GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue) GetId() string { return v.Id }
+
+// GetTeamEnvironment returns GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue) GetTeamEnvironment() GetTeamIssuesTeamIssuesIssueConnectionNodesIssueTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetSeverity returns GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue.Severity, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue) GetSeverity() Severity {
+	return v.Severity
+}
+
+// GetMessage returns GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue.Message, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionNodesVulnerableImageIssue) GetMessage() string {
+	return v.Message
+}
+
+// GetTeamIssuesTeamIssuesIssueConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// # This type is used for paginating the connection
+//
+// Learn more about how we have implemented pagination in the [GraphQL Best Practices documentation](https://graphql.org/learn/pagination/).
+type GetTeamIssuesTeamIssuesIssueConnectionPageInfo struct {
+	// Whether or not there exists a next page in the connection.
+	HasNextPage bool `json:"hasNextPage"`
+	// The cursor for the last item in the edges. This cursor is used when paginating forwards.
+	EndCursor string `json:"endCursor"`
+	// The total amount of items in the connection.
+	TotalCount int `json:"totalCount"`
+}
+
+// GetHasNextPage returns GetTeamIssuesTeamIssuesIssueConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionPageInfo) GetHasNextPage() bool { return v.HasNextPage }
+
+// GetEndCursor returns GetTeamIssuesTeamIssuesIssueConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionPageInfo) GetEndCursor() string { return v.EndCursor }
+
+// GetTotalCount returns GetTeamIssuesTeamIssuesIssueConnectionPageInfo.TotalCount, and is useful for accessing the field via an interface.
+func (v *GetTeamIssuesTeamIssuesIssueConnectionPageInfo) GetTotalCount() int { return v.TotalCount }
+
+// GetTeamRepositoriesResponse is returned by GetTeamRepositories on success.
+type GetTeamRepositoriesResponse struct {
+	// Get a team by its slug.
+	Team GetTeamRepositoriesTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamRepositoriesResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesResponse) GetTeam() GetTeamRepositoriesTeam { return v.Team }
+
+// GetTeamRepositoriesTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamRepositoriesTeam struct {
+	Repositories GetTeamRepositoriesTeamRepositoriesRepositoryConnection `json:"repositories"`
+}
+
+// GetRepositories returns GetTeamRepositoriesTeam.Repositories, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesTeam) GetRepositories() GetTeamRepositoriesTeamRepositoriesRepositoryConnection {
+	return v.Repositories
+}
+
+// GetTeamRepositoriesTeamRepositoriesRepositoryConnection includes the requested fields of the GraphQL type RepositoryConnection.
+type GetTeamRepositoriesTeamRepositoriesRepositoryConnection struct {
+	// List of nodes.
+	Nodes []GetTeamRepositoriesTeamRepositoriesRepositoryConnectionNodesRepository `json:"nodes"`
+	// Pagination information.
+	PageInfo GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetNodes returns GetTeamRepositoriesTeamRepositoriesRepositoryConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesTeamRepositoriesRepositoryConnection) GetNodes() []GetTeamRepositoriesTeamRepositoriesRepositoryConnectionNodesRepository {
+	return v.Nodes
+}
+
+// GetPageInfo returns GetTeamRepositoriesTeamRepositoriesRepositoryConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesTeamRepositoriesRepositoryConnection) GetPageInfo() GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo {
+	return v.PageInfo
+}
+
+// GetTeamRepositoriesTeamRepositoriesRepositoryConnectionNodesRepository includes the requested fields of the GraphQL type Repository.
+type GetTeamRepositoriesTeamRepositoriesRepositoryConnectionNodesRepository struct {
+	// ID of the repository.
+	Id string `json:"id"`
+	// Name of the repository, with the organization prefix.
+	Name string `json:"name"`
+}
+
+// GetId returns GetTeamRepositoriesTeamRepositoriesRepositoryConnectionNodesRepository.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesTeamRepositoriesRepositoryConnectionNodesRepository) GetId() string {
+	return v.Id
+}
+
+// GetName returns GetTeamRepositoriesTeamRepositoriesRepositoryConnectionNodesRepository.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesTeamRepositoriesRepositoryConnectionNodesRepository) GetName() string {
+	return v.Name
+}
+
+// GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// # This type is used for paginating the connection
+//
+// Learn more about how we have implemented pagination in the [GraphQL Best Practices documentation](https://graphql.org/learn/pagination/).
+type GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo struct {
+	// Whether or not there exists a next page in the connection.
+	HasNextPage bool `json:"hasNextPage"`
+	// The cursor for the last item in the edges. This cursor is used when paginating forwards.
+	EndCursor string `json:"endCursor"`
+	// The total amount of items in the connection.
+	TotalCount int `json:"totalCount"`
+}
+
+// GetHasNextPage returns GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo) GetHasNextPage() bool {
+	return v.HasNextPage
+}
+
+// GetEndCursor returns GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo) GetEndCursor() string {
+	return v.EndCursor
+}
+
+// GetTotalCount returns GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo.TotalCount, and is useful for accessing the field via an interface.
+func (v *GetTeamRepositoriesTeamRepositoriesRepositoryConnectionPageInfo) GetTotalCount() int {
+	return v.TotalCount
+}
+
+// GetTeamSecretsResponse is returned by GetTeamSecrets on success.
+type GetTeamSecretsResponse struct {
+	// Get a team by its slug.
+	Team GetTeamSecretsTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamSecretsResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsResponse) GetTeam() GetTeamSecretsTeam { return v.Team }
+
+// GetTeamSecretsTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamSecretsTeam struct {
+	// Secrets owned by the team.
+	Secrets GetTeamSecretsTeamSecretsSecretConnection `json:"secrets"`
+}
+
+// GetSecrets returns GetTeamSecretsTeam.Secrets, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeam) GetSecrets() GetTeamSecretsTeamSecretsSecretConnection { return v.Secrets }
+
+// GetTeamSecretsTeamSecretsSecretConnection includes the requested fields of the GraphQL type SecretConnection.
+type GetTeamSecretsTeamSecretsSecretConnection struct {
+	// List of nodes.
+	Nodes []GetTeamSecretsTeamSecretsSecretConnectionNodesSecret `json:"nodes"`
+	// Pagination information.
+	PageInfo GetTeamSecretsTeamSecretsSecretConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetNodes returns GetTeamSecretsTeamSecretsSecretConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnection) GetNodes() []GetTeamSecretsTeamSecretsSecretConnectionNodesSecret {
+	return v.Nodes
+}
+
+// GetPageInfo returns GetTeamSecretsTeamSecretsSecretConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnection) GetPageInfo() GetTeamSecretsTeamSecretsSecretConnectionPageInfo {
+	return v.PageInfo
+}
+
+// GetTeamSecretsTeamSecretsSecretConnectionNodesSecret includes the requested fields of the GraphQL type Secret.
+// The GraphQL type's documentation follows.
+//
+// A secret is a collection of secret values.
+type GetTeamSecretsTeamSecretsSecretConnectionNodesSecret struct {
+	// The globally unique ID of the secret.
+	Id string `json:"id"`
+	// The name of the secret.
+	Name string `json:"name"`
+	// Last time the secret was modified.
+	LastModifiedAt time.Time `json:"lastModifiedAt"`
+	// User who last modified the secret.
+	LastModifiedBy GetTeamSecretsTeamSecretsSecretConnectionNodesSecretLastModifiedByUser `json:"lastModifiedBy"`
+	// The environment the secret exists in.
+	Environment GetTeamSecretsTeamSecretsSecretConnectionNodesSecretEnvironmentTeamEnvironment `json:"environment"`
+}
+
+// GetId returns GetTeamSecretsTeamSecretsSecretConnectionNodesSecret.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionNodesSecret) GetId() string { return v.Id }
+
+// GetName returns GetTeamSecretsTeamSecretsSecretConnectionNodesSecret.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionNodesSecret) GetName() string { return v.Name }
+
+// GetLastModifiedAt returns GetTeamSecretsTeamSecretsSecretConnectionNodesSecret.LastModifiedAt, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionNodesSecret) GetLastModifiedAt() time.Time {
+	return v.LastModifiedAt
+}
+
+// GetLastModifiedBy returns GetTeamSecretsTeamSecretsSecretConnectionNodesSecret.LastModifiedBy, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionNodesSecret) GetLastModifiedBy() GetTeamSecretsTeamSecretsSecretConnectionNodesSecretLastModifiedByUser {
+	return v.LastModifiedBy
+}
+
+// GetEnvironment returns GetTeamSecretsTeamSecretsSecretConnectionNodesSecret.Environment, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionNodesSecret) GetEnvironment() GetTeamSecretsTeamSecretsSecretConnectionNodesSecretEnvironmentTeamEnvironment {
+	return v.Environment
+}
+
+// GetTeamSecretsTeamSecretsSecretConnectionNodesSecretEnvironmentTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type GetTeamSecretsTeamSecretsSecretConnectionNodesSecretEnvironmentTeamEnvironment struct {
+	// Name of the team environment.
+	Name string `json:"name"`
+}
+
+// GetName returns GetTeamSecretsTeamSecretsSecretConnectionNodesSecretEnvironmentTeamEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionNodesSecretEnvironmentTeamEnvironment) GetName() string {
+	return v.Name
+}
+
+// GetTeamSecretsTeamSecretsSecretConnectionNodesSecretLastModifiedByUser includes the requested fields of the GraphQL type User.
+// The GraphQL type's documentation follows.
+//
+// The user type represents a user of the Nais platform and the Nais GraphQL API.
+type GetTeamSecretsTeamSecretsSecretConnectionNodesSecretLastModifiedByUser struct {
+	// The full name of the user.
+	Name string `json:"name"`
+	// The email address of the user.
+	Email string `json:"email"`
+}
+
+// GetName returns GetTeamSecretsTeamSecretsSecretConnectionNodesSecretLastModifiedByUser.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionNodesSecretLastModifiedByUser) GetName() string {
+	return v.Name
+}
+
+// GetEmail returns GetTeamSecretsTeamSecretsSecretConnectionNodesSecretLastModifiedByUser.Email, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionNodesSecretLastModifiedByUser) GetEmail() string {
+	return v.Email
+}
+
+// GetTeamSecretsTeamSecretsSecretConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// # This type is used for paginating the connection
+//
+// Learn more about how we have implemented pagination in the [GraphQL Best Practices documentation](https://graphql.org/learn/pagination/).
+type GetTeamSecretsTeamSecretsSecretConnectionPageInfo struct {
+	// Whether or not there exists a next page in the connection.
+	HasNextPage bool `json:"hasNextPage"`
+	// The cursor for the last item in the edges. This cursor is used when paginating forwards.
+	EndCursor string `json:"endCursor"`
+	// The total amount of items in the connection.
+	TotalCount int `json:"totalCount"`
+}
+
+// GetHasNextPage returns GetTeamSecretsTeamSecretsSecretConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionPageInfo) GetHasNextPage() bool {
+	return v.HasNextPage
+}
+
+// GetEndCursor returns GetTeamSecretsTeamSecretsSecretConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionPageInfo) GetEndCursor() string { return v.EndCursor }
+
+// GetTotalCount returns GetTeamSecretsTeamSecretsSecretConnectionPageInfo.TotalCount, and is useful for accessing the field via an interface.
+func (v *GetTeamSecretsTeamSecretsSecretConnectionPageInfo) GetTotalCount() int { return v.TotalCount }
+
+// GetTeamVulnerabilitySummaryResponse is returned by GetTeamVulnerabilitySummary on success.
+type GetTeamVulnerabilitySummaryResponse struct {
+	// Get a team by its slug.
+	Team GetTeamVulnerabilitySummaryTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamVulnerabilitySummaryResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryResponse) GetTeam() GetTeamVulnerabilitySummaryTeam {
+	return v.Team
+}
+
+// GetTeamVulnerabilitySummaryTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamVulnerabilitySummaryTeam struct {
+	VulnerabilitySummary GetTeamVulnerabilitySummaryTeamVulnerabilitySummary `json:"vulnerabilitySummary"`
+}
+
+// GetVulnerabilitySummary returns GetTeamVulnerabilitySummaryTeam.VulnerabilitySummary, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeam) GetVulnerabilitySummary() GetTeamVulnerabilitySummaryTeamVulnerabilitySummary {
+	return v.VulnerabilitySummary
+}
+
+// GetTeamVulnerabilitySummaryTeamVulnerabilitySummary includes the requested fields of the GraphQL type TeamVulnerabilitySummary.
+type GetTeamVulnerabilitySummaryTeamVulnerabilitySummary struct {
+	// Number of vulnerabilities with severity CRITICAL.
+	Critical int `json:"critical"`
+	// Number of vulnerabilities with severity HIGH.
+	High int `json:"high"`
+	// Number of vulnerabilities with severity MEDIUM.
+	Medium int `json:"medium"`
+	// Number of vulnerabilities with severity LOW.
+	Low int `json:"low"`
+	// Number of vulnerabilities with severity UNASSIGNED.
+	Unassigned int `json:"unassigned"`
+	// Risk score of the team.
+	RiskScore int `json:"riskScore"`
+	// Number of workloads with a software bill of materials (SBOM) attached.
+	SbomCount int `json:"sbomCount"`
+	// Coverage of the team.
+	Coverage float64 `json:"coverage"`
+}
+
+// GetCritical returns GetTeamVulnerabilitySummaryTeamVulnerabilitySummary.Critical, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeamVulnerabilitySummary) GetCritical() int { return v.Critical }
+
+// GetHigh returns GetTeamVulnerabilitySummaryTeamVulnerabilitySummary.High, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeamVulnerabilitySummary) GetHigh() int { return v.High }
+
+// GetMedium returns GetTeamVulnerabilitySummaryTeamVulnerabilitySummary.Medium, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeamVulnerabilitySummary) GetMedium() int { return v.Medium }
+
+// GetLow returns GetTeamVulnerabilitySummaryTeamVulnerabilitySummary.Low, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeamVulnerabilitySummary) GetLow() int { return v.Low }
+
+// GetUnassigned returns GetTeamVulnerabilitySummaryTeamVulnerabilitySummary.Unassigned, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeamVulnerabilitySummary) GetUnassigned() int {
+	return v.Unassigned
+}
+
+// GetRiskScore returns GetTeamVulnerabilitySummaryTeamVulnerabilitySummary.RiskScore, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeamVulnerabilitySummary) GetRiskScore() int { return v.RiskScore }
+
+// GetSbomCount returns GetTeamVulnerabilitySummaryTeamVulnerabilitySummary.SbomCount, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeamVulnerabilitySummary) GetSbomCount() int { return v.SbomCount }
+
+// GetCoverage returns GetTeamVulnerabilitySummaryTeamVulnerabilitySummary.Coverage, and is useful for accessing the field via an interface.
+func (v *GetTeamVulnerabilitySummaryTeamVulnerabilitySummary) GetCoverage() float64 {
+	return v.Coverage
+}
+
 // GetTeamWorkloadsResponse is returned by GetTeamWorkloads on success.
 type GetTeamWorkloadsResponse struct {
 	// Get a team by its slug.
@@ -5010,6 +10066,650 @@ type GetTeamWorkloadsTeamWorkloadsWorkloadConnectionNodesWorkloadTotalIssuesIssu
 func (v *GetTeamWorkloadsTeamWorkloadsWorkloadConnectionNodesWorkloadTotalIssuesIssueConnectionPageInfo) GetTotalCount() int {
 	return v.TotalCount
 }
+
+// GetTeamWorkloadsWithFilterResponse is returned by GetTeamWorkloadsWithFilter on success.
+type GetTeamWorkloadsWithFilterResponse struct {
+	// Get a team by its slug.
+	Team GetTeamWorkloadsWithFilterTeam `json:"team"`
+}
+
+// GetTeam returns GetTeamWorkloadsWithFilterResponse.Team, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterResponse) GetTeam() GetTeamWorkloadsWithFilterTeam { return v.Team }
+
+// GetTeamWorkloadsWithFilterTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamWorkloadsWithFilterTeam struct {
+	// Nais workloads owned by the team.
+	Workloads GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection `json:"workloads"`
+}
+
+// GetWorkloads returns GetTeamWorkloadsWithFilterTeam.Workloads, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeam) GetWorkloads() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection {
+	return v.Workloads
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection includes the requested fields of the GraphQL type WorkloadConnection.
+// The GraphQL type's documentation follows.
+//
+// Workload connection.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection struct {
+	// List of nodes.
+	Nodes []GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload `json:"-"`
+	// Pagination information.
+	PageInfo GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetNodes returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection) GetNodes() []GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload {
+	return v.Nodes
+}
+
+// GetPageInfo returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection) GetPageInfo() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo {
+	return v.PageInfo
+}
+
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection
+		Nodes []json.RawMessage `json:"nodes"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Nodes
+		src := firstPass.Nodes
+		*dst = make(
+			[]GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			if len(src) != 0 && string(src) != "null" {
+				err = __unmarshalGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload(
+					src, dst)
+				if err != nil {
+					return fmt.Errorf(
+						"unable to unmarshal GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection.Nodes: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection struct {
+	Nodes []json.RawMessage `json:"nodes"`
+
+	PageInfo GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo `json:"pageInfo"`
+}
+
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection) __premarshalJSON() (*__premarshalGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection, error) {
+	var retval __premarshalGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection
+
+	{
+
+		dst := &retval.Nodes
+		src := v.Nodes
+		*dst = make(
+			[]json.RawMessage,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			var err error
+			*dst, err = __marshalGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload(
+				&src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection.Nodes: %w", err)
+			}
+		}
+	}
+	retval.PageInfo = v.PageInfo
+	return &retval, nil
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication includes the requested fields of the GraphQL type Application.
+// The GraphQL type's documentation follows.
+//
+// An application lets you run one or more instances of a container image on the [Nais platform](https://nais.io/).
+//
+// Learn more about how to create and configure your applications in the [Nais documentation](https://docs.nais.io/workloads/application/).
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication struct {
+	Typename string `json:"__typename"`
+	// Interface for workloads.
+	Id string `json:"id"`
+	// Interface for workloads.
+	Name string `json:"name"`
+	// Interface for workloads.
+	TeamEnvironment GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment `json:"teamEnvironment"`
+	// Interface for workloads.
+	Image GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage `json:"image"`
+	// The application state.
+	ApplicationState ApplicationState `json:"applicationState"`
+	// List of ingresses for the application.
+	Ingresses []GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationIngressesIngress `json:"ingresses"`
+	// Resources for the application.
+	Resources GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResources `json:"resources"`
+}
+
+// GetTypename returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) GetId() string {
+	return v.Id
+}
+
+// GetName returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) GetName() string {
+	return v.Name
+}
+
+// GetTeamEnvironment returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) GetTeamEnvironment() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetImage returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication.Image, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) GetImage() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage {
+	return v.Image
+}
+
+// GetApplicationState returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication.ApplicationState, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) GetApplicationState() ApplicationState {
+	return v.ApplicationState
+}
+
+// GetIngresses returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication.Ingresses, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) GetIngresses() []GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationIngressesIngress {
+	return v.Ingresses
+}
+
+// GetResources returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication.Resources, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) GetResources() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResources {
+	return v.Resources
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationIngressesIngress includes the requested fields of the GraphQL type Ingress.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationIngressesIngress struct {
+	// URL for the ingress.
+	Url string `json:"url"`
+}
+
+// GetUrl returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationIngressesIngress.Url, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationIngressesIngress) GetUrl() string {
+	return v.Url
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResources includes the requested fields of the GraphQL type ApplicationResources.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResources struct {
+	// How many resources are allocated to each instance.
+	Requests GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity `json:"requests"`
+	// Instances using resources above this threshold will be killed.
+	Limits GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity `json:"limits"`
+}
+
+// GetRequests returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResources.Requests, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResources) GetRequests() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity {
+	return v.Requests
+}
+
+// GetLimits returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResources.Limits, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResources) GetLimits() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity {
+	return v.Limits
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity includes the requested fields of the GraphQL type WorkloadResourceQuantity.
+// The GraphQL type's documentation follows.
+//
+// Resource quantities for a workload.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity struct {
+	// The number of CPU cores.
+	Cpu float64 `json:"cpu"`
+	// The amount of memory in bytes.
+	Memory int `json:"memory"`
+}
+
+// GetCpu returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity.Cpu, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity) GetCpu() float64 {
+	return v.Cpu
+}
+
+// GetMemory returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity.Memory, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity) GetMemory() int {
+	return v.Memory
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity includes the requested fields of the GraphQL type WorkloadResourceQuantity.
+// The GraphQL type's documentation follows.
+//
+// Resource quantities for a workload.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity struct {
+	// The number of CPU cores.
+	Cpu float64 `json:"cpu"`
+	// The amount of memory in bytes.
+	Memory int `json:"memory"`
+}
+
+// GetCpu returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity.Cpu, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity) GetCpu() float64 {
+	return v.Cpu
+}
+
+// GetMemory returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity.Memory, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity) GetMemory() int {
+	return v.Memory
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob includes the requested fields of the GraphQL type Job.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob struct {
+	Typename string `json:"__typename"`
+	// Interface for workloads.
+	Id string `json:"id"`
+	// Interface for workloads.
+	Name string `json:"name"`
+	// Interface for workloads.
+	TeamEnvironment GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment `json:"teamEnvironment"`
+	// Interface for workloads.
+	Image GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage `json:"image"`
+	// The state of the Job
+	JobState JobState `json:"jobState"`
+	// Optional schedule for the job. Jobs with no schedule are run once.
+	Schedule GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJobSchedule `json:"schedule"`
+}
+
+// GetTypename returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob.Typename, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob.Id, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob) GetId() string {
+	return v.Id
+}
+
+// GetName returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob) GetName() string {
+	return v.Name
+}
+
+// GetTeamEnvironment returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob) GetTeamEnvironment() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetImage returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob.Image, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob) GetImage() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage {
+	return v.Image
+}
+
+// GetJobState returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob.JobState, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob) GetJobState() JobState {
+	return v.JobState
+}
+
+// GetSchedule returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob.Schedule, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob) GetSchedule() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJobSchedule {
+	return v.Schedule
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJobSchedule includes the requested fields of the GraphQL type JobSchedule.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJobSchedule struct {
+	// The cron expression for the job.
+	Expression string `json:"expression"`
+	// The time zone for the job. Defaults to UTC.
+	TimeZone string `json:"timeZone"`
+}
+
+// GetExpression returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJobSchedule.Expression, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJobSchedule) GetExpression() string {
+	return v.Expression
+}
+
+// GetTimeZone returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJobSchedule.TimeZone, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJobSchedule) GetTimeZone() string {
+	return v.TimeZone
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload includes the requested fields of the GraphQL interface Workload.
+//
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload is implemented by the following types:
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob
+// The GraphQL type's documentation follows.
+//
+// Interface for workloads.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload interface {
+	implementsGraphQLInterfaceGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() string
+	// GetId returns the interface-field "id" from its implementation.
+	// The GraphQL interface field's documentation follows.
+	//
+	// Interface for workloads.
+	GetId() string
+	// GetName returns the interface-field "name" from its implementation.
+	// The GraphQL interface field's documentation follows.
+	//
+	// Interface for workloads.
+	GetName() string
+	// GetTeamEnvironment returns the interface-field "teamEnvironment" from its implementation.
+	// The GraphQL interface field's documentation follows.
+	//
+	// Interface for workloads.
+	GetTeamEnvironment() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment
+	// GetImage returns the interface-field "image" from its implementation.
+	// The GraphQL interface field's documentation follows.
+	//
+	// Interface for workloads.
+	GetImage() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage
+}
+
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication) implementsGraphQLInterfaceGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload() {
+}
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob) implementsGraphQLInterfaceGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload() {
+}
+
+func __unmarshalGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload(b []byte, v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "Application":
+		*v = new(GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication)
+		return json.Unmarshal(b, *v)
+	case "Job":
+		*v = new(GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing Workload.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload(v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication:
+		typename = "Application"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesApplication
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob:
+		typename = "Job"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesJob
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkload: "%T"`, v)
+	}
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage includes the requested fields of the GraphQL type ContainerImage.
+// The GraphQL type's documentation follows.
+//
+// Container image.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage struct {
+	// Name of the container image.
+	Name string `json:"name"`
+	// Tag of the container image.
+	Tag string `json:"tag"`
+	// Get the summary of the vulnerabilities of the image.
+	VulnerabilitySummary GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary `json:"vulnerabilitySummary"`
+}
+
+// GetName returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage) GetName() string {
+	return v.Name
+}
+
+// GetTag returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage.Tag, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage) GetTag() string {
+	return v.Tag
+}
+
+// GetVulnerabilitySummary returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage.VulnerabilitySummary, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImage) GetVulnerabilitySummary() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary {
+	return v.VulnerabilitySummary
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary includes the requested fields of the GraphQL type ImageVulnerabilitySummary.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary struct {
+	// Total number of vulnerabilities.
+	Total int `json:"total"`
+	// Number of vulnerabilities with severity CRITICAL.
+	Critical int `json:"critical"`
+	// Number of vulnerabilities with severity HIGH.
+	High int `json:"high"`
+	// Number of vulnerabilities with severity MEDIUM.
+	Medium int `json:"medium"`
+	// Number of vulnerabilities with severity LOW.
+	Low int `json:"low"`
+	// Number of vulnerabilities with severity UNASSIGNED.
+	Unassigned int `json:"unassigned"`
+	// Risk score of the image.
+	RiskScore int `json:"riskScore"`
+}
+
+// GetTotal returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary.Total, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary) GetTotal() int {
+	return v.Total
+}
+
+// GetCritical returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary.Critical, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary) GetCritical() int {
+	return v.Critical
+}
+
+// GetHigh returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary.High, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary) GetHigh() int {
+	return v.High
+}
+
+// GetMedium returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary.Medium, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary) GetMedium() int {
+	return v.Medium
+}
+
+// GetLow returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary.Low, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary) GetLow() int {
+	return v.Low
+}
+
+// GetUnassigned returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary.Unassigned, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary) GetUnassigned() int {
+	return v.Unassigned
+}
+
+// GetRiskScore returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary.RiskScore, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadImageContainerImageVulnerabilitySummary) GetRiskScore() int {
+	return v.RiskScore
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment struct {
+	// Get the environment.
+	Environment GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironment) GetEnvironment() GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionNodesWorkloadTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// # This type is used for paginating the connection
+//
+// Learn more about how we have implemented pagination in the [GraphQL Best Practices documentation](https://graphql.org/learn/pagination/).
+type GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo struct {
+	// Whether or not there exists a next page in the connection.
+	HasNextPage bool `json:"hasNextPage"`
+	// The cursor for the last item in the edges. This cursor is used when paginating forwards.
+	EndCursor string `json:"endCursor"`
+	// The total amount of items in the connection.
+	TotalCount int `json:"totalCount"`
+}
+
+// GetHasNextPage returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo) GetHasNextPage() bool {
+	return v.HasNextPage
+}
+
+// GetEndCursor returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo) GetEndCursor() string {
+	return v.EndCursor
+}
+
+// GetTotalCount returns GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo.TotalCount, and is useful for accessing the field via an interface.
+func (v *GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo) GetTotalCount() int {
+	return v.TotalCount
+}
+
+// GetTeamsWithFilterResponse is returned by GetTeamsWithFilter on success.
+type GetTeamsWithFilterResponse struct {
+	// Get a list of teams.
+	Teams GetTeamsWithFilterTeamsTeamConnection `json:"teams"`
+}
+
+// GetTeams returns GetTeamsWithFilterResponse.Teams, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterResponse) GetTeams() GetTeamsWithFilterTeamsTeamConnection { return v.Teams }
+
+// GetTeamsWithFilterTeamsTeamConnection includes the requested fields of the GraphQL type TeamConnection.
+type GetTeamsWithFilterTeamsTeamConnection struct {
+	// List of nodes.
+	Nodes []GetTeamsWithFilterTeamsTeamConnectionNodesTeam `json:"nodes"`
+	// Pagination information.
+	PageInfo GetTeamsWithFilterTeamsTeamConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetNodes returns GetTeamsWithFilterTeamsTeamConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterTeamsTeamConnection) GetNodes() []GetTeamsWithFilterTeamsTeamConnectionNodesTeam {
+	return v.Nodes
+}
+
+// GetPageInfo returns GetTeamsWithFilterTeamsTeamConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterTeamsTeamConnection) GetPageInfo() GetTeamsWithFilterTeamsTeamConnectionPageInfo {
+	return v.PageInfo
+}
+
+// GetTeamsWithFilterTeamsTeamConnectionNodesTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type GetTeamsWithFilterTeamsTeamConnectionNodesTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+	// Purpose of the team.
+	Purpose string `json:"purpose"`
+	// Main Slack channel for the team.
+	SlackChannel string `json:"slackChannel"`
+}
+
+// GetSlug returns GetTeamsWithFilterTeamsTeamConnectionNodesTeam.Slug, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterTeamsTeamConnectionNodesTeam) GetSlug() string { return v.Slug }
+
+// GetPurpose returns GetTeamsWithFilterTeamsTeamConnectionNodesTeam.Purpose, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterTeamsTeamConnectionNodesTeam) GetPurpose() string { return v.Purpose }
+
+// GetSlackChannel returns GetTeamsWithFilterTeamsTeamConnectionNodesTeam.SlackChannel, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterTeamsTeamConnectionNodesTeam) GetSlackChannel() string {
+	return v.SlackChannel
+}
+
+// GetTeamsWithFilterTeamsTeamConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// # This type is used for paginating the connection
+//
+// Learn more about how we have implemented pagination in the [GraphQL Best Practices documentation](https://graphql.org/learn/pagination/).
+type GetTeamsWithFilterTeamsTeamConnectionPageInfo struct {
+	// Whether or not there exists a next page in the connection.
+	HasNextPage bool `json:"hasNextPage"`
+	// The cursor for the last item in the edges. This cursor is used when paginating forwards.
+	EndCursor string `json:"endCursor"`
+	// The total amount of items in the connection.
+	TotalCount int `json:"totalCount"`
+}
+
+// GetHasNextPage returns GetTeamsWithFilterTeamsTeamConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterTeamsTeamConnectionPageInfo) GetHasNextPage() bool { return v.HasNextPage }
+
+// GetEndCursor returns GetTeamsWithFilterTeamsTeamConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterTeamsTeamConnectionPageInfo) GetEndCursor() string { return v.EndCursor }
+
+// GetTotalCount returns GetTeamsWithFilterTeamsTeamConnectionPageInfo.TotalCount, and is useful for accessing the field via an interface.
+func (v *GetTeamsWithFilterTeamsTeamConnectionPageInfo) GetTotalCount() int { return v.TotalCount }
 
 // GetValkeyResponse is returned by GetValkey on success.
 type GetValkeyResponse struct {
@@ -5590,6 +11290,29 @@ var AllIssueType = []IssueType{
 	IssueTypeVulnerableImage,
 }
 
+type JobRunState string
+
+const (
+	// Job run is pending.
+	JobRunStatePending JobRunState = "PENDING"
+	// Job run is running.
+	JobRunStateRunning JobRunState = "RUNNING"
+	// Job run is succeeded.
+	JobRunStateSucceeded JobRunState = "SUCCEEDED"
+	// Job run is failed.
+	JobRunStateFailed JobRunState = "FAILED"
+	// Job run is unknown.
+	JobRunStateUnknown JobRunState = "UNKNOWN"
+)
+
+var AllJobRunState = []JobRunState{
+	JobRunStatePending,
+	JobRunStateRunning,
+	JobRunStateSucceeded,
+	JobRunStateFailed,
+	JobRunStateUnknown,
+}
+
 type JobState string
 
 const (
@@ -5781,6 +11504,989 @@ func (v *RestartAppRestartApplicationRestartApplicationPayloadApplication) GetNa
 	return v.Name
 }
 
+// Search filter for filtering search results.
+type SearchFilter struct {
+	// Search filter for filtering search results.
+	Query string `json:"query"`
+	// Search filter for filtering search results.
+	Type SearchType `json:"type"`
+}
+
+// GetQuery returns SearchFilter.Query, and is useful for accessing the field via an interface.
+func (v *SearchFilter) GetQuery() string { return v.Query }
+
+// GetType returns SearchFilter.Type, and is useful for accessing the field via an interface.
+func (v *SearchFilter) GetType() SearchType { return v.Type }
+
+// SearchResponse is returned by Search on success.
+type SearchResponse struct {
+	// Search for entities.
+	Search SearchSearchSearchNodeConnection `json:"search"`
+}
+
+// GetSearch returns SearchResponse.Search, and is useful for accessing the field via an interface.
+func (v *SearchResponse) GetSearch() SearchSearchSearchNodeConnection { return v.Search }
+
+// SearchSearchSearchNodeConnection includes the requested fields of the GraphQL type SearchNodeConnection.
+// The GraphQL type's documentation follows.
+//
+// Search node connection.
+type SearchSearchSearchNodeConnection struct {
+	// List of nodes.
+	Nodes []SearchSearchSearchNodeConnectionNodesSearchNode `json:"-"`
+	// Pagination information.
+	PageInfo SearchSearchSearchNodeConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetNodes returns SearchSearchSearchNodeConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnection) GetNodes() []SearchSearchSearchNodeConnectionNodesSearchNode {
+	return v.Nodes
+}
+
+// GetPageInfo returns SearchSearchSearchNodeConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnection) GetPageInfo() SearchSearchSearchNodeConnectionPageInfo {
+	return v.PageInfo
+}
+
+func (v *SearchSearchSearchNodeConnection) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*SearchSearchSearchNodeConnection
+		Nodes []json.RawMessage `json:"nodes"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.SearchSearchSearchNodeConnection = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Nodes
+		src := firstPass.Nodes
+		*dst = make(
+			[]SearchSearchSearchNodeConnectionNodesSearchNode,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			if len(src) != 0 && string(src) != "null" {
+				err = __unmarshalSearchSearchSearchNodeConnectionNodesSearchNode(
+					src, dst)
+				if err != nil {
+					return fmt.Errorf(
+						"unable to unmarshal SearchSearchSearchNodeConnection.Nodes: %w", err)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalSearchSearchSearchNodeConnection struct {
+	Nodes []json.RawMessage `json:"nodes"`
+
+	PageInfo SearchSearchSearchNodeConnectionPageInfo `json:"pageInfo"`
+}
+
+func (v *SearchSearchSearchNodeConnection) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *SearchSearchSearchNodeConnection) __premarshalJSON() (*__premarshalSearchSearchSearchNodeConnection, error) {
+	var retval __premarshalSearchSearchSearchNodeConnection
+
+	{
+
+		dst := &retval.Nodes
+		src := v.Nodes
+		*dst = make(
+			[]json.RawMessage,
+			len(src))
+		for i, src := range src {
+			dst := &(*dst)[i]
+			var err error
+			*dst, err = __marshalSearchSearchSearchNodeConnectionNodesSearchNode(
+				&src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal SearchSearchSearchNodeConnection.Nodes: %w", err)
+			}
+		}
+	}
+	retval.PageInfo = v.PageInfo
+	return &retval, nil
+}
+
+// SearchSearchSearchNodeConnectionNodesApplication includes the requested fields of the GraphQL type Application.
+// The GraphQL type's documentation follows.
+//
+// An application lets you run one or more instances of a container image on the [Nais platform](https://nais.io/).
+//
+// Learn more about how to create and configure your applications in the [Nais documentation](https://docs.nais.io/workloads/application/).
+type SearchSearchSearchNodeConnectionNodesApplication struct {
+	Typename string `json:"__typename"`
+	// The globally unique ID of the application.
+	Id string `json:"id"`
+	// The name of the application.
+	Name string `json:"name"`
+	// The team environment for the application.
+	TeamEnvironment SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironment `json:"teamEnvironment"`
+	// The team that owns the application.
+	Team SearchSearchSearchNodeConnectionNodesApplicationTeam `json:"team"`
+	// The application state.
+	ApplicationState ApplicationState `json:"applicationState"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesApplication.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplication) GetTypename() string { return v.Typename }
+
+// GetId returns SearchSearchSearchNodeConnectionNodesApplication.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplication) GetId() string { return v.Id }
+
+// GetName returns SearchSearchSearchNodeConnectionNodesApplication.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplication) GetName() string { return v.Name }
+
+// GetTeamEnvironment returns SearchSearchSearchNodeConnectionNodesApplication.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplication) GetTeamEnvironment() SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetTeam returns SearchSearchSearchNodeConnectionNodesApplication.Team, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplication) GetTeam() SearchSearchSearchNodeConnectionNodesApplicationTeam {
+	return v.Team
+}
+
+// GetApplicationState returns SearchSearchSearchNodeConnectionNodesApplication.ApplicationState, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplication) GetApplicationState() ApplicationState {
+	return v.ApplicationState
+}
+
+// SearchSearchSearchNodeConnectionNodesApplicationTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesApplicationTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesApplicationTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplicationTeam) GetSlug() string { return v.Slug }
+
+// SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironment struct {
+	// Get the environment.
+	Environment SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironment) GetEnvironment() SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// SearchSearchSearchNodeConnectionNodesBigQueryDataset includes the requested fields of the GraphQL type BigQueryDataset.
+type SearchSearchSearchNodeConnectionNodesBigQueryDataset struct {
+	Typename        string                                                              `json:"__typename"`
+	Id              string                                                              `json:"id"`
+	Name            string                                                              `json:"name"`
+	Team            SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeam            `json:"team"`
+	TeamEnvironment SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironment `json:"teamEnvironment"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesBigQueryDataset.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDataset) GetTypename() string {
+	return v.Typename
+}
+
+// GetId returns SearchSearchSearchNodeConnectionNodesBigQueryDataset.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDataset) GetId() string { return v.Id }
+
+// GetName returns SearchSearchSearchNodeConnectionNodesBigQueryDataset.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDataset) GetName() string { return v.Name }
+
+// GetTeam returns SearchSearchSearchNodeConnectionNodesBigQueryDataset.Team, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDataset) GetTeam() SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeam {
+	return v.Team
+}
+
+// GetTeamEnvironment returns SearchSearchSearchNodeConnectionNodesBigQueryDataset.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDataset) GetTeamEnvironment() SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeam) GetSlug() string { return v.Slug }
+
+// SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironment struct {
+	// Get the environment.
+	Environment SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironment) GetEnvironment() SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDatasetTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// SearchSearchSearchNodeConnectionNodesBucket includes the requested fields of the GraphQL type Bucket.
+type SearchSearchSearchNodeConnectionNodesBucket struct {
+	Typename        string                                                     `json:"__typename"`
+	Id              string                                                     `json:"id"`
+	Name            string                                                     `json:"name"`
+	Team            SearchSearchSearchNodeConnectionNodesBucketTeam            `json:"team"`
+	TeamEnvironment SearchSearchSearchNodeConnectionNodesBucketTeamEnvironment `json:"teamEnvironment"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesBucket.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBucket) GetTypename() string { return v.Typename }
+
+// GetId returns SearchSearchSearchNodeConnectionNodesBucket.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBucket) GetId() string { return v.Id }
+
+// GetName returns SearchSearchSearchNodeConnectionNodesBucket.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBucket) GetName() string { return v.Name }
+
+// GetTeam returns SearchSearchSearchNodeConnectionNodesBucket.Team, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBucket) GetTeam() SearchSearchSearchNodeConnectionNodesBucketTeam {
+	return v.Team
+}
+
+// GetTeamEnvironment returns SearchSearchSearchNodeConnectionNodesBucket.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBucket) GetTeamEnvironment() SearchSearchSearchNodeConnectionNodesBucketTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// SearchSearchSearchNodeConnectionNodesBucketTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesBucketTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesBucketTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBucketTeam) GetSlug() string { return v.Slug }
+
+// SearchSearchSearchNodeConnectionNodesBucketTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type SearchSearchSearchNodeConnectionNodesBucketTeamEnvironment struct {
+	// Get the environment.
+	Environment SearchSearchSearchNodeConnectionNodesBucketTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns SearchSearchSearchNodeConnectionNodesBucketTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBucketTeamEnvironment) GetEnvironment() SearchSearchSearchNodeConnectionNodesBucketTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// SearchSearchSearchNodeConnectionNodesBucketTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type SearchSearchSearchNodeConnectionNodesBucketTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns SearchSearchSearchNodeConnectionNodesBucketTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesBucketTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// SearchSearchSearchNodeConnectionNodesJob includes the requested fields of the GraphQL type Job.
+type SearchSearchSearchNodeConnectionNodesJob struct {
+	Typename string `json:"__typename"`
+	// The globally unique ID of the job.
+	Id string `json:"id"`
+	// The name of the job.
+	Name string `json:"name"`
+	// The team environment for the job.
+	TeamEnvironment SearchSearchSearchNodeConnectionNodesJobTeamEnvironment `json:"teamEnvironment"`
+	// The team that owns the job.
+	Team SearchSearchSearchNodeConnectionNodesJobTeam `json:"team"`
+	// The state of the Job
+	JobState JobState `json:"jobState"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesJob.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJob) GetTypename() string { return v.Typename }
+
+// GetId returns SearchSearchSearchNodeConnectionNodesJob.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJob) GetId() string { return v.Id }
+
+// GetName returns SearchSearchSearchNodeConnectionNodesJob.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJob) GetName() string { return v.Name }
+
+// GetTeamEnvironment returns SearchSearchSearchNodeConnectionNodesJob.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJob) GetTeamEnvironment() SearchSearchSearchNodeConnectionNodesJobTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// GetTeam returns SearchSearchSearchNodeConnectionNodesJob.Team, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJob) GetTeam() SearchSearchSearchNodeConnectionNodesJobTeam {
+	return v.Team
+}
+
+// GetJobState returns SearchSearchSearchNodeConnectionNodesJob.JobState, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJob) GetJobState() JobState { return v.JobState }
+
+// SearchSearchSearchNodeConnectionNodesJobTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesJobTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesJobTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJobTeam) GetSlug() string { return v.Slug }
+
+// SearchSearchSearchNodeConnectionNodesJobTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type SearchSearchSearchNodeConnectionNodesJobTeamEnvironment struct {
+	// Get the environment.
+	Environment SearchSearchSearchNodeConnectionNodesJobTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns SearchSearchSearchNodeConnectionNodesJobTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJobTeamEnvironment) GetEnvironment() SearchSearchSearchNodeConnectionNodesJobTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// SearchSearchSearchNodeConnectionNodesJobTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type SearchSearchSearchNodeConnectionNodesJobTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns SearchSearchSearchNodeConnectionNodesJobTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesJobTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// SearchSearchSearchNodeConnectionNodesKafkaTopic includes the requested fields of the GraphQL type KafkaTopic.
+type SearchSearchSearchNodeConnectionNodesKafkaTopic struct {
+	Typename        string                                                         `json:"__typename"`
+	Id              string                                                         `json:"id"`
+	Name            string                                                         `json:"name"`
+	Team            SearchSearchSearchNodeConnectionNodesKafkaTopicTeam            `json:"team"`
+	TeamEnvironment SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironment `json:"teamEnvironment"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesKafkaTopic.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopic) GetTypename() string { return v.Typename }
+
+// GetId returns SearchSearchSearchNodeConnectionNodesKafkaTopic.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopic) GetId() string { return v.Id }
+
+// GetName returns SearchSearchSearchNodeConnectionNodesKafkaTopic.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopic) GetName() string { return v.Name }
+
+// GetTeam returns SearchSearchSearchNodeConnectionNodesKafkaTopic.Team, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopic) GetTeam() SearchSearchSearchNodeConnectionNodesKafkaTopicTeam {
+	return v.Team
+}
+
+// GetTeamEnvironment returns SearchSearchSearchNodeConnectionNodesKafkaTopic.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopic) GetTeamEnvironment() SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// SearchSearchSearchNodeConnectionNodesKafkaTopicTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesKafkaTopicTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesKafkaTopicTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopicTeam) GetSlug() string { return v.Slug }
+
+// SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironment struct {
+	// Get the environment.
+	Environment SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironment) GetEnvironment() SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopicTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// SearchSearchSearchNodeConnectionNodesOpenSearch includes the requested fields of the GraphQL type OpenSearch.
+type SearchSearchSearchNodeConnectionNodesOpenSearch struct {
+	Typename        string                                                         `json:"__typename"`
+	Id              string                                                         `json:"id"`
+	Name            string                                                         `json:"name"`
+	Team            SearchSearchSearchNodeConnectionNodesOpenSearchTeam            `json:"team"`
+	TeamEnvironment SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironment `json:"teamEnvironment"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesOpenSearch.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearch) GetTypename() string { return v.Typename }
+
+// GetId returns SearchSearchSearchNodeConnectionNodesOpenSearch.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearch) GetId() string { return v.Id }
+
+// GetName returns SearchSearchSearchNodeConnectionNodesOpenSearch.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearch) GetName() string { return v.Name }
+
+// GetTeam returns SearchSearchSearchNodeConnectionNodesOpenSearch.Team, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearch) GetTeam() SearchSearchSearchNodeConnectionNodesOpenSearchTeam {
+	return v.Team
+}
+
+// GetTeamEnvironment returns SearchSearchSearchNodeConnectionNodesOpenSearch.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearch) GetTeamEnvironment() SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// SearchSearchSearchNodeConnectionNodesOpenSearchTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesOpenSearchTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesOpenSearchTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearchTeam) GetSlug() string { return v.Slug }
+
+// SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironment struct {
+	// Get the environment.
+	Environment SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironment) GetEnvironment() SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearchTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// SearchSearchSearchNodeConnectionNodesSearchNode includes the requested fields of the GraphQL interface SearchNode.
+//
+// SearchSearchSearchNodeConnectionNodesSearchNode is implemented by the following types:
+// SearchSearchSearchNodeConnectionNodesApplication
+// SearchSearchSearchNodeConnectionNodesBigQueryDataset
+// SearchSearchSearchNodeConnectionNodesBucket
+// SearchSearchSearchNodeConnectionNodesJob
+// SearchSearchSearchNodeConnectionNodesKafkaTopic
+// SearchSearchSearchNodeConnectionNodesOpenSearch
+// SearchSearchSearchNodeConnectionNodesSqlInstance
+// SearchSearchSearchNodeConnectionNodesTeam
+// SearchSearchSearchNodeConnectionNodesValkey
+// The GraphQL type's documentation follows.
+//
+// Types that can be searched for.
+type SearchSearchSearchNodeConnectionNodesSearchNode interface {
+	implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() string
+}
+
+func (v *SearchSearchSearchNodeConnectionNodesApplication) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+func (v *SearchSearchSearchNodeConnectionNodesBigQueryDataset) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+func (v *SearchSearchSearchNodeConnectionNodesBucket) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+func (v *SearchSearchSearchNodeConnectionNodesJob) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+func (v *SearchSearchSearchNodeConnectionNodesKafkaTopic) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+func (v *SearchSearchSearchNodeConnectionNodesOpenSearch) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstance) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+func (v *SearchSearchSearchNodeConnectionNodesTeam) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+func (v *SearchSearchSearchNodeConnectionNodesValkey) implementsGraphQLInterfaceSearchSearchSearchNodeConnectionNodesSearchNode() {
+}
+
+func __unmarshalSearchSearchSearchNodeConnectionNodesSearchNode(b []byte, v *SearchSearchSearchNodeConnectionNodesSearchNode) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "Application":
+		*v = new(SearchSearchSearchNodeConnectionNodesApplication)
+		return json.Unmarshal(b, *v)
+	case "BigQueryDataset":
+		*v = new(SearchSearchSearchNodeConnectionNodesBigQueryDataset)
+		return json.Unmarshal(b, *v)
+	case "Bucket":
+		*v = new(SearchSearchSearchNodeConnectionNodesBucket)
+		return json.Unmarshal(b, *v)
+	case "Job":
+		*v = new(SearchSearchSearchNodeConnectionNodesJob)
+		return json.Unmarshal(b, *v)
+	case "KafkaTopic":
+		*v = new(SearchSearchSearchNodeConnectionNodesKafkaTopic)
+		return json.Unmarshal(b, *v)
+	case "OpenSearch":
+		*v = new(SearchSearchSearchNodeConnectionNodesOpenSearch)
+		return json.Unmarshal(b, *v)
+	case "SqlInstance":
+		*v = new(SearchSearchSearchNodeConnectionNodesSqlInstance)
+		return json.Unmarshal(b, *v)
+	case "Team":
+		*v = new(SearchSearchSearchNodeConnectionNodesTeam)
+		return json.Unmarshal(b, *v)
+	case "Valkey":
+		*v = new(SearchSearchSearchNodeConnectionNodesValkey)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing SearchNode.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for SearchSearchSearchNodeConnectionNodesSearchNode: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalSearchSearchSearchNodeConnectionNodesSearchNode(v *SearchSearchSearchNodeConnectionNodesSearchNode) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *SearchSearchSearchNodeConnectionNodesApplication:
+		typename = "Application"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesApplication
+		}{typename, v}
+		return json.Marshal(result)
+	case *SearchSearchSearchNodeConnectionNodesBigQueryDataset:
+		typename = "BigQueryDataset"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesBigQueryDataset
+		}{typename, v}
+		return json.Marshal(result)
+	case *SearchSearchSearchNodeConnectionNodesBucket:
+		typename = "Bucket"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesBucket
+		}{typename, v}
+		return json.Marshal(result)
+	case *SearchSearchSearchNodeConnectionNodesJob:
+		typename = "Job"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesJob
+		}{typename, v}
+		return json.Marshal(result)
+	case *SearchSearchSearchNodeConnectionNodesKafkaTopic:
+		typename = "KafkaTopic"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesKafkaTopic
+		}{typename, v}
+		return json.Marshal(result)
+	case *SearchSearchSearchNodeConnectionNodesOpenSearch:
+		typename = "OpenSearch"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesOpenSearch
+		}{typename, v}
+		return json.Marshal(result)
+	case *SearchSearchSearchNodeConnectionNodesSqlInstance:
+		typename = "SqlInstance"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesSqlInstance
+		}{typename, v}
+		return json.Marshal(result)
+	case *SearchSearchSearchNodeConnectionNodesTeam:
+		typename = "Team"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesTeam
+		}{typename, v}
+		return json.Marshal(result)
+	case *SearchSearchSearchNodeConnectionNodesValkey:
+		typename = "Valkey"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*SearchSearchSearchNodeConnectionNodesValkey
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for SearchSearchSearchNodeConnectionNodesSearchNode: "%T"`, v)
+	}
+}
+
+// SearchSearchSearchNodeConnectionNodesSqlInstance includes the requested fields of the GraphQL type SqlInstance.
+type SearchSearchSearchNodeConnectionNodesSqlInstance struct {
+	Typename        string                                                          `json:"__typename"`
+	Id              string                                                          `json:"id"`
+	Name            string                                                          `json:"name"`
+	Team            SearchSearchSearchNodeConnectionNodesSqlInstanceTeam            `json:"team"`
+	TeamEnvironment SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironment `json:"teamEnvironment"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesSqlInstance.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstance) GetTypename() string { return v.Typename }
+
+// GetId returns SearchSearchSearchNodeConnectionNodesSqlInstance.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstance) GetId() string { return v.Id }
+
+// GetName returns SearchSearchSearchNodeConnectionNodesSqlInstance.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstance) GetName() string { return v.Name }
+
+// GetTeam returns SearchSearchSearchNodeConnectionNodesSqlInstance.Team, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstance) GetTeam() SearchSearchSearchNodeConnectionNodesSqlInstanceTeam {
+	return v.Team
+}
+
+// GetTeamEnvironment returns SearchSearchSearchNodeConnectionNodesSqlInstance.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstance) GetTeamEnvironment() SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// SearchSearchSearchNodeConnectionNodesSqlInstanceTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesSqlInstanceTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesSqlInstanceTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstanceTeam) GetSlug() string { return v.Slug }
+
+// SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironment struct {
+	// Get the environment.
+	Environment SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironment) GetEnvironment() SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesSqlInstanceTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// SearchSearchSearchNodeConnectionNodesTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesTeam struct {
+	Typename string `json:"__typename"`
+	// The globally unique ID of the team.
+	Id string `json:"id"`
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+	// Purpose of the team.
+	Purpose string `json:"purpose"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesTeam.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesTeam) GetTypename() string { return v.Typename }
+
+// GetId returns SearchSearchSearchNodeConnectionNodesTeam.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesTeam) GetId() string { return v.Id }
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesTeam) GetSlug() string { return v.Slug }
+
+// GetPurpose returns SearchSearchSearchNodeConnectionNodesTeam.Purpose, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesTeam) GetPurpose() string { return v.Purpose }
+
+// SearchSearchSearchNodeConnectionNodesValkey includes the requested fields of the GraphQL type Valkey.
+type SearchSearchSearchNodeConnectionNodesValkey struct {
+	Typename        string                                                     `json:"__typename"`
+	Id              string                                                     `json:"id"`
+	Name            string                                                     `json:"name"`
+	Team            SearchSearchSearchNodeConnectionNodesValkeyTeam            `json:"team"`
+	TeamEnvironment SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironment `json:"teamEnvironment"`
+}
+
+// GetTypename returns SearchSearchSearchNodeConnectionNodesValkey.Typename, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesValkey) GetTypename() string { return v.Typename }
+
+// GetId returns SearchSearchSearchNodeConnectionNodesValkey.Id, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesValkey) GetId() string { return v.Id }
+
+// GetName returns SearchSearchSearchNodeConnectionNodesValkey.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesValkey) GetName() string { return v.Name }
+
+// GetTeam returns SearchSearchSearchNodeConnectionNodesValkey.Team, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesValkey) GetTeam() SearchSearchSearchNodeConnectionNodesValkeyTeam {
+	return v.Team
+}
+
+// GetTeamEnvironment returns SearchSearchSearchNodeConnectionNodesValkey.TeamEnvironment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesValkey) GetTeamEnvironment() SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironment {
+	return v.TeamEnvironment
+}
+
+// SearchSearchSearchNodeConnectionNodesValkeyTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// The team type represents a team on the [Nais platform](https://nais.io/).
+//
+// Learn more about what Nais teams are and what they can be used for in the [official Nais documentation](https://docs.nais.io/explanations/team/).
+//
+// External resources (e.g. entraIDGroupID, gitHubTeamSlug) are managed by [Nais API reconcilers](https://github.com/nais/api-reconcilers).
+type SearchSearchSearchNodeConnectionNodesValkeyTeam struct {
+	// Unique slug of the team.
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns SearchSearchSearchNodeConnectionNodesValkeyTeam.Slug, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesValkeyTeam) GetSlug() string { return v.Slug }
+
+// SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironment includes the requested fields of the GraphQL type TeamEnvironment.
+type SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironment struct {
+	// Get the environment.
+	Environment SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironmentEnvironment `json:"environment"`
+}
+
+// GetEnvironment returns SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironment.Environment, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironment) GetEnvironment() SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironmentEnvironment {
+	return v.Environment
+}
+
+// SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironmentEnvironment includes the requested fields of the GraphQL type Environment.
+// The GraphQL type's documentation follows.
+//
+// An environment represents a runtime environment for workloads.
+//
+// Learn more in the [official Nais documentation](https://docs.nais.io/workloads/explanations/environment/).
+type SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironmentEnvironment struct {
+	// Unique name of the environment.
+	Name string `json:"name"`
+}
+
+// GetName returns SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironmentEnvironment.Name, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionNodesValkeyTeamEnvironmentEnvironment) GetName() string {
+	return v.Name
+}
+
+// SearchSearchSearchNodeConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// # This type is used for paginating the connection
+//
+// Learn more about how we have implemented pagination in the [GraphQL Best Practices documentation](https://graphql.org/learn/pagination/).
+type SearchSearchSearchNodeConnectionPageInfo struct {
+	// Whether or not there exists a next page in the connection.
+	HasNextPage bool `json:"hasNextPage"`
+	// The cursor for the last item in the edges. This cursor is used when paginating forwards.
+	EndCursor string `json:"endCursor"`
+	// The total amount of items in the connection.
+	TotalCount int `json:"totalCount"`
+}
+
+// GetHasNextPage returns SearchSearchSearchNodeConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionPageInfo) GetHasNextPage() bool { return v.HasNextPage }
+
+// GetEndCursor returns SearchSearchSearchNodeConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionPageInfo) GetEndCursor() string { return v.EndCursor }
+
+// GetTotalCount returns SearchSearchSearchNodeConnectionPageInfo.TotalCount, and is useful for accessing the field via an interface.
+func (v *SearchSearchSearchNodeConnectionPageInfo) GetTotalCount() int { return v.TotalCount }
+
+// A list of possible search types.
+type SearchType string
+
+const (
+	// Search for teams.
+	SearchTypeTeam SearchType = "TEAM"
+	// Search for applications.
+	SearchTypeApplication     SearchType = "APPLICATION"
+	SearchTypeBigqueryDataset SearchType = "BIGQUERY_DATASET"
+	SearchTypeBucket          SearchType = "BUCKET"
+	SearchTypeJob             SearchType = "JOB"
+	SearchTypeKafkaTopic      SearchType = "KAFKA_TOPIC"
+	SearchTypeOpensearch      SearchType = "OPENSEARCH"
+	SearchTypeSqlInstance     SearchType = "SQL_INSTANCE"
+	SearchTypeValkey          SearchType = "VALKEY"
+)
+
+var AllSearchType = []SearchType{
+	SearchTypeTeam,
+	SearchTypeApplication,
+	SearchTypeBigqueryDataset,
+	SearchTypeBucket,
+	SearchTypeJob,
+	SearchTypeKafkaTopic,
+	SearchTypeOpensearch,
+	SearchTypeSqlInstance,
+	SearchTypeValkey,
+}
+
+// Input for filtering the secrets of a team.
+type SecretFilter struct {
+	// Input for filtering the secrets of a team.
+	InUse bool `json:"inUse"`
+}
+
+// GetInUse returns SecretFilter.InUse, and is useful for accessing the field via an interface.
+func (v *SecretFilter) GetInUse() bool { return v.InUse }
+
 // SetRoleResponse is returned by SetRole on success.
 type SetRoleResponse struct {
 	// Assign a role to a team member
@@ -5909,6 +12615,15 @@ func (v *TeamApplicationsFilter) GetName() string { return v.Name }
 // GetEnvironments returns TeamApplicationsFilter.Environments, and is useful for accessing the field via an interface.
 func (v *TeamApplicationsFilter) GetEnvironments() []string { return v.Environments }
 
+// Input for filtering teams.
+type TeamFilter struct {
+	// Input for filtering teams.
+	HasWorkloads bool `json:"hasWorkloads"`
+}
+
+// GetHasWorkloads returns TeamFilter.HasWorkloads, and is useful for accessing the field via an interface.
+func (v *TeamFilter) GetHasWorkloads() bool { return v.HasWorkloads }
+
 // Team member roles.
 type TeamMemberRole string
 
@@ -5997,6 +12712,56 @@ func (v *TeamMembersTeamMembersTeamMemberConnectionNodesTeamMemberUser) GetName(
 // GetEmail returns TeamMembersTeamMembersTeamMemberConnectionNodesTeamMemberUser.Email, and is useful for accessing the field via an interface.
 func (v *TeamMembersTeamMembersTeamMemberConnectionNodesTeamMemberUser) GetEmail() string {
 	return v.Email
+}
+
+// Ordering options when fetching teams.
+type TeamOrder struct {
+	// Ordering options when fetching teams.
+	Field TeamOrderField `json:"field"`
+	// Ordering options when fetching teams.
+	Direction OrderDirection `json:"direction"`
+}
+
+// GetField returns TeamOrder.Field, and is useful for accessing the field via an interface.
+func (v *TeamOrder) GetField() TeamOrderField { return v.Field }
+
+// GetDirection returns TeamOrder.Direction, and is useful for accessing the field via an interface.
+func (v *TeamOrder) GetDirection() OrderDirection { return v.Direction }
+
+// Possible fields to order teams by.
+type TeamOrderField string
+
+const (
+	// The unique slug of the team.
+	TeamOrderFieldSlug TeamOrderField = "SLUG"
+	// The team's accumulated cost over the last 12 months
+	TeamOrderFieldAccumulatedCost TeamOrderField = "ACCUMULATED_COST"
+	// The accumulated risk score of the teams workloads.
+	TeamOrderFieldRiskScore TeamOrderField = "RISK_SCORE"
+	// The accumulated number of critical vulnerabilities of the teams workloads.
+	TeamOrderFieldCriticalVulnerabilities TeamOrderField = "CRITICAL_VULNERABILITIES"
+	// The accumulated number of high vulnerabilities of the teams workloads.
+	TeamOrderFieldHighVulnerabilities TeamOrderField = "HIGH_VULNERABILITIES"
+	// The accumulated number of medium vulnerabilities of the teams workloads.
+	TeamOrderFieldMediumVulnerabilities TeamOrderField = "MEDIUM_VULNERABILITIES"
+	// The accumulated number of low vulnerabilities of the teams workloads.
+	TeamOrderFieldLowVulnerabilities TeamOrderField = "LOW_VULNERABILITIES"
+	// The accumulated number of unassigned vulnerabilities of the teams workloads.
+	TeamOrderFieldUnassignedVulnerabilities TeamOrderField = "UNASSIGNED_VULNERABILITIES"
+	// The team's software bill of materials (SBOM) coverage.
+	TeamOrderFieldSbomCoverage TeamOrderField = "SBOM_COVERAGE"
+)
+
+var AllTeamOrderField = []TeamOrderField{
+	TeamOrderFieldSlug,
+	TeamOrderFieldAccumulatedCost,
+	TeamOrderFieldRiskScore,
+	TeamOrderFieldCriticalVulnerabilities,
+	TeamOrderFieldHighVulnerabilities,
+	TeamOrderFieldMediumVulnerabilities,
+	TeamOrderFieldLowVulnerabilities,
+	TeamOrderFieldUnassignedVulnerabilities,
+	TeamOrderFieldSbomCoverage,
 }
 
 // TeamStatusMeAuthenticatedUser includes the requested fields of the GraphQL interface AuthenticatedUser.
@@ -6968,6 +13733,24 @@ func (v *TeamStatusResponse) __premarshalJSON() (*__premarshalTeamStatusResponse
 	return &retval, nil
 }
 
+// Input for filtering team workloads.
+type TeamVulnerabilitySummaryFilter struct {
+	// Input for filtering team workloads.
+	Environments []string `json:"environments"`
+}
+
+// GetEnvironments returns TeamVulnerabilitySummaryFilter.Environments, and is useful for accessing the field via an interface.
+func (v *TeamVulnerabilitySummaryFilter) GetEnvironments() []string { return v.Environments }
+
+// Input for filtering team workloads.
+type TeamWorkloadsFilter struct {
+	// Input for filtering team workloads.
+	Environments []string `json:"environments"`
+}
+
+// GetEnvironments returns TeamWorkloadsFilter.Environments, and is useful for accessing the field via an interface.
+func (v *TeamWorkloadsFilter) GetEnvironments() []string { return v.Environments }
+
 // TeamsResponse is returned by Teams on success.
 type TeamsResponse struct {
 	// Get a list of teams.
@@ -7580,6 +14363,38 @@ type __GetAllValkeysInput struct {
 // GetTeamSlug returns __GetAllValkeysInput.TeamSlug, and is useful for accessing the field via an interface.
 func (v *__GetAllValkeysInput) GetTeamSlug() string { return v.TeamSlug }
 
+// __GetApplicationDetailsInput is used internally by genqlient
+type __GetApplicationDetailsInput struct {
+	TeamSlug    string   `json:"teamSlug"`
+	AppName     string   `json:"appName"`
+	Environment []string `json:"environment"`
+}
+
+// GetTeamSlug returns __GetApplicationDetailsInput.TeamSlug, and is useful for accessing the field via an interface.
+func (v *__GetApplicationDetailsInput) GetTeamSlug() string { return v.TeamSlug }
+
+// GetAppName returns __GetApplicationDetailsInput.AppName, and is useful for accessing the field via an interface.
+func (v *__GetApplicationDetailsInput) GetAppName() string { return v.AppName }
+
+// GetEnvironment returns __GetApplicationDetailsInput.Environment, and is useful for accessing the field via an interface.
+func (v *__GetApplicationDetailsInput) GetEnvironment() []string { return v.Environment }
+
+// __GetApplicationInstancesDetailedInput is used internally by genqlient
+type __GetApplicationInstancesDetailedInput struct {
+	TeamSlug    string   `json:"teamSlug"`
+	AppName     string   `json:"appName"`
+	Environment []string `json:"environment"`
+}
+
+// GetTeamSlug returns __GetApplicationInstancesDetailedInput.TeamSlug, and is useful for accessing the field via an interface.
+func (v *__GetApplicationInstancesDetailedInput) GetTeamSlug() string { return v.TeamSlug }
+
+// GetAppName returns __GetApplicationInstancesDetailedInput.AppName, and is useful for accessing the field via an interface.
+func (v *__GetApplicationInstancesDetailedInput) GetAppName() string { return v.AppName }
+
+// GetEnvironment returns __GetApplicationInstancesDetailedInput.Environment, and is useful for accessing the field via an interface.
+func (v *__GetApplicationInstancesDetailedInput) GetEnvironment() []string { return v.Environment }
+
 // __GetApplicationInstancesInput is used internally by genqlient
 type __GetApplicationInstancesInput struct {
 	Team    string                 `json:"team"`
@@ -7620,6 +14435,22 @@ type __GetApplicationNamesInput struct {
 // GetTeam returns __GetApplicationNamesInput.Team, and is useful for accessing the field via an interface.
 func (v *__GetApplicationNamesInput) GetTeam() string { return v.Team }
 
+// __GetJobDetailsInput is used internally by genqlient
+type __GetJobDetailsInput struct {
+	TeamSlug    string   `json:"teamSlug"`
+	JobName     string   `json:"jobName"`
+	Environment []string `json:"environment"`
+}
+
+// GetTeamSlug returns __GetJobDetailsInput.TeamSlug, and is useful for accessing the field via an interface.
+func (v *__GetJobDetailsInput) GetTeamSlug() string { return v.TeamSlug }
+
+// GetJobName returns __GetJobDetailsInput.JobName, and is useful for accessing the field via an interface.
+func (v *__GetJobDetailsInput) GetJobName() string { return v.JobName }
+
+// GetEnvironment returns __GetJobDetailsInput.Environment, and is useful for accessing the field via an interface.
+func (v *__GetJobDetailsInput) GetEnvironment() []string { return v.Environment }
+
 // __GetOpenSearchInput is used internally by genqlient
 type __GetOpenSearchInput struct {
 	Name            string `json:"name"`
@@ -7652,6 +14483,100 @@ func (v *__GetTeamApplicationsInput) GetOrderBy() ApplicationOrder { return v.Or
 // GetFilter returns __GetTeamApplicationsInput.Filter, and is useful for accessing the field via an interface.
 func (v *__GetTeamApplicationsInput) GetFilter() TeamApplicationsFilter { return v.Filter }
 
+// __GetTeamBySlugInput is used internally by genqlient
+type __GetTeamBySlugInput struct {
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns __GetTeamBySlugInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamBySlugInput) GetSlug() string { return v.Slug }
+
+// __GetTeamCostInput is used internally by genqlient
+type __GetTeamCostInput struct {
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns __GetTeamCostInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamCostInput) GetSlug() string { return v.Slug }
+
+// __GetTeamDeploymentsInput is used internally by genqlient
+type __GetTeamDeploymentsInput struct {
+	Slug  string `json:"slug"`
+	First int    `json:"first"`
+}
+
+// GetSlug returns __GetTeamDeploymentsInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamDeploymentsInput) GetSlug() string { return v.Slug }
+
+// GetFirst returns __GetTeamDeploymentsInput.First, and is useful for accessing the field via an interface.
+func (v *__GetTeamDeploymentsInput) GetFirst() int { return v.First }
+
+// __GetTeamEnvironmentsInput is used internally by genqlient
+type __GetTeamEnvironmentsInput struct {
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns __GetTeamEnvironmentsInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamEnvironmentsInput) GetSlug() string { return v.Slug }
+
+// __GetTeamIssuesInput is used internally by genqlient
+type __GetTeamIssuesInput struct {
+	Slug   string      `json:"slug"`
+	Filter IssueFilter `json:"filter"`
+	First  int         `json:"first"`
+}
+
+// GetSlug returns __GetTeamIssuesInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamIssuesInput) GetSlug() string { return v.Slug }
+
+// GetFilter returns __GetTeamIssuesInput.Filter, and is useful for accessing the field via an interface.
+func (v *__GetTeamIssuesInput) GetFilter() IssueFilter { return v.Filter }
+
+// GetFirst returns __GetTeamIssuesInput.First, and is useful for accessing the field via an interface.
+func (v *__GetTeamIssuesInput) GetFirst() int { return v.First }
+
+// __GetTeamRepositoriesInput is used internally by genqlient
+type __GetTeamRepositoriesInput struct {
+	Slug  string `json:"slug"`
+	First int    `json:"first"`
+}
+
+// GetSlug returns __GetTeamRepositoriesInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamRepositoriesInput) GetSlug() string { return v.Slug }
+
+// GetFirst returns __GetTeamRepositoriesInput.First, and is useful for accessing the field via an interface.
+func (v *__GetTeamRepositoriesInput) GetFirst() int { return v.First }
+
+// __GetTeamSecretsInput is used internally by genqlient
+type __GetTeamSecretsInput struct {
+	Slug   string       `json:"slug"`
+	Filter SecretFilter `json:"filter"`
+	First  int          `json:"first"`
+}
+
+// GetSlug returns __GetTeamSecretsInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamSecretsInput) GetSlug() string { return v.Slug }
+
+// GetFilter returns __GetTeamSecretsInput.Filter, and is useful for accessing the field via an interface.
+func (v *__GetTeamSecretsInput) GetFilter() SecretFilter { return v.Filter }
+
+// GetFirst returns __GetTeamSecretsInput.First, and is useful for accessing the field via an interface.
+func (v *__GetTeamSecretsInput) GetFirst() int { return v.First }
+
+// __GetTeamVulnerabilitySummaryInput is used internally by genqlient
+type __GetTeamVulnerabilitySummaryInput struct {
+	Slug   string                         `json:"slug"`
+	Filter TeamVulnerabilitySummaryFilter `json:"filter"`
+}
+
+// GetSlug returns __GetTeamVulnerabilitySummaryInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamVulnerabilitySummaryInput) GetSlug() string { return v.Slug }
+
+// GetFilter returns __GetTeamVulnerabilitySummaryInput.Filter, and is useful for accessing the field via an interface.
+func (v *__GetTeamVulnerabilitySummaryInput) GetFilter() TeamVulnerabilitySummaryFilter {
+	return v.Filter
+}
+
 // __GetTeamWorkloadsInput is used internally by genqlient
 type __GetTeamWorkloadsInput struct {
 	Slug string `json:"slug"`
@@ -7659,6 +14584,38 @@ type __GetTeamWorkloadsInput struct {
 
 // GetSlug returns __GetTeamWorkloadsInput.Slug, and is useful for accessing the field via an interface.
 func (v *__GetTeamWorkloadsInput) GetSlug() string { return v.Slug }
+
+// __GetTeamWorkloadsWithFilterInput is used internally by genqlient
+type __GetTeamWorkloadsWithFilterInput struct {
+	Slug   string              `json:"slug"`
+	Filter TeamWorkloadsFilter `json:"filter"`
+	First  int                 `json:"first"`
+}
+
+// GetSlug returns __GetTeamWorkloadsWithFilterInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetTeamWorkloadsWithFilterInput) GetSlug() string { return v.Slug }
+
+// GetFilter returns __GetTeamWorkloadsWithFilterInput.Filter, and is useful for accessing the field via an interface.
+func (v *__GetTeamWorkloadsWithFilterInput) GetFilter() TeamWorkloadsFilter { return v.Filter }
+
+// GetFirst returns __GetTeamWorkloadsWithFilterInput.First, and is useful for accessing the field via an interface.
+func (v *__GetTeamWorkloadsWithFilterInput) GetFirst() int { return v.First }
+
+// __GetTeamsWithFilterInput is used internally by genqlient
+type __GetTeamsWithFilterInput struct {
+	First   int        `json:"first"`
+	OrderBy TeamOrder  `json:"orderBy"`
+	Filter  TeamFilter `json:"filter"`
+}
+
+// GetFirst returns __GetTeamsWithFilterInput.First, and is useful for accessing the field via an interface.
+func (v *__GetTeamsWithFilterInput) GetFirst() int { return v.First }
+
+// GetOrderBy returns __GetTeamsWithFilterInput.OrderBy, and is useful for accessing the field via an interface.
+func (v *__GetTeamsWithFilterInput) GetOrderBy() TeamOrder { return v.OrderBy }
+
+// GetFilter returns __GetTeamsWithFilterInput.Filter, and is useful for accessing the field via an interface.
+func (v *__GetTeamsWithFilterInput) GetFilter() TeamFilter { return v.Filter }
 
 // __GetValkeyInput is used internally by genqlient
 type __GetValkeyInput struct {
@@ -7703,6 +14660,18 @@ func (v *__RestartAppInput) GetApplication() string { return v.Application }
 
 // GetEnv returns __RestartAppInput.Env, and is useful for accessing the field via an interface.
 func (v *__RestartAppInput) GetEnv() string { return v.Env }
+
+// __SearchInput is used internally by genqlient
+type __SearchInput struct {
+	Filter SearchFilter `json:"filter"`
+	First  int          `json:"first"`
+}
+
+// GetFilter returns __SearchInput.Filter, and is useful for accessing the field via an interface.
+func (v *__SearchInput) GetFilter() SearchFilter { return v.Filter }
+
+// GetFirst returns __SearchInput.First, and is useful for accessing the field via an interface.
+func (v *__SearchInput) GetFirst() int { return v.First }
 
 // __SetRoleInput is used internally by genqlient
 type __SetRoleInput struct {
@@ -8328,6 +15297,172 @@ func GetAllValkeys(
 	return data_, err_
 }
 
+// The query executed by GetApplicationDetails.
+const GetApplicationDetails_Operation = `
+query GetApplicationDetails ($teamSlug: Slug!, $appName: String!, $environment: [String!]) {
+	team(slug: $teamSlug) {
+		applications(filter: {name:$appName,environments:$environment}, first: 1) {
+			nodes {
+				id
+				name
+				state
+				teamEnvironment {
+					environment {
+						name
+					}
+					slackAlertsChannel
+				}
+				image {
+					name
+					tag
+					vulnerabilitySummary {
+						total
+						critical
+						high
+						medium
+						low
+						unassigned
+						riskScore
+					}
+				}
+				resources {
+					requests {
+						cpu
+						memory
+					}
+					limits {
+						cpu
+						memory
+					}
+					scaling {
+						minInstances
+						maxInstances
+						strategies {
+							__typename
+							... on CPUScalingStrategy {
+								threshold
+							}
+							... on KafkaLagScalingStrategy {
+								threshold
+								consumerGroup
+								topicName
+							}
+						}
+					}
+				}
+				ingresses {
+					url
+				}
+				manifest {
+					content
+				}
+				instances {
+					nodes {
+						id
+						name
+						restarts
+						created
+						status {
+							state
+							message
+						}
+					}
+				}
+				issues {
+					nodes {
+						__typename
+						id
+						severity
+						message
+					}
+				}
+				deployments(first: 5) {
+					nodes {
+						id
+						createdAt
+						repository
+						deployerUsername
+						commitSha
+						statuses {
+							nodes {
+								state
+								message
+								createdAt
+							}
+						}
+					}
+				}
+				networkPolicy {
+					inbound {
+						rules {
+							targetWorkloadName
+							targetTeamSlug
+							mutual
+						}
+					}
+					outbound {
+						rules {
+							targetWorkloadName
+							targetTeamSlug
+							mutual
+						}
+						external {
+							__typename
+							target
+							ports
+						}
+					}
+				}
+				authIntegrations {
+					__typename
+					... on EntraIDAuthIntegration {
+						name
+					}
+					... on IDPortenAuthIntegration {
+						name
+					}
+					... on MaskinportenAuthIntegration {
+						name
+					}
+					... on TokenXAuthIntegration {
+						name
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func GetApplicationDetails(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	teamSlug string,
+	appName string,
+	environment []string,
+) (data_ *GetApplicationDetailsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetApplicationDetails",
+		Query:  GetApplicationDetails_Operation,
+		Variables: &__GetApplicationDetailsInput{
+			TeamSlug:    teamSlug,
+			AppName:     appName,
+			Environment: environment,
+		},
+	}
+
+	data_ = &GetApplicationDetailsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetApplicationInstances.
 const GetApplicationInstances_Operation = `
 query GetApplicationInstances ($team: Slug!, $orderBy: ApplicationOrder, $filter: TeamApplicationsFilter) {
@@ -8363,6 +15498,69 @@ func GetApplicationInstances(
 	}
 
 	data_ = &GetApplicationInstancesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetApplicationInstancesDetailed.
+const GetApplicationInstancesDetailed_Operation = `
+query GetApplicationInstancesDetailed ($teamSlug: Slug!, $appName: String!, $environment: [String!]) {
+	team(slug: $teamSlug) {
+		applications(filter: {name:$appName,environments:$environment}, first: 1) {
+			nodes {
+				name
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+				instances {
+					nodes {
+						id
+						name
+						restarts
+						created
+						status {
+							state
+							message
+						}
+						image {
+							name
+							tag
+						}
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func GetApplicationInstancesDetailed(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	teamSlug string,
+	appName string,
+	environment []string,
+) (data_ *GetApplicationInstancesDetailedResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetApplicationInstancesDetailed",
+		Query:  GetApplicationInstancesDetailed_Operation,
+		Variables: &__GetApplicationInstancesDetailedInput{
+			TeamSlug:    teamSlug,
+			AppName:     appName,
+			Environment: environment,
+		},
+	}
+
+	data_ = &GetApplicationInstancesDetailedResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -8454,6 +15652,123 @@ func GetApplicationNames(
 	}
 
 	data_ = &GetApplicationNamesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetJobDetails.
+const GetJobDetails_Operation = `
+query GetJobDetails ($teamSlug: Slug!, $jobName: String!, $environment: [String!]) {
+	team(slug: $teamSlug) {
+		jobs(filter: {name:$jobName,environments:$environment}, first: 1) {
+			nodes {
+				id
+				name
+				state
+				schedule {
+					expression
+					timeZone
+				}
+				teamEnvironment {
+					environment {
+						name
+					}
+					slackAlertsChannel
+				}
+				image {
+					name
+					tag
+					vulnerabilitySummary {
+						total
+						critical
+						high
+						medium
+						low
+						unassigned
+						riskScore
+					}
+				}
+				resources {
+					requests {
+						cpu
+						memory
+					}
+					limits {
+						cpu
+						memory
+					}
+				}
+				manifest {
+					content
+				}
+				runs(first: 10) {
+					nodes {
+						id
+						name
+						startTime
+						completionTime
+						duration
+						status {
+							state
+							message
+						}
+					}
+				}
+				issues {
+					nodes {
+						__typename
+						id
+						severity
+						message
+					}
+				}
+				deployments(first: 5) {
+					nodes {
+						id
+						createdAt
+						repository
+						deployerUsername
+						commitSha
+						statuses {
+							nodes {
+								state
+								message
+								createdAt
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func GetJobDetails(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	teamSlug string,
+	jobName string,
+	environment []string,
+) (data_ *GetJobDetailsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetJobDetails",
+		Query:  GetJobDetails_Operation,
+		Variables: &__GetJobDetailsInput{
+			TeamSlug:    teamSlug,
+			JobName:     jobName,
+			Environment: environment,
+		},
+	}
+
+	data_ = &GetJobDetailsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -8596,6 +15911,436 @@ func GetTeamApplications(
 	return data_, err_
 }
 
+// The query executed by GetTeamBySlug.
+const GetTeamBySlug_Operation = `
+query GetTeamBySlug ($slug: Slug!) {
+	team(slug: $slug) {
+		slug
+		purpose
+		slackChannel
+		lastSuccessfulSync
+		deletionInProgress
+		viewerIsOwner
+		viewerIsMember
+		externalResources {
+			entraIDGroup {
+				groupID
+			}
+			gitHubTeam {
+				slug
+			}
+			googleGroup {
+				email
+			}
+			googleArtifactRegistry {
+				repository
+			}
+		}
+		inventoryCounts {
+			applications {
+				total
+			}
+			jobs {
+				total
+			}
+			sqlInstances {
+				total
+			}
+			buckets {
+				total
+			}
+			bigQueryDatasets {
+				total
+			}
+			kafkaTopics {
+				total
+			}
+			openSearches {
+				total
+			}
+			valkeys {
+				total
+			}
+		}
+	}
+}
+`
+
+func GetTeamBySlug(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+) (data_ *GetTeamBySlugResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamBySlug",
+		Query:  GetTeamBySlug_Operation,
+		Variables: &__GetTeamBySlugInput{
+			Slug: slug,
+		},
+	}
+
+	data_ = &GetTeamBySlugResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamCost.
+const GetTeamCost_Operation = `
+query GetTeamCost ($slug: Slug!) {
+	team(slug: $slug) {
+		cost {
+			monthlySummary {
+				sum
+				series {
+					date
+					cost
+				}
+			}
+		}
+	}
+}
+`
+
+func GetTeamCost(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+) (data_ *GetTeamCostResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamCost",
+		Query:  GetTeamCost_Operation,
+		Variables: &__GetTeamCostInput{
+			Slug: slug,
+		},
+	}
+
+	data_ = &GetTeamCostResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamDeployments.
+const GetTeamDeployments_Operation = `
+query GetTeamDeployments ($slug: Slug!, $first: Int!) {
+	team(slug: $slug) {
+		deployments(first: $first) {
+			nodes {
+				id
+				createdAt
+				teamSlug
+				environmentName
+				repository
+				deployerUsername
+				commitSha
+				triggerUrl
+				resources {
+					nodes {
+						id
+						kind
+						name
+					}
+				}
+				statuses {
+					nodes {
+						id
+						state
+						message
+						createdAt
+					}
+				}
+			}
+			pageInfo {
+				hasNextPage
+				endCursor
+				totalCount
+			}
+		}
+	}
+}
+`
+
+func GetTeamDeployments(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+	first int,
+) (data_ *GetTeamDeploymentsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamDeployments",
+		Query:  GetTeamDeployments_Operation,
+		Variables: &__GetTeamDeploymentsInput{
+			Slug:  slug,
+			First: first,
+		},
+	}
+
+	data_ = &GetTeamDeploymentsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamEnvironments.
+const GetTeamEnvironments_Operation = `
+query GetTeamEnvironments ($slug: Slug!) {
+	team(slug: $slug) {
+		environments {
+			environment {
+				name
+			}
+			slackAlertsChannel
+		}
+	}
+}
+`
+
+func GetTeamEnvironments(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+) (data_ *GetTeamEnvironmentsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamEnvironments",
+		Query:  GetTeamEnvironments_Operation,
+		Variables: &__GetTeamEnvironmentsInput{
+			Slug: slug,
+		},
+	}
+
+	data_ = &GetTeamEnvironmentsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamIssues.
+const GetTeamIssues_Operation = `
+query GetTeamIssues ($slug: Slug!, $filter: IssueFilter, $first: Int!) {
+	team(slug: $slug) {
+		issues(filter: $filter, first: $first) {
+			nodes {
+				__typename
+				id
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+				severity
+				message
+			}
+			pageInfo {
+				hasNextPage
+				endCursor
+				totalCount
+			}
+		}
+	}
+}
+`
+
+func GetTeamIssues(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+	filter IssueFilter,
+	first int,
+) (data_ *GetTeamIssuesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamIssues",
+		Query:  GetTeamIssues_Operation,
+		Variables: &__GetTeamIssuesInput{
+			Slug:   slug,
+			Filter: filter,
+			First:  first,
+		},
+	}
+
+	data_ = &GetTeamIssuesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamRepositories.
+const GetTeamRepositories_Operation = `
+query GetTeamRepositories ($slug: Slug!, $first: Int!) {
+	team(slug: $slug) {
+		repositories(first: $first) {
+			nodes {
+				id
+				name
+			}
+			pageInfo {
+				hasNextPage
+				endCursor
+				totalCount
+			}
+		}
+	}
+}
+`
+
+func GetTeamRepositories(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+	first int,
+) (data_ *GetTeamRepositoriesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamRepositories",
+		Query:  GetTeamRepositories_Operation,
+		Variables: &__GetTeamRepositoriesInput{
+			Slug:  slug,
+			First: first,
+		},
+	}
+
+	data_ = &GetTeamRepositoriesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamSecrets.
+const GetTeamSecrets_Operation = `
+query GetTeamSecrets ($slug: Slug!, $filter: SecretFilter, $first: Int!) {
+	team(slug: $slug) {
+		secrets(filter: $filter, first: $first) {
+			nodes {
+				id
+				name
+				lastModifiedAt
+				lastModifiedBy {
+					name
+					email
+				}
+				environment {
+					name
+				}
+			}
+			pageInfo {
+				hasNextPage
+				endCursor
+				totalCount
+			}
+		}
+	}
+}
+`
+
+func GetTeamSecrets(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+	filter SecretFilter,
+	first int,
+) (data_ *GetTeamSecretsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamSecrets",
+		Query:  GetTeamSecrets_Operation,
+		Variables: &__GetTeamSecretsInput{
+			Slug:   slug,
+			Filter: filter,
+			First:  first,
+		},
+	}
+
+	data_ = &GetTeamSecretsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamVulnerabilitySummary.
+const GetTeamVulnerabilitySummary_Operation = `
+query GetTeamVulnerabilitySummary ($slug: Slug!, $filter: TeamVulnerabilitySummaryFilter) {
+	team(slug: $slug) {
+		vulnerabilitySummary(filter: $filter) {
+			critical
+			high
+			medium
+			low
+			unassigned
+			riskScore
+			sbomCount
+			coverage
+		}
+	}
+}
+`
+
+func GetTeamVulnerabilitySummary(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+	filter TeamVulnerabilitySummaryFilter,
+) (data_ *GetTeamVulnerabilitySummaryResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamVulnerabilitySummary",
+		Query:  GetTeamVulnerabilitySummary_Operation,
+		Variables: &__GetTeamVulnerabilitySummaryInput{
+			Slug:   slug,
+			Filter: filter,
+		},
+	}
+
+	data_ = &GetTeamVulnerabilitySummaryResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetTeamWorkloads.
 const GetTeamWorkloads_Operation = `
 query GetTeamWorkloads ($slug: Slug!) {
@@ -8645,6 +16390,143 @@ func GetTeamWorkloads(
 	}
 
 	data_ = &GetTeamWorkloadsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamWorkloadsWithFilter.
+const GetTeamWorkloadsWithFilter_Operation = `
+query GetTeamWorkloadsWithFilter ($slug: Slug!, $filter: TeamWorkloadsFilter, $first: Int!) {
+	team(slug: $slug) {
+		workloads(filter: $filter, first: $first) {
+			nodes {
+				__typename
+				id
+				name
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+				image {
+					name
+					tag
+					vulnerabilitySummary {
+						total
+						critical
+						high
+						medium
+						low
+						unassigned
+						riskScore
+					}
+				}
+				... on Application {
+					applicationState: state
+					ingresses {
+						url
+					}
+					resources {
+						requests {
+							cpu
+							memory
+						}
+						limits {
+							cpu
+							memory
+						}
+					}
+				}
+				... on Job {
+					jobState: state
+					schedule {
+						expression
+						timeZone
+					}
+				}
+			}
+			pageInfo {
+				hasNextPage
+				endCursor
+				totalCount
+			}
+		}
+	}
+}
+`
+
+func GetTeamWorkloadsWithFilter(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	slug string,
+	filter TeamWorkloadsFilter,
+	first int,
+) (data_ *GetTeamWorkloadsWithFilterResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamWorkloadsWithFilter",
+		Query:  GetTeamWorkloadsWithFilter_Operation,
+		Variables: &__GetTeamWorkloadsWithFilterInput{
+			Slug:   slug,
+			Filter: filter,
+			First:  first,
+		},
+	}
+
+	data_ = &GetTeamWorkloadsWithFilterResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTeamsWithFilter.
+const GetTeamsWithFilter_Operation = `
+query GetTeamsWithFilter ($first: Int!, $orderBy: TeamOrder, $filter: TeamFilter) {
+	teams(first: $first, orderBy: $orderBy, filter: $filter) {
+		nodes {
+			slug
+			purpose
+			slackChannel
+		}
+		pageInfo {
+			hasNextPage
+			endCursor
+			totalCount
+		}
+	}
+}
+`
+
+func GetTeamsWithFilter(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	first int,
+	orderBy TeamOrder,
+	filter TeamFilter,
+) (data_ *GetTeamsWithFilterResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTeamsWithFilter",
+		Query:  GetTeamsWithFilter_Operation,
+		Variables: &__GetTeamsWithFilterInput{
+			First:   first,
+			OrderBy: orderBy,
+			Filter:  filter,
+		},
+	}
+
+	data_ = &GetTeamsWithFilterResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -8817,6 +16699,152 @@ func RestartApp(
 	}
 
 	data_ = &RestartAppResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by Search.
+const Search_Operation = `
+query Search ($filter: SearchFilter!, $first: Int!) {
+	search(filter: $filter, first: $first) {
+		nodes {
+			__typename
+			... on Application {
+				id
+				name
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+				team {
+					slug
+				}
+				applicationState: state
+			}
+			... on Job {
+				id
+				name
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+				team {
+					slug
+				}
+				jobState: state
+			}
+			... on Team {
+				id
+				slug
+				purpose
+			}
+			... on SqlInstance {
+				id
+				name
+				team {
+					slug
+				}
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+			}
+			... on Bucket {
+				id
+				name
+				team {
+					slug
+				}
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+			}
+			... on BigQueryDataset {
+				id
+				name
+				team {
+					slug
+				}
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+			}
+			... on OpenSearch {
+				id
+				name
+				team {
+					slug
+				}
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+			}
+			... on Valkey {
+				id
+				name
+				team {
+					slug
+				}
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+			}
+			... on KafkaTopic {
+				id
+				name
+				team {
+					slug
+				}
+				teamEnvironment {
+					environment {
+						name
+					}
+				}
+			}
+		}
+		pageInfo {
+			hasNextPage
+			endCursor
+			totalCount
+		}
+	}
+}
+`
+
+func Search(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	filter SearchFilter,
+	first int,
+) (data_ *SearchResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "Search",
+		Query:  Search_Operation,
+		Variables: &__SearchInput{
+			Filter: filter,
+			First:  first,
+		},
+	}
+
+	data_ = &SearchResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
