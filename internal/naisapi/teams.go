@@ -9,7 +9,12 @@ import (
 // GetTeamMembersPaginated returns the members of a team with pagination support.
 func GetTeamMembersPaginated(ctx context.Context, slug string, first int, after string) (*gql.GetTeamMembersPaginatedResponse, error) {
 	_ = `# @genqlient
-		query GetTeamMembersPaginated($slug: Slug!, $first: Int!, $after: Cursor) {
+		query GetTeamMembersPaginated(
+			$slug: Slug!,
+			$first: Int!,
+			# @genqlient(omitempty: true)
+			$after: Cursor
+		) {
 			team(slug: $slug) {
 				members(first: $first, after: $after) {
 					nodes {
@@ -109,9 +114,15 @@ func GetTeamEnvironments(ctx context.Context, slug string) (*gql.GetTeamEnvironm
 }
 
 // GetTeamsWithFilter returns teams matching the filter criteria.
-func GetTeamsWithFilter(ctx context.Context, filter gql.TeamFilter, first int, orderBy gql.TeamOrder) (*gql.GetTeamsWithFilterResponse, error) {
+func GetTeamsWithFilter(ctx context.Context, filter *gql.TeamFilter, first int, orderBy *gql.TeamOrder) (*gql.GetTeamsWithFilterResponse, error) {
 	_ = `# @genqlient
-		query GetTeamsWithFilter($first: Int!, $orderBy: TeamOrder, $filter: TeamFilter) {
+		query GetTeamsWithFilter(
+			$first: Int!,
+			# @genqlient(pointer: true, omitempty: true)
+			$orderBy: TeamOrder,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: TeamFilter
+		) {
 			teams(first: $first, orderBy: $orderBy, filter: $filter) {
 				nodes {
 					slug
@@ -185,9 +196,14 @@ func GetTeamDeployments(ctx context.Context, slug string, first int) (*gql.GetTe
 }
 
 // GetTeamIssues returns issues for a team with optional filtering.
-func GetTeamIssues(ctx context.Context, slug string, filter gql.IssueFilter, first int) (*gql.GetTeamIssuesResponse, error) {
+func GetTeamIssues(ctx context.Context, slug string, filter *gql.IssueFilter, first int) (*gql.GetTeamIssuesResponse, error) {
 	_ = `# @genqlient
-		query GetTeamIssues($slug: Slug!, $filter: IssueFilter, $first: Int!) {
+		query GetTeamIssues(
+			$slug: Slug!,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: IssueFilter,
+			$first: Int!
+		) {
 			team(slug: $slug) {
 				issues(filter: $filter, first: $first) {
 					nodes {
@@ -221,7 +237,12 @@ func GetTeamIssues(ctx context.Context, slug string, filter gql.IssueFilter, fir
 // GetTeamIssuesDetailed returns issues for a team with workload information.
 func GetTeamIssuesDetailed(ctx context.Context, slug string, first int, envFilter string, severityFilter *gql.Severity) (*gql.GetTeamIssuesDetailedResponse, error) {
 	_ = `# @genqlient
-		query GetTeamIssuesDetailed($slug: Slug!, $first: Int!, $filter: IssueFilter) {
+		query GetTeamIssuesDetailed(
+			$slug: Slug!,
+			$first: Int!,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: IssueFilter
+		) {
 			team(slug: $slug) {
 				issues(first: $first, filter: $filter) {
 					nodes {
@@ -319,12 +340,15 @@ func GetTeamIssuesDetailed(ctx context.Context, slug string, first int, envFilte
 		return nil, err
 	}
 
-	var filter gql.IssueFilter
-	if envFilter != "" {
-		filter.Environments = []string{envFilter}
-	}
-	if severityFilter != nil {
-		filter.Severity = *severityFilter
+	var filter *gql.IssueFilter
+	if envFilter != "" || severityFilter != nil {
+		filter = &gql.IssueFilter{}
+		if envFilter != "" {
+			filter.Environments = []string{envFilter}
+		}
+		if severityFilter != nil {
+			filter.Severity = *severityFilter
+		}
 	}
 
 	return gql.GetTeamIssuesDetailed(ctx, client, slug, first, filter)
@@ -359,9 +383,13 @@ func GetTeamRepositories(ctx context.Context, slug string, first int) (*gql.GetT
 }
 
 // GetTeamVulnerabilitySummary returns vulnerability summary for a team.
-func GetTeamVulnerabilitySummary(ctx context.Context, slug string, filter gql.TeamVulnerabilitySummaryFilter) (*gql.GetTeamVulnerabilitySummaryResponse, error) {
+func GetTeamVulnerabilitySummary(ctx context.Context, slug string, filter *gql.TeamVulnerabilitySummaryFilter) (*gql.GetTeamVulnerabilitySummaryResponse, error) {
 	_ = `# @genqlient
-		query GetTeamVulnerabilitySummary($slug: Slug!, $filter: TeamVulnerabilitySummaryFilter) {
+		query GetTeamVulnerabilitySummary(
+			$slug: Slug!,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: TeamVulnerabilitySummaryFilter
+		) {
 			team(slug: $slug) {
 				vulnerabilitySummary(filter: $filter) {
 					critical
@@ -420,6 +448,7 @@ func GetAppVulnerabilities(ctx context.Context, teamSlug, appName, environment s
 		$appName: String!,
 		$env: [String!],
 		$first: Int!,
+		# @genqlient(pointer: true, omitempty: true)
 		$filter: ImageVulnerabilityFilter
 	) {
 		team(slug: $teamSlug) {
@@ -462,9 +491,11 @@ func GetAppVulnerabilities(ctx context.Context, teamSlug, appName, environment s
 	}
 
 	envs := []string{environment}
-	var filter gql.ImageVulnerabilityFilter
+	var filter *gql.ImageVulnerabilityFilter
 	if severity != nil {
-		filter.Severity = *severity
+		filter = &gql.ImageVulnerabilityFilter{
+			Severity: *severity,
+		}
 	}
 
 	return gql.GetAppVulnerabilities(ctx, client, teamSlug, appName, envs, first, filter)
@@ -473,7 +504,12 @@ func GetAppVulnerabilities(ctx context.Context, teamSlug, appName, environment s
 // GetTeamAlerts returns alerts for a team with optional filtering.
 func GetTeamAlerts(ctx context.Context, slug string, first int, envFilter string, stateFilter []gql.AlertState) (*gql.GetTeamAlertsResponse, error) {
 	_ = `# @genqlient
-		query GetTeamAlerts($slug: Slug!, $first: Int!, $filter: TeamAlertsFilter) {
+		query GetTeamAlerts(
+			$slug: Slug!,
+			$first: Int!,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: TeamAlertsFilter
+		) {
 			team(slug: $slug) {
 				alerts(first: $first, filter: $filter) {
 					nodes {
@@ -514,12 +550,15 @@ func GetTeamAlerts(ctx context.Context, slug string, first int, envFilter string
 		return nil, err
 	}
 
-	var filter gql.TeamAlertsFilter
-	if envFilter != "" {
-		filter.Environments = []string{envFilter}
-	}
-	if len(stateFilter) > 0 {
-		filter.States = stateFilter
+	var filter *gql.TeamAlertsFilter
+	if envFilter != "" || len(stateFilter) > 0 {
+		filter = &gql.TeamAlertsFilter{}
+		if envFilter != "" {
+			filter.Environments = []string{envFilter}
+		}
+		if len(stateFilter) > 0 {
+			filter.States = stateFilter
+		}
 	}
 
 	return gql.GetTeamAlerts(ctx, client, slug, first, filter)
@@ -534,6 +573,7 @@ func GetJobVulnerabilities(ctx context.Context, teamSlug, jobName, environment s
 		$jobName: String!,
 		$env: [String!],
 		$first: Int!,
+		# @genqlient(pointer: true, omitempty: true)
 		$filter: ImageVulnerabilityFilter
 	) {
 		team(slug: $teamSlug) {
@@ -576,9 +616,11 @@ func GetJobVulnerabilities(ctx context.Context, teamSlug, jobName, environment s
 	}
 
 	envs := []string{environment}
-	var filter gql.ImageVulnerabilityFilter
+	var filter *gql.ImageVulnerabilityFilter
 	if severity != nil {
-		filter.Severity = *severity
+		filter = &gql.ImageVulnerabilityFilter{
+			Severity: *severity,
+		}
 	}
 
 	return gql.GetJobVulnerabilities(ctx, client, teamSlug, jobName, envs, first, filter)

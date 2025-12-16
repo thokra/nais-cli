@@ -92,7 +92,7 @@ func (c *MockClient) ListTeams(ctx context.Context) (*gql.TeamsResponse, error) 
 }
 
 // ListTeamsWithFilter returns teams matching the filter criteria (mock).
-func (c *MockClient) ListTeamsWithFilter(ctx context.Context, filter gql.TeamFilter, first int, orderBy gql.TeamOrder) (*gql.GetTeamsWithFilterResponse, error) {
+func (c *MockClient) ListTeamsWithFilter(ctx context.Context, filter *gql.TeamFilter, first int, orderBy *gql.TeamOrder) (*gql.GetTeamsWithFilterResponse, error) {
 	return &gql.GetTeamsWithFilterResponse{
 		Teams: gql.GetTeamsWithFilterTeamsTeamConnection{
 			Nodes: []gql.GetTeamsWithFilterTeamsTeamConnectionNodesTeam{
@@ -273,11 +273,11 @@ func (c *MockClient) GetTeamEnvironments(ctx context.Context, slug string) (*gql
 }
 
 // ListApplications returns applications for a team (mock).
-func (c *MockClient) ListApplications(ctx context.Context, teamSlug string, orderBy gql.ApplicationOrder, filter gql.TeamApplicationsFilter) (*gql.GetTeamApplicationsResponse, error) {
+func (c *MockClient) ListApplications(ctx context.Context, teamSlug string, orderBy *gql.ApplicationOrder, filter *gql.TeamApplicationsFilter) (*gql.GetTeamApplicationsResponse, error) {
 	apps := c.getMockApplications(teamSlug)
 
 	// Apply filter if specified
-	if filter.Name != "" {
+	if filter != nil && filter.Name != "" {
 		filtered := make([]gql.GetTeamApplicationsTeamApplicationsApplicationConnectionNodesApplication, 0)
 		for _, app := range apps {
 			if app.Name == filter.Name {
@@ -287,7 +287,7 @@ func (c *MockClient) ListApplications(ctx context.Context, teamSlug string, orde
 		apps = filtered
 	}
 
-	if len(filter.Environments) > 0 {
+	if filter != nil && len(filter.Environments) > 0 {
 		filtered := make([]gql.GetTeamApplicationsTeamApplicationsApplicationConnectionNodesApplication, 0)
 		for _, app := range apps {
 			for _, env := range filter.Environments {
@@ -690,7 +690,7 @@ func (c *MockClient) GetApplicationInstances(ctx context.Context, teamSlug, appN
 }
 
 // ListWorkloads returns workloads for a team with filtering options (mock).
-func (c *MockClient) ListWorkloads(ctx context.Context, teamSlug string, filter gql.TeamWorkloadsFilter, first int) (*gql.GetTeamWorkloadsWithFilterResponse, error) {
+func (c *MockClient) ListWorkloads(ctx context.Context, teamSlug string, filter *gql.TeamWorkloadsFilter, first int) (*gql.GetTeamWorkloadsWithFilterResponse, error) {
 	return &gql.GetTeamWorkloadsWithFilterResponse{
 		Team: gql.GetTeamWorkloadsWithFilterTeam{
 			Workloads: gql.GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnection{
@@ -961,7 +961,7 @@ func (c *MockClient) GetTeamDeployments(ctx context.Context, slug string, first 
 }
 
 // GetTeamIssues returns issues for a team with optional filtering (mock).
-func (c *MockClient) GetTeamIssues(ctx context.Context, slug string, filter gql.IssueFilter, first int) (*gql.GetTeamIssuesResponse, error) {
+func (c *MockClient) GetTeamIssues(ctx context.Context, slug string, filter *gql.IssueFilter, first int) (*gql.GetTeamIssuesResponse, error) {
 	return &gql.GetTeamIssuesResponse{
 		Team: gql.GetTeamIssuesTeam{
 			Issues: gql.GetTeamIssuesTeamIssuesIssueConnection{
@@ -994,7 +994,7 @@ func (c *MockClient) GetTeamRepositories(ctx context.Context, slug string, first
 }
 
 // GetTeamVulnerabilitySummary returns vulnerability summary for a team (mock).
-func (c *MockClient) GetTeamVulnerabilitySummary(ctx context.Context, slug string, filter gql.TeamVulnerabilitySummaryFilter) (*gql.GetTeamVulnerabilitySummaryResponse, error) {
+func (c *MockClient) GetTeamVulnerabilitySummary(ctx context.Context, slug string, filter *gql.TeamVulnerabilitySummaryFilter) (*gql.GetTeamVulnerabilitySummaryResponse, error) {
 	return &gql.GetTeamVulnerabilitySummaryResponse{
 		Team: gql.GetTeamVulnerabilitySummaryTeam{
 			VulnerabilitySummary: gql.GetTeamVulnerabilitySummaryTeamVulnerabilitySummary{

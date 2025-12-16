@@ -20,10 +20,10 @@ func list(parentFlags *flag.App) *naistrix.Command {
 		Title: "List applications in a team.",
 		Flags: flags,
 		RunFunc: func(ctx context.Context, args *naistrix.Arguments, out *naistrix.OutputWriter) error {
-			ret, err := app.GetTeamApplications(ctx, flags.Team, gql.ApplicationOrder{
+			ret, err := app.GetTeamApplications(ctx, flags.Team, &gql.ApplicationOrder{
 				Field:     gql.ApplicationOrderFieldIssues,
 				Direction: gql.OrderDirectionDesc,
-			}, gql.TeamApplicationsFilter{Environments: flags.Environment})
+			}, &gql.TeamApplicationsFilter{Environments: flags.Environment})
 			if err != nil {
 				return err
 			}

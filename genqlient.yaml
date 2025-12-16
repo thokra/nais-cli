@@ -16,6 +16,8 @@ bindings:
     type: time.Time
   Date:
     type: time.Time
+    marshaler: github.com/nais/cli/internal/naisapi/scalar.MarshalDate
+    unmarshaler: github.com/nais/cli/internal/naisapi/scalar.UnmarshalDate
   Duration:
     type: time.Duration
 generated: internal/naisapi/gql/generated.go

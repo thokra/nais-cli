@@ -47,7 +47,7 @@ func (c *LiveClient) ListTeams(ctx context.Context) (*gql.TeamsResponse, error) 
 }
 
 // ListTeamsWithFilter returns teams matching the filter criteria.
-func (c *LiveClient) ListTeamsWithFilter(ctx context.Context, filter gql.TeamFilter, first int, orderBy gql.TeamOrder) (*gql.GetTeamsWithFilterResponse, error) {
+func (c *LiveClient) ListTeamsWithFilter(ctx context.Context, filter *gql.TeamFilter, first int, orderBy *gql.TeamOrder) (*gql.GetTeamsWithFilterResponse, error) {
 	return naisapi.GetTeamsWithFilter(ctx, filter, first, orderBy)
 }
 
@@ -82,7 +82,7 @@ func (c *LiveClient) GetTeamEnvironments(ctx context.Context, slug string) (*gql
 }
 
 // ListApplications returns applications for a team.
-func (c *LiveClient) ListApplications(ctx context.Context, teamSlug string, orderBy gql.ApplicationOrder, filter gql.TeamApplicationsFilter) (*gql.GetTeamApplicationsResponse, error) {
+func (c *LiveClient) ListApplications(ctx context.Context, teamSlug string, orderBy *gql.ApplicationOrder, filter *gql.TeamApplicationsFilter) (*gql.GetTeamApplicationsResponse, error) {
 	client, err := naisapi.GraphqlClient(ctx)
 	if err != nil {
 		return nil, err
@@ -103,11 +103,11 @@ func (c *LiveClient) GetApplication(ctx context.Context, teamSlug, name, environ
 		return nil, err
 	}
 
-	filter := gql.TeamApplicationsFilter{
+	filter := &gql.TeamApplicationsFilter{
 		Name:         name,
 		Environments: []string{environment},
 	}
-	resp, err := gql.GetTeamApplications(ctx, client, teamSlug, gql.ApplicationOrder{}, filter)
+	resp, err := gql.GetTeamApplications(ctx, client, teamSlug, nil, filter)
 	if err != nil {
 		return nil, err
 	}
@@ -136,7 +136,7 @@ func (c *LiveClient) GetApplicationInstances(ctx context.Context, teamSlug, appN
 }
 
 // ListWorkloads returns workloads for a team with filtering options.
-func (c *LiveClient) ListWorkloads(ctx context.Context, teamSlug string, filter gql.TeamWorkloadsFilter, first int) (*gql.GetTeamWorkloadsWithFilterResponse, error) {
+func (c *LiveClient) ListWorkloads(ctx context.Context, teamSlug string, filter *gql.TeamWorkloadsFilter, first int) (*gql.GetTeamWorkloadsWithFilterResponse, error) {
 	return naisapi.GetTeamWorkloadsWithFilter(ctx, teamSlug, filter, first)
 }
 
@@ -204,7 +204,7 @@ func (c *LiveClient) GetTeamDeployments(ctx context.Context, slug string, first 
 }
 
 // GetTeamIssues returns issues for a team with optional filtering.
-func (c *LiveClient) GetTeamIssues(ctx context.Context, slug string, filter gql.IssueFilter, first int) (*gql.GetTeamIssuesResponse, error) {
+func (c *LiveClient) GetTeamIssues(ctx context.Context, slug string, filter *gql.IssueFilter, first int) (*gql.GetTeamIssuesResponse, error) {
 	return naisapi.GetTeamIssues(ctx, slug, filter, first)
 }
 
@@ -214,7 +214,7 @@ func (c *LiveClient) GetTeamRepositories(ctx context.Context, slug string, first
 }
 
 // GetTeamVulnerabilitySummary returns vulnerability summary for a team.
-func (c *LiveClient) GetTeamVulnerabilitySummary(ctx context.Context, slug string, filter gql.TeamVulnerabilitySummaryFilter) (*gql.GetTeamVulnerabilitySummaryResponse, error) {
+func (c *LiveClient) GetTeamVulnerabilitySummary(ctx context.Context, slug string, filter *gql.TeamVulnerabilitySummaryFilter) (*gql.GetTeamVulnerabilitySummaryResponse, error) {
 	return naisapi.GetTeamVulnerabilitySummary(ctx, slug, filter)
 }
 

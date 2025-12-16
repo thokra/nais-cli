@@ -176,7 +176,7 @@ func TestMockClient_GetTeamMembersPaginated_AllAtOnce(t *testing.T) {
 func TestMockClient_ListApplications_HealthyScenario(t *testing.T) {
 	client := NewMockClient(ScenarioHealthy)
 
-	resp, err := client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, gql.TeamApplicationsFilter{})
+	resp, err := client.ListApplications(context.Background(), "team-alpha", nil, nil)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -205,7 +205,7 @@ func TestMockClient_ListApplications_HealthyScenario(t *testing.T) {
 func TestMockClient_ListApplications_FailingScenario(t *testing.T) {
 	client := NewMockClient(ScenarioFailingInstance)
 
-	resp, err := client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, gql.TeamApplicationsFilter{})
+	resp, err := client.ListApplications(context.Background(), "team-alpha", nil, nil)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -227,7 +227,7 @@ func TestMockClient_ListApplications_FailingScenario(t *testing.T) {
 func TestMockClient_ListApplications_CrashLoopScenario(t *testing.T) {
 	client := NewMockClient(ScenarioCrashLoop)
 
-	resp, err := client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, gql.TeamApplicationsFilter{})
+	resp, err := client.ListApplications(context.Background(), "team-alpha", nil, nil)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -253,11 +253,11 @@ func TestMockClient_ListApplications_WithFilter(t *testing.T) {
 	client := NewMockClient(ScenarioHealthy)
 
 	// Filter by environment
-	filter := gql.TeamApplicationsFilter{
+	filter := &gql.TeamApplicationsFilter{
 		Environments: []string{"prod"},
 	}
 
-	resp, err := client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, filter)
+	resp, err := client.ListApplications(context.Background(), "team-alpha", nil, filter)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -267,11 +267,11 @@ func TestMockClient_ListApplications_WithFilter(t *testing.T) {
 	}
 
 	// Filter by non-existent environment
-	filter = gql.TeamApplicationsFilter{
+	filter = &gql.TeamApplicationsFilter{
 		Environments: []string{"nonexistent"},
 	}
 
-	resp, err = client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, filter)
+	resp, err = client.ListApplications(context.Background(), "team-alpha", nil, filter)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -284,11 +284,11 @@ func TestMockClient_ListApplications_WithFilter(t *testing.T) {
 func TestMockClient_ListApplications_WithNameFilter(t *testing.T) {
 	client := NewMockClient(ScenarioHealthy)
 
-	filter := gql.TeamApplicationsFilter{
+	filter := &gql.TeamApplicationsFilter{
 		Name: "healthy-app",
 	}
 
-	resp, err := client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, filter)
+	resp, err := client.ListApplications(context.Background(), "team-alpha", nil, filter)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -298,11 +298,11 @@ func TestMockClient_ListApplications_WithNameFilter(t *testing.T) {
 	}
 
 	// Filter by wrong name
-	filter = gql.TeamApplicationsFilter{
+	filter = &gql.TeamApplicationsFilter{
 		Name: "wrong-name",
 	}
 
-	resp, err = client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, filter)
+	resp, err = client.ListApplications(context.Background(), "team-alpha", nil, filter)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -447,7 +447,7 @@ func TestMockClient_SetScenario(t *testing.T) {
 	client := NewMockClient(ScenarioHealthy)
 
 	// Verify healthy scenario
-	resp, _ := client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, gql.TeamApplicationsFilter{})
+	resp, _ := client.ListApplications(context.Background(), "team-alpha", nil, nil)
 	if resp.Team.Applications.Nodes[0].Name != "healthy-app" {
 		t.Error("expected healthy-app in healthy scenario")
 	}
@@ -455,7 +455,7 @@ func TestMockClient_SetScenario(t *testing.T) {
 	// Switch to crashloop scenario
 	client.SetScenario(ScenarioCrashLoop)
 
-	resp, _ = client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, gql.TeamApplicationsFilter{})
+	resp, _ = client.ListApplications(context.Background(), "team-alpha", nil, nil)
 	if resp.Team.Applications.Nodes[0].Name != "crashloop-app" {
 		t.Error("expected crashloop-app after switching scenario")
 	}
@@ -475,7 +475,7 @@ func TestMockClient_AllScenarios(t *testing.T) {
 		t.Run(string(scenario), func(t *testing.T) {
 			client := NewMockClient(scenario)
 
-			resp, err := client.ListApplications(context.Background(), "team-alpha", gql.ApplicationOrder{}, gql.TeamApplicationsFilter{})
+			resp, err := client.ListApplications(context.Background(), "team-alpha", nil, nil)
 			if err != nil {
 				t.Fatalf("unexpected error for scenario %s: %v", scenario, err)
 			}

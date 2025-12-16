@@ -176,6 +176,12 @@ func (ctx *toolContext) handleGetWorkloadCosts(reqCtx context.Context, req mcp.C
 
 		for _, daySeries := range env.Cost.Daily.Series {
 			for _, wl := range daySeries.Workloads {
+				// Skip if workload is nil (can happen if workload data is unavailable)
+				if wl.Workload == nil {
+					totalCost += wl.Cost
+					continue
+				}
+
 				key := fmt.Sprintf("%s/%s/%s", envName, wl.Workload.GetTypename(), wl.Workload.GetName())
 
 				if existing, ok := workloadMap[key]; ok {

@@ -108,9 +108,15 @@ func GetApplicationNames(ctx context.Context, team string) ([]string, error) {
 	return ret, nil
 }
 
-func GetTeamApplications(ctx context.Context, team string, orderBy gql.ApplicationOrder, filter gql.TeamApplicationsFilter) ([]Application, error) {
+func GetTeamApplications(ctx context.Context, team string, orderBy *gql.ApplicationOrder, filter *gql.TeamApplicationsFilter) ([]Application, error) {
 	_ = `# @genqlient
-		query GetTeamApplications($team: Slug!, $orderBy: ApplicationOrder, $filter: TeamApplicationsFilter) {
+		query GetTeamApplications(
+			$team: Slug!,
+			# @genqlient(pointer: true, omitempty: true)
+			$orderBy: ApplicationOrder,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: TeamApplicationsFilter
+		) {
 		  team(slug: $team) {
 			  applications(orderBy: $orderBy, filter: $filter, first: 1000) {
 		      nodes {

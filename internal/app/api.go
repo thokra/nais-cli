@@ -10,7 +10,13 @@ import (
 
 func GetApplicationInstances(ctx context.Context, team, app, env string) ([]string, error) {
 	_ = `# @genqlient
-		query GetApplicationInstances($team: Slug!, $orderBy: ApplicationOrder, $filter: TeamApplicationsFilter) {
+		query GetApplicationInstances(
+			$team: Slug!,
+			# @genqlient(pointer: true, omitempty: true)
+			$orderBy: ApplicationOrder,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: TeamApplicationsFilter
+		) {
 		  team(slug: $team) {
 			  applications(orderBy: $orderBy, filter: $filter, first: 1000) {
 		      nodes {
@@ -34,11 +40,11 @@ func GetApplicationInstances(ctx context.Context, team, app, env string) ([]stri
 		return nil, fmt.Errorf("team must be specified to get application instances")
 	}
 
-	filter := gql.TeamApplicationsFilter{
+	filter := &gql.TeamApplicationsFilter{
 		Environments: []string{env},
 		Name:         app,
 	}
-	orderBy := gql.ApplicationOrder{
+	orderBy := &gql.ApplicationOrder{
 		Field:     gql.ApplicationOrderFieldIssues,
 		Direction: gql.OrderDirectionDesc,
 	}
@@ -71,7 +77,11 @@ func GetApplicationInstances(ctx context.Context, team, app, env string) ([]stri
 
 func ApplicationEnvironments(ctx context.Context, team, appName string) ([]string, error) {
 	_ = `# @genqlient
-		query ApplicationEnvironments($team: Slug!, $filter: TeamApplicationsFilter) {
+		query ApplicationEnvironments(
+			$team: Slug!,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: TeamApplicationsFilter
+		) {
 		  team(slug: $team) {
 			  applications(filter: $filter, first: 1000) {
 		      nodes {
@@ -92,7 +102,7 @@ func ApplicationEnvironments(ctx context.Context, team, appName string) ([]strin
 		return nil, err
 	}
 
-	filter := gql.TeamApplicationsFilter{
+	filter := &gql.TeamApplicationsFilter{
 		Name: appName,
 	}
 

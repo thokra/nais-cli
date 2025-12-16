@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/Khan/genqlient/graphql"
+	"github.com/nais/cli/internal/naisapi/scalar"
 )
 
 // AddTeamMemberAddTeamMemberAddTeamMemberPayload includes the requested fields of the GraphQL type AddTeamMemberPayload.
@@ -9085,7 +9086,7 @@ func (v *GetTeamCostTeamCostMonthlySummary) GetSeries() []GetTeamCostTeamCostMon
 // GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample includes the requested fields of the GraphQL type TeamCostMonthlySample.
 type GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample struct {
 	// The last date with cost data in the month.
-	Date time.Time `json:"date"`
+	Date time.Time `json:"-"`
 	// The total cost for the month.
 	Cost float64 `json:"cost"`
 }
@@ -9098,6 +9099,72 @@ func (v *GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample) GetDate()
 // GetCost returns GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample.Cost, and is useful for accessing the field via an interface.
 func (v *GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample) GetCost() float64 {
 	return v.Cost
+}
+
+func (v *GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample
+		Date json.RawMessage `json:"date"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Date
+		src := firstPass.Date
+		if len(src) != 0 && string(src) != "null" {
+			err = scalar.UnmarshalDate(
+				src, dst)
+			if err != nil {
+				return fmt.Errorf(
+					"unable to unmarshal GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample.Date: %w", err)
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample struct {
+	Date json.RawMessage `json:"date"`
+
+	Cost float64 `json:"cost"`
+}
+
+func (v *GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample) __premarshalJSON() (*__premarshalGetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample, error) {
+	var retval __premarshalGetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample
+
+	{
+
+		dst := &retval.Date
+		src := v.Date
+		var err error
+		*dst, err = scalar.MarshalDate(
+			&src)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"unable to marshal GetTeamCostTeamCostMonthlySummarySeriesTeamCostMonthlySample.Date: %w", err)
+		}
+	}
+	retval.Cost = v.Cost
+	return &retval, nil
 }
 
 // GetTeamDeploymentsResponse is returned by GetTeamDeployments on success.
@@ -12727,7 +12794,7 @@ func (v *GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnviron
 // GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries includes the requested fields of the GraphQL type WorkloadCostSeries.
 type GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries struct {
 	// The date for the cost. When calculating the cost for a monthly period, the date will be the last day of the month that has cost data.
-	Date time.Time `json:"date"`
+	Date time.Time `json:"-"`
 	// The sum of the cost across all workloads.
 	Sum float64 `json:"sum"`
 	// The cost for the workloads in the environment.
@@ -12747,6 +12814,75 @@ func (v *GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnviron
 // GetWorkloads returns GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries.Workloads, and is useful for accessing the field via an interface.
 func (v *GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries) GetWorkloads() []GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSample {
 	return v.Workloads
+}
+
+func (v *GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries
+		Date json.RawMessage `json:"date"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Date
+		src := firstPass.Date
+		if len(src) != 0 && string(src) != "null" {
+			err = scalar.UnmarshalDate(
+				src, dst)
+			if err != nil {
+				return fmt.Errorf(
+					"unable to unmarshal GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries.Date: %w", err)
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries struct {
+	Date json.RawMessage `json:"date"`
+
+	Sum float64 `json:"sum"`
+
+	Workloads []GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSample `json:"workloads"`
+}
+
+func (v *GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries) __premarshalJSON() (*__premarshalGetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries, error) {
+	var retval __premarshalGetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries
+
+	{
+
+		dst := &retval.Date
+		src := v.Date
+		var err error
+		*dst, err = scalar.MarshalDate(
+			&src)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"unable to marshal GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries.Date: %w", err)
+		}
+	}
+	retval.Sum = v.Sum
+	retval.Workloads = v.Workloads
+	return &retval, nil
 }
 
 // GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSample includes the requested fields of the GraphQL type WorkloadCostSample.
@@ -15111,11 +15247,11 @@ func (v *IsAdminResponse) __premarshalJSON() (*__premarshalIsAdminResponse, erro
 }
 
 type IssueFilter struct {
-	ResourceName string       `json:"resourceName,omitempty"`
-	ResourceType ResourceType `json:"resourceType,omitempty"`
-	Environments []string     `json:"environments,omitempty"`
-	Severity     Severity     `json:"severity,omitempty"`
-	IssueType    IssueType    `json:"issueType,omitempty"`
+	ResourceName string       `json:"resourceName"`
+	ResourceType ResourceType `json:"resourceType"`
+	Environments []string     `json:"environments"`
+	Severity     Severity     `json:"severity"`
+	IssueType    IssueType    `json:"issueType"`
 }
 
 // GetResourceName returns IssueFilter.ResourceName, and is useful for accessing the field via an interface.
@@ -18537,15 +18673,15 @@ func (v *__AddTeamMemberInput) GetRole() TeamMemberRole { return v.Role }
 
 // __ApplicationEnvironmentsInput is used internally by genqlient
 type __ApplicationEnvironmentsInput struct {
-	Team   string                 `json:"team"`
-	Filter TeamApplicationsFilter `json:"filter"`
+	Team   string                  `json:"team"`
+	Filter *TeamApplicationsFilter `json:"filter,omitempty"`
 }
 
 // GetTeam returns __ApplicationEnvironmentsInput.Team, and is useful for accessing the field via an interface.
 func (v *__ApplicationEnvironmentsInput) GetTeam() string { return v.Team }
 
 // GetFilter returns __ApplicationEnvironmentsInput.Filter, and is useful for accessing the field via an interface.
-func (v *__ApplicationEnvironmentsInput) GetFilter() TeamApplicationsFilter { return v.Filter }
+func (v *__ApplicationEnvironmentsInput) GetFilter() *TeamApplicationsFilter { return v.Filter }
 
 // __CreateOpenSearchInput is used internally by genqlient
 type __CreateOpenSearchInput struct {
@@ -18669,11 +18805,11 @@ func (v *__GetAllValkeysInput) GetTeamSlug() string { return v.TeamSlug }
 
 // __GetAppVulnerabilitiesInput is used internally by genqlient
 type __GetAppVulnerabilitiesInput struct {
-	TeamSlug string                   `json:"teamSlug"`
-	AppName  string                   `json:"appName"`
-	Env      []string                 `json:"env"`
-	First    int                      `json:"first"`
-	Filter   ImageVulnerabilityFilter `json:"filter"`
+	TeamSlug string                    `json:"teamSlug"`
+	AppName  string                    `json:"appName"`
+	Env      []string                  `json:"env"`
+	First    int                       `json:"first"`
+	Filter   *ImageVulnerabilityFilter `json:"filter,omitempty"`
 }
 
 // GetTeamSlug returns __GetAppVulnerabilitiesInput.TeamSlug, and is useful for accessing the field via an interface.
@@ -18689,7 +18825,7 @@ func (v *__GetAppVulnerabilitiesInput) GetEnv() []string { return v.Env }
 func (v *__GetAppVulnerabilitiesInput) GetFirst() int { return v.First }
 
 // GetFilter returns __GetAppVulnerabilitiesInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetAppVulnerabilitiesInput) GetFilter() ImageVulnerabilityFilter { return v.Filter }
+func (v *__GetAppVulnerabilitiesInput) GetFilter() *ImageVulnerabilityFilter { return v.Filter }
 
 // __GetApplicationDetailsInput is used internally by genqlient
 type __GetApplicationDetailsInput struct {
@@ -18725,19 +18861,19 @@ func (v *__GetApplicationInstancesDetailedInput) GetEnvironment() []string { ret
 
 // __GetApplicationInstancesInput is used internally by genqlient
 type __GetApplicationInstancesInput struct {
-	Team    string                 `json:"team"`
-	OrderBy ApplicationOrder       `json:"orderBy"`
-	Filter  TeamApplicationsFilter `json:"filter"`
+	Team    string                  `json:"team"`
+	OrderBy *ApplicationOrder       `json:"orderBy,omitempty"`
+	Filter  *TeamApplicationsFilter `json:"filter,omitempty"`
 }
 
 // GetTeam returns __GetApplicationInstancesInput.Team, and is useful for accessing the field via an interface.
 func (v *__GetApplicationInstancesInput) GetTeam() string { return v.Team }
 
 // GetOrderBy returns __GetApplicationInstancesInput.OrderBy, and is useful for accessing the field via an interface.
-func (v *__GetApplicationInstancesInput) GetOrderBy() ApplicationOrder { return v.OrderBy }
+func (v *__GetApplicationInstancesInput) GetOrderBy() *ApplicationOrder { return v.OrderBy }
 
 // GetFilter returns __GetApplicationInstancesInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetApplicationInstancesInput) GetFilter() TeamApplicationsFilter { return v.Filter }
+func (v *__GetApplicationInstancesInput) GetFilter() *TeamApplicationsFilter { return v.Filter }
 
 // __GetApplicationIssuesInput is used internally by genqlient
 type __GetApplicationIssuesInput struct {
@@ -18781,11 +18917,11 @@ func (v *__GetJobDetailsInput) GetEnvironment() []string { return v.Environment 
 
 // __GetJobVulnerabilitiesInput is used internally by genqlient
 type __GetJobVulnerabilitiesInput struct {
-	TeamSlug string                   `json:"teamSlug"`
-	JobName  string                   `json:"jobName"`
-	Env      []string                 `json:"env"`
-	First    int                      `json:"first"`
-	Filter   ImageVulnerabilityFilter `json:"filter"`
+	TeamSlug string                    `json:"teamSlug"`
+	JobName  string                    `json:"jobName"`
+	Env      []string                  `json:"env"`
+	First    int                       `json:"first"`
+	Filter   *ImageVulnerabilityFilter `json:"filter,omitempty"`
 }
 
 // GetTeamSlug returns __GetJobVulnerabilitiesInput.TeamSlug, and is useful for accessing the field via an interface.
@@ -18801,7 +18937,7 @@ func (v *__GetJobVulnerabilitiesInput) GetEnv() []string { return v.Env }
 func (v *__GetJobVulnerabilitiesInput) GetFirst() int { return v.First }
 
 // GetFilter returns __GetJobVulnerabilitiesInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetJobVulnerabilitiesInput) GetFilter() ImageVulnerabilityFilter { return v.Filter }
+func (v *__GetJobVulnerabilitiesInput) GetFilter() *ImageVulnerabilityFilter { return v.Filter }
 
 // __GetOpenSearchInput is used internally by genqlient
 type __GetOpenSearchInput struct {
@@ -18821,9 +18957,9 @@ func (v *__GetOpenSearchInput) GetTeamSlug() string { return v.TeamSlug }
 
 // __GetTeamAlertsInput is used internally by genqlient
 type __GetTeamAlertsInput struct {
-	Slug   string           `json:"slug"`
-	First  int              `json:"first"`
-	Filter TeamAlertsFilter `json:"filter"`
+	Slug   string            `json:"slug"`
+	First  int               `json:"first"`
+	Filter *TeamAlertsFilter `json:"filter,omitempty"`
 }
 
 // GetSlug returns __GetTeamAlertsInput.Slug, and is useful for accessing the field via an interface.
@@ -18833,23 +18969,23 @@ func (v *__GetTeamAlertsInput) GetSlug() string { return v.Slug }
 func (v *__GetTeamAlertsInput) GetFirst() int { return v.First }
 
 // GetFilter returns __GetTeamAlertsInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetTeamAlertsInput) GetFilter() TeamAlertsFilter { return v.Filter }
+func (v *__GetTeamAlertsInput) GetFilter() *TeamAlertsFilter { return v.Filter }
 
 // __GetTeamApplicationsInput is used internally by genqlient
 type __GetTeamApplicationsInput struct {
-	Team    string                 `json:"team"`
-	OrderBy ApplicationOrder       `json:"orderBy"`
-	Filter  TeamApplicationsFilter `json:"filter"`
+	Team    string                  `json:"team"`
+	OrderBy *ApplicationOrder       `json:"orderBy,omitempty"`
+	Filter  *TeamApplicationsFilter `json:"filter,omitempty"`
 }
 
 // GetTeam returns __GetTeamApplicationsInput.Team, and is useful for accessing the field via an interface.
 func (v *__GetTeamApplicationsInput) GetTeam() string { return v.Team }
 
 // GetOrderBy returns __GetTeamApplicationsInput.OrderBy, and is useful for accessing the field via an interface.
-func (v *__GetTeamApplicationsInput) GetOrderBy() ApplicationOrder { return v.OrderBy }
+func (v *__GetTeamApplicationsInput) GetOrderBy() *ApplicationOrder { return v.OrderBy }
 
 // GetFilter returns __GetTeamApplicationsInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetTeamApplicationsInput) GetFilter() TeamApplicationsFilter { return v.Filter }
+func (v *__GetTeamApplicationsInput) GetFilter() *TeamApplicationsFilter { return v.Filter }
 
 // __GetTeamBySlugInput is used internally by genqlient
 type __GetTeamBySlugInput struct {
@@ -18889,9 +19025,9 @@ func (v *__GetTeamEnvironmentsInput) GetSlug() string { return v.Slug }
 
 // __GetTeamIssuesDetailedInput is used internally by genqlient
 type __GetTeamIssuesDetailedInput struct {
-	Slug   string      `json:"slug"`
-	First  int         `json:"first"`
-	Filter IssueFilter `json:"filter"`
+	Slug   string       `json:"slug"`
+	First  int          `json:"first"`
+	Filter *IssueFilter `json:"filter,omitempty"`
 }
 
 // GetSlug returns __GetTeamIssuesDetailedInput.Slug, and is useful for accessing the field via an interface.
@@ -18901,20 +19037,20 @@ func (v *__GetTeamIssuesDetailedInput) GetSlug() string { return v.Slug }
 func (v *__GetTeamIssuesDetailedInput) GetFirst() int { return v.First }
 
 // GetFilter returns __GetTeamIssuesDetailedInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetTeamIssuesDetailedInput) GetFilter() IssueFilter { return v.Filter }
+func (v *__GetTeamIssuesDetailedInput) GetFilter() *IssueFilter { return v.Filter }
 
 // __GetTeamIssuesInput is used internally by genqlient
 type __GetTeamIssuesInput struct {
-	Slug   string      `json:"slug"`
-	Filter IssueFilter `json:"filter"`
-	First  int         `json:"first"`
+	Slug   string       `json:"slug"`
+	Filter *IssueFilter `json:"filter,omitempty"`
+	First  int          `json:"first"`
 }
 
 // GetSlug returns __GetTeamIssuesInput.Slug, and is useful for accessing the field via an interface.
 func (v *__GetTeamIssuesInput) GetSlug() string { return v.Slug }
 
 // GetFilter returns __GetTeamIssuesInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetTeamIssuesInput) GetFilter() IssueFilter { return v.Filter }
+func (v *__GetTeamIssuesInput) GetFilter() *IssueFilter { return v.Filter }
 
 // GetFirst returns __GetTeamIssuesInput.First, and is useful for accessing the field via an interface.
 func (v *__GetTeamIssuesInput) GetFirst() int { return v.First }
@@ -18923,7 +19059,7 @@ func (v *__GetTeamIssuesInput) GetFirst() int { return v.First }
 type __GetTeamMembersPaginatedInput struct {
 	Slug  string `json:"slug"`
 	First int    `json:"first"`
-	After string `json:"after"`
+	After string `json:"after,omitempty"`
 }
 
 // GetSlug returns __GetTeamMembersPaginatedInput.Slug, and is useful for accessing the field via an interface.
@@ -18949,23 +19085,23 @@ func (v *__GetTeamRepositoriesInput) GetFirst() int { return v.First }
 
 // __GetTeamVulnerabilitySummaryInput is used internally by genqlient
 type __GetTeamVulnerabilitySummaryInput struct {
-	Slug   string                         `json:"slug"`
-	Filter TeamVulnerabilitySummaryFilter `json:"filter"`
+	Slug   string                          `json:"slug"`
+	Filter *TeamVulnerabilitySummaryFilter `json:"filter,omitempty"`
 }
 
 // GetSlug returns __GetTeamVulnerabilitySummaryInput.Slug, and is useful for accessing the field via an interface.
 func (v *__GetTeamVulnerabilitySummaryInput) GetSlug() string { return v.Slug }
 
 // GetFilter returns __GetTeamVulnerabilitySummaryInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetTeamVulnerabilitySummaryInput) GetFilter() TeamVulnerabilitySummaryFilter {
+func (v *__GetTeamVulnerabilitySummaryInput) GetFilter() *TeamVulnerabilitySummaryFilter {
 	return v.Filter
 }
 
 // __GetTeamWorkloadCostsInput is used internally by genqlient
 type __GetTeamWorkloadCostsInput struct {
 	TeamSlug string    `json:"teamSlug"`
-	From     time.Time `json:"from"`
-	To       time.Time `json:"to"`
+	From     time.Time `json:"-"`
+	To       time.Time `json:"-"`
 }
 
 // GetTeamSlug returns __GetTeamWorkloadCostsInput.TeamSlug, and is useful for accessing the field via an interface.
@@ -18976,6 +19112,100 @@ func (v *__GetTeamWorkloadCostsInput) GetFrom() time.Time { return v.From }
 
 // GetTo returns __GetTeamWorkloadCostsInput.To, and is useful for accessing the field via an interface.
 func (v *__GetTeamWorkloadCostsInput) GetTo() time.Time { return v.To }
+
+func (v *__GetTeamWorkloadCostsInput) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*__GetTeamWorkloadCostsInput
+		From json.RawMessage `json:"from"`
+		To   json.RawMessage `json:"to"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.__GetTeamWorkloadCostsInput = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.From
+		src := firstPass.From
+		if len(src) != 0 && string(src) != "null" {
+			err = scalar.UnmarshalDate(
+				src, dst)
+			if err != nil {
+				return fmt.Errorf(
+					"unable to unmarshal __GetTeamWorkloadCostsInput.From: %w", err)
+			}
+		}
+	}
+
+	{
+		dst := &v.To
+		src := firstPass.To
+		if len(src) != 0 && string(src) != "null" {
+			err = scalar.UnmarshalDate(
+				src, dst)
+			if err != nil {
+				return fmt.Errorf(
+					"unable to unmarshal __GetTeamWorkloadCostsInput.To: %w", err)
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshal__GetTeamWorkloadCostsInput struct {
+	TeamSlug string `json:"teamSlug"`
+
+	From json.RawMessage `json:"from"`
+
+	To json.RawMessage `json:"to"`
+}
+
+func (v *__GetTeamWorkloadCostsInput) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *__GetTeamWorkloadCostsInput) __premarshalJSON() (*__premarshal__GetTeamWorkloadCostsInput, error) {
+	var retval __premarshal__GetTeamWorkloadCostsInput
+
+	retval.TeamSlug = v.TeamSlug
+	{
+
+		dst := &retval.From
+		src := v.From
+		var err error
+		*dst, err = scalar.MarshalDate(
+			&src)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"unable to marshal __GetTeamWorkloadCostsInput.From: %w", err)
+		}
+	}
+	{
+
+		dst := &retval.To
+		src := v.To
+		var err error
+		*dst, err = scalar.MarshalDate(
+			&src)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"unable to marshal __GetTeamWorkloadCostsInput.To: %w", err)
+		}
+	}
+	return &retval, nil
+}
 
 // __GetTeamWorkloadUtilizationInput is used internally by genqlient
 type __GetTeamWorkloadUtilizationInput struct {
@@ -18995,35 +19225,35 @@ func (v *__GetTeamWorkloadsInput) GetSlug() string { return v.Slug }
 
 // __GetTeamWorkloadsWithFilterInput is used internally by genqlient
 type __GetTeamWorkloadsWithFilterInput struct {
-	Slug   string              `json:"slug"`
-	Filter TeamWorkloadsFilter `json:"filter"`
-	First  int                 `json:"first"`
+	Slug   string               `json:"slug"`
+	Filter *TeamWorkloadsFilter `json:"filter,omitempty"`
+	First  int                  `json:"first"`
 }
 
 // GetSlug returns __GetTeamWorkloadsWithFilterInput.Slug, and is useful for accessing the field via an interface.
 func (v *__GetTeamWorkloadsWithFilterInput) GetSlug() string { return v.Slug }
 
 // GetFilter returns __GetTeamWorkloadsWithFilterInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetTeamWorkloadsWithFilterInput) GetFilter() TeamWorkloadsFilter { return v.Filter }
+func (v *__GetTeamWorkloadsWithFilterInput) GetFilter() *TeamWorkloadsFilter { return v.Filter }
 
 // GetFirst returns __GetTeamWorkloadsWithFilterInput.First, and is useful for accessing the field via an interface.
 func (v *__GetTeamWorkloadsWithFilterInput) GetFirst() int { return v.First }
 
 // __GetTeamsWithFilterInput is used internally by genqlient
 type __GetTeamsWithFilterInput struct {
-	First   int        `json:"first"`
-	OrderBy TeamOrder  `json:"orderBy"`
-	Filter  TeamFilter `json:"filter"`
+	First   int         `json:"first"`
+	OrderBy *TeamOrder  `json:"orderBy,omitempty"`
+	Filter  *TeamFilter `json:"filter,omitempty"`
 }
 
 // GetFirst returns __GetTeamsWithFilterInput.First, and is useful for accessing the field via an interface.
 func (v *__GetTeamsWithFilterInput) GetFirst() int { return v.First }
 
 // GetOrderBy returns __GetTeamsWithFilterInput.OrderBy, and is useful for accessing the field via an interface.
-func (v *__GetTeamsWithFilterInput) GetOrderBy() TeamOrder { return v.OrderBy }
+func (v *__GetTeamsWithFilterInput) GetOrderBy() *TeamOrder { return v.OrderBy }
 
 // GetFilter returns __GetTeamsWithFilterInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetTeamsWithFilterInput) GetFilter() TeamFilter { return v.Filter }
+func (v *__GetTeamsWithFilterInput) GetFilter() *TeamFilter { return v.Filter }
 
 // __GetValkeyInput is used internally by genqlient
 type __GetValkeyInput struct {
@@ -19043,11 +19273,11 @@ func (v *__GetValkeyInput) GetTeamSlug() string { return v.TeamSlug }
 
 // __ListApplicationsPaginatedInput is used internally by genqlient
 type __ListApplicationsPaginatedInput struct {
-	TeamSlug string                 `json:"teamSlug"`
-	First    int                    `json:"first"`
-	After    string                 `json:"after"`
-	OrderBy  ApplicationOrder       `json:"orderBy"`
-	Filter   TeamApplicationsFilter `json:"filter"`
+	TeamSlug string                  `json:"teamSlug"`
+	First    int                     `json:"first"`
+	After    string                  `json:"after,omitempty"`
+	OrderBy  *ApplicationOrder       `json:"orderBy,omitempty"`
+	Filter   *TeamApplicationsFilter `json:"filter,omitempty"`
 }
 
 // GetTeamSlug returns __ListApplicationsPaginatedInput.TeamSlug, and is useful for accessing the field via an interface.
@@ -19060,16 +19290,16 @@ func (v *__ListApplicationsPaginatedInput) GetFirst() int { return v.First }
 func (v *__ListApplicationsPaginatedInput) GetAfter() string { return v.After }
 
 // GetOrderBy returns __ListApplicationsPaginatedInput.OrderBy, and is useful for accessing the field via an interface.
-func (v *__ListApplicationsPaginatedInput) GetOrderBy() ApplicationOrder { return v.OrderBy }
+func (v *__ListApplicationsPaginatedInput) GetOrderBy() *ApplicationOrder { return v.OrderBy }
 
 // GetFilter returns __ListApplicationsPaginatedInput.Filter, and is useful for accessing the field via an interface.
-func (v *__ListApplicationsPaginatedInput) GetFilter() TeamApplicationsFilter { return v.Filter }
+func (v *__ListApplicationsPaginatedInput) GetFilter() *TeamApplicationsFilter { return v.Filter }
 
 // __ListDeploymentsPaginatedInput is used internally by genqlient
 type __ListDeploymentsPaginatedInput struct {
 	TeamSlug string `json:"teamSlug"`
 	First    int    `json:"first"`
-	After    string `json:"after"`
+	After    string `json:"after,omitempty"`
 }
 
 // GetTeamSlug returns __ListDeploymentsPaginatedInput.TeamSlug, and is useful for accessing the field via an interface.
@@ -19083,11 +19313,11 @@ func (v *__ListDeploymentsPaginatedInput) GetAfter() string { return v.After }
 
 // __ListJobsPaginatedInput is used internally by genqlient
 type __ListJobsPaginatedInput struct {
-	TeamSlug string         `json:"teamSlug"`
-	First    int            `json:"first"`
-	After    string         `json:"after"`
-	OrderBy  JobOrder       `json:"orderBy"`
-	Filter   TeamJobsFilter `json:"filter"`
+	TeamSlug string          `json:"teamSlug"`
+	First    int             `json:"first"`
+	After    string          `json:"after,omitempty"`
+	OrderBy  *JobOrder       `json:"orderBy,omitempty"`
+	Filter   *TeamJobsFilter `json:"filter,omitempty"`
 }
 
 // GetTeamSlug returns __ListJobsPaginatedInput.TeamSlug, and is useful for accessing the field via an interface.
@@ -19100,10 +19330,10 @@ func (v *__ListJobsPaginatedInput) GetFirst() int { return v.First }
 func (v *__ListJobsPaginatedInput) GetAfter() string { return v.After }
 
 // GetOrderBy returns __ListJobsPaginatedInput.OrderBy, and is useful for accessing the field via an interface.
-func (v *__ListJobsPaginatedInput) GetOrderBy() JobOrder { return v.OrderBy }
+func (v *__ListJobsPaginatedInput) GetOrderBy() *JobOrder { return v.OrderBy }
 
 // GetFilter returns __ListJobsPaginatedInput.Filter, and is useful for accessing the field via an interface.
-func (v *__ListJobsPaginatedInput) GetFilter() TeamJobsFilter { return v.Filter }
+func (v *__ListJobsPaginatedInput) GetFilter() *TeamJobsFilter { return v.Filter }
 
 // __RemoveTeamMemberInput is used internally by genqlient
 type __RemoveTeamMemberInput struct {
@@ -19311,7 +19541,7 @@ func ApplicationEnvironments(
 	ctx_ context.Context,
 	client_ graphql.Client,
 	team string,
-	filter TeamApplicationsFilter,
+	filter *TeamApplicationsFilter,
 ) (data_ *ApplicationEnvironmentsResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "ApplicationEnvironments",
@@ -19813,7 +20043,7 @@ func GetAppVulnerabilities(
 	appName string,
 	env []string,
 	first int,
-	filter ImageVulnerabilityFilter,
+	filter *ImageVulnerabilityFilter,
 ) (data_ *GetAppVulnerabilitiesResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "GetAppVulnerabilities",
@@ -20025,8 +20255,8 @@ func GetApplicationInstances(
 	ctx_ context.Context,
 	client_ graphql.Client,
 	team string,
-	orderBy ApplicationOrder,
-	filter TeamApplicationsFilter,
+	orderBy *ApplicationOrder,
+	filter *TeamApplicationsFilter,
 ) (data_ *GetApplicationInstancesResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "GetApplicationInstances",
@@ -20364,7 +20594,7 @@ func GetJobVulnerabilities(
 	jobName string,
 	env []string,
 	first int,
-	filter ImageVulnerabilityFilter,
+	filter *ImageVulnerabilityFilter,
 ) (data_ *GetJobVulnerabilitiesResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "GetJobVulnerabilities",
@@ -20499,7 +20729,7 @@ func GetTeamAlerts(
 	client_ graphql.Client,
 	slug string,
 	first int,
-	filter TeamAlertsFilter,
+	filter *TeamAlertsFilter,
 ) (data_ *GetTeamAlertsResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "GetTeamAlerts",
@@ -20564,8 +20794,8 @@ func GetTeamApplications(
 	ctx_ context.Context,
 	client_ graphql.Client,
 	team string,
-	orderBy ApplicationOrder,
-	filter TeamApplicationsFilter,
+	orderBy *ApplicationOrder,
+	filter *TeamApplicationsFilter,
 ) (data_ *GetTeamApplicationsResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "GetTeamApplications",
@@ -20847,7 +21077,7 @@ func GetTeamIssues(
 	ctx_ context.Context,
 	client_ graphql.Client,
 	slug string,
-	filter IssueFilter,
+	filter *IssueFilter,
 	first int,
 ) (data_ *GetTeamIssuesResponse, err_ error) {
 	req_ := &graphql.Request{
@@ -20972,7 +21202,7 @@ func GetTeamIssuesDetailed(
 	client_ graphql.Client,
 	slug string,
 	first int,
-	filter IssueFilter,
+	filter *IssueFilter,
 ) (data_ *GetTeamIssuesDetailedResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "GetTeamIssuesDetailed",
@@ -21115,7 +21345,7 @@ func GetTeamVulnerabilitySummary(
 	ctx_ context.Context,
 	client_ graphql.Client,
 	slug string,
-	filter TeamVulnerabilitySummaryFilter,
+	filter *TeamVulnerabilitySummaryFilter,
 ) (data_ *GetTeamVulnerabilitySummaryResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "GetTeamVulnerabilitySummary",
@@ -21381,7 +21611,7 @@ func GetTeamWorkloadsWithFilter(
 	ctx_ context.Context,
 	client_ graphql.Client,
 	slug string,
-	filter TeamWorkloadsFilter,
+	filter *TeamWorkloadsFilter,
 	first int,
 ) (data_ *GetTeamWorkloadsWithFilterResponse, err_ error) {
 	req_ := &graphql.Request{
@@ -21428,8 +21658,8 @@ func GetTeamsWithFilter(
 	ctx_ context.Context,
 	client_ graphql.Client,
 	first int,
-	orderBy TeamOrder,
-	filter TeamFilter,
+	orderBy *TeamOrder,
+	filter *TeamFilter,
 ) (data_ *GetTeamsWithFilterResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "GetTeamsWithFilter",
@@ -21577,8 +21807,8 @@ func ListApplicationsPaginated(
 	teamSlug string,
 	first int,
 	after string,
-	orderBy ApplicationOrder,
-	filter TeamApplicationsFilter,
+	orderBy *ApplicationOrder,
+	filter *TeamApplicationsFilter,
 ) (data_ *ListApplicationsPaginatedResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "ListApplicationsPaginated",
@@ -21686,8 +21916,8 @@ func ListJobsPaginated(
 	teamSlug string,
 	first int,
 	after string,
-	orderBy JobOrder,
-	filter TeamJobsFilter,
+	orderBy *JobOrder,
+	filter *TeamJobsFilter,
 ) (data_ *ListJobsPaginatedResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "ListJobsPaginated",

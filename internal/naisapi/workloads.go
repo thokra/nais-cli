@@ -8,9 +8,14 @@ import (
 )
 
 // GetTeamWorkloadsWithFilter returns workloads for a team with filtering options.
-func GetTeamWorkloadsWithFilter(ctx context.Context, slug string, filter gql.TeamWorkloadsFilter, first int) (*gql.GetTeamWorkloadsWithFilterResponse, error) {
+func GetTeamWorkloadsWithFilter(ctx context.Context, slug string, filter *gql.TeamWorkloadsFilter, first int) (*gql.GetTeamWorkloadsWithFilterResponse, error) {
 	_ = `# @genqlient
-		query GetTeamWorkloadsWithFilter($slug: Slug!, $filter: TeamWorkloadsFilter, $first: Int!) {
+		query GetTeamWorkloadsWithFilter(
+			$slug: Slug!,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: TeamWorkloadsFilter,
+			$first: Int!
+		) {
 			team(slug: $slug) {
 				workloads(filter: $filter, first: $first) {
 					nodes {
@@ -361,7 +366,16 @@ func GetApplicationInstancesDetailed(ctx context.Context, teamSlug, appName stri
 // ListApplicationsPaginated returns a paginated list of applications with minimal data.
 func ListApplicationsPaginated(ctx context.Context, teamSlug string, first int, after string, orderField string, orderDir string, envFilter string) (*gql.ListApplicationsPaginatedResponse, error) {
 	_ = `# @genqlient
-		query ListApplicationsPaginated($teamSlug: Slug!, $first: Int!, $after: Cursor, $orderBy: ApplicationOrder, $filter: TeamApplicationsFilter) {
+		query ListApplicationsPaginated(
+		$teamSlug: Slug!,
+		$first: Int!,
+		# @genqlient(omitempty: true)
+		$after: Cursor,
+		# @genqlient(pointer: true, omitempty: true)
+		$orderBy: ApplicationOrder,
+		# @genqlient(pointer: true, omitempty: true)
+		$filter: TeamApplicationsFilter
+	) {
 			team(slug: $teamSlug) {
 				applications(first: $first, after: $after, orderBy: $orderBy, filter: $filter) {
 					nodes {
@@ -388,17 +402,17 @@ func ListApplicationsPaginated(ctx context.Context, teamSlug string, first int, 
 		return nil, err
 	}
 
-	var orderBy gql.ApplicationOrder
+	var orderBy *gql.ApplicationOrder
 	if orderField != "" {
-		orderBy = gql.ApplicationOrder{
+		orderBy = &gql.ApplicationOrder{
 			Field:     gql.ApplicationOrderField(orderField),
 			Direction: gql.OrderDirection(orderDir),
 		}
 	}
 
-	var filter gql.TeamApplicationsFilter
+	var filter *gql.TeamApplicationsFilter
 	if envFilter != "" {
-		filter = gql.TeamApplicationsFilter{
+		filter = &gql.TeamApplicationsFilter{
 			Environments: []string{envFilter},
 		}
 	}
@@ -409,7 +423,16 @@ func ListApplicationsPaginated(ctx context.Context, teamSlug string, first int, 
 // ListJobsPaginated returns a paginated list of jobs with minimal data.
 func ListJobsPaginated(ctx context.Context, teamSlug string, first int, after string, orderField string, orderDir string, envFilter string) (*gql.ListJobsPaginatedResponse, error) {
 	_ = `# @genqlient
-		query ListJobsPaginated($teamSlug: Slug!, $first: Int!, $after: Cursor, $orderBy: JobOrder, $filter: TeamJobsFilter) {
+		query ListJobsPaginated(
+			$teamSlug: Slug!,
+			$first: Int!,
+			# @genqlient(omitempty: true)
+			$after: Cursor,
+			# @genqlient(pointer: true, omitempty: true)
+			$orderBy: JobOrder,
+			# @genqlient(pointer: true, omitempty: true)
+			$filter: TeamJobsFilter
+		) {
 			team(slug: $teamSlug) {
 				jobs(first: $first, after: $after, orderBy: $orderBy, filter: $filter) {
 					nodes {
@@ -436,17 +459,17 @@ func ListJobsPaginated(ctx context.Context, teamSlug string, first int, after st
 		return nil, err
 	}
 
-	var orderBy gql.JobOrder
+	var orderBy *gql.JobOrder
 	if orderField != "" {
-		orderBy = gql.JobOrder{
+		orderBy = &gql.JobOrder{
 			Field:     gql.JobOrderField(orderField),
 			Direction: gql.OrderDirection(orderDir),
 		}
 	}
 
-	var filter gql.TeamJobsFilter
+	var filter *gql.TeamJobsFilter
 	if envFilter != "" {
-		filter = gql.TeamJobsFilter{
+		filter = &gql.TeamJobsFilter{
 			Environments: []string{envFilter},
 		}
 	}
@@ -457,7 +480,12 @@ func ListJobsPaginated(ctx context.Context, teamSlug string, first int, after st
 // ListDeploymentsPaginated returns a paginated list of deployments with minimal data.
 func ListDeploymentsPaginated(ctx context.Context, teamSlug string, first int, after string) (*gql.ListDeploymentsPaginatedResponse, error) {
 	_ = `# @genqlient
-		query ListDeploymentsPaginated($teamSlug: Slug!, $first: Int!, $after: Cursor) {
+		query ListDeploymentsPaginated(
+			$teamSlug: Slug!,
+			$first: Int!,
+			# @genqlient(omitempty: true)
+			$after: Cursor
+		) {
 			team(slug: $teamSlug) {
 				deployments(first: $first, after: $after) {
 					nodes {

@@ -91,7 +91,7 @@ func (ctx *toolContext) handleGetTeamVulnerabilities(reqCtx context.Context, req
 		return mcp.NewToolResultError(fmt.Sprintf("team %q is not accessible", teamSlug)), nil
 	}
 
-	resp, err := ctx.client.GetTeamVulnerabilitySummary(reqCtx, teamSlug, gql.TeamVulnerabilitySummaryFilter{})
+	resp, err := ctx.client.GetTeamVulnerabilitySummary(reqCtx, teamSlug, nil)
 	if err != nil {
 		ctx.logger.Error("Failed to get team vulnerabilities", "team_slug", teamSlug, "error", err)
 		return mcp.NewToolResultError(fmt.Sprintf("failed to get team vulnerabilities: %v", err)), nil
