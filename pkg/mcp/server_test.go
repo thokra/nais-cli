@@ -17,10 +17,10 @@ import (
 
 // JSONRPCRequest represents a JSON-RPC 2.0 request
 type JSONRPCRequest struct {
-	JSONRPC string      `json:"jsonrpc"`
-	ID      int         `json:"id"`
-	Method  string      `json:"method"`
-	Params  interface{} `json:"params,omitempty"`
+	JSONRPC string `json:"jsonrpc"`
+	ID      int    `json:"id"`
+	Method  string `json:"method"`
+	Params  any    `json:"params,omitempty"`
 }
 
 // JSONRPCResponse represents a JSON-RPC 2.0 response
@@ -56,8 +56,8 @@ func StartMCPServer(t *testing.T) *MCPClient {
 		t.Fatalf("failed to build CLI with mock tag: %v\n%s", err, out)
 	}
 
-	// Start the MCP server
-	cmd := exec.Command("./nais-test-mcp", "alpha", "mcp", "serve", "--transport", "stdio")
+	// Start the MCP server with rate limiting disabled for tests
+	cmd := exec.Command("./nais-test-mcp", "alpha", "mcp", "serve", "--transport", "stdio", "--rate-limit", "0")
 	cmd.Dir = findProjectRoot(t)
 
 	stdin, err := cmd.StdinPipe()
@@ -118,7 +118,7 @@ func findProjectRoot(t *testing.T) string {
 }
 
 // SendRequest sends a JSON-RPC request and returns the response
-func (c *MCPClient) SendRequest(t *testing.T, method string, params interface{}) *JSONRPCResponse {
+func (c *MCPClient) SendRequest(t *testing.T, method string, params any) *JSONRPCResponse {
 	t.Helper()
 
 	req := JSONRPCRequest{
@@ -172,10 +172,10 @@ func (c *MCPClient) SendRequest(t *testing.T, method string, params interface{})
 func (c *MCPClient) Initialize(t *testing.T) {
 	t.Helper()
 
-	params := map[string]interface{}{
+	params := map[string]any{
 		"protocolVersion": "2024-11-05",
-		"capabilities":    map[string]interface{}{},
-		"clientInfo": map[string]interface{}{
+		"capabilities":    map[string]any{},
+		"clientInfo": map[string]any{
 			"name":    "test-client",
 			"version": "1.0.0",
 		},
@@ -187,7 +187,7 @@ func (c *MCPClient) Initialize(t *testing.T) {
 	}
 
 	// Send initialized notification (no ID for notifications)
-	notif := map[string]interface{}{
+	notif := map[string]any{
 		"jsonrpc": "2.0",
 		"method":  "notifications/initialized",
 	}
@@ -199,10 +199,10 @@ func (c *MCPClient) Initialize(t *testing.T) {
 }
 
 // CallTool calls an MCP tool and returns the result
-func (c *MCPClient) CallTool(t *testing.T, name string, arguments map[string]interface{}) map[string]interface{} {
+func (c *MCPClient) CallTool(t *testing.T, name string, arguments map[string]any) map[string]any {
 	t.Helper()
 
-	params := map[string]interface{}{
+	params := map[string]any{
 		"name":      name,
 		"arguments": arguments,
 	}
@@ -232,12 +232,12 @@ func (c *MCPClient) CallTool(t *testing.T, name string, arguments map[string]int
 		t.Fatal("tool returned no content")
 	}
 
-	var data map[string]interface{}
+	var data map[string]any
 	if err := json.Unmarshal([]byte(result.Content[0].Text), &data); err != nil {
 		// Try parsing as array
-		var arrayData []interface{}
+		var arrayData []any
 		if err2 := json.Unmarshal([]byte(result.Content[0].Text), &arrayData); err2 == nil {
-			return map[string]interface{}{"items": arrayData}
+			return map[string]any{"items": arrayData}
 		}
 		t.Fatalf("failed to parse tool content: %v\nraw: %s", err, result.Content[0].Text)
 	}
@@ -246,10 +246,10 @@ func (c *MCPClient) CallTool(t *testing.T, name string, arguments map[string]int
 }
 
 // CallToolRaw calls an MCP tool and returns the raw text response
-func (c *MCPClient) CallToolRaw(t *testing.T, name string, arguments map[string]interface{}) string {
+func (c *MCPClient) CallToolRaw(t *testing.T, name string, arguments map[string]any) string {
 	t.Helper()
 
-	params := map[string]interface{}{
+	params := map[string]any{
 		"name":      name,
 		"arguments": arguments,
 	}
@@ -282,7 +282,7 @@ func (c *MCPClient) CallToolRaw(t *testing.T, name string, arguments map[string]
 func (c *MCPClient) ListTools(t *testing.T) []string {
 	t.Helper()
 
-	resp := c.SendRequest(t, "tools/list", map[string]interface{}{})
+	resp := c.SendRequest(t, "tools/list", map[string]any{})
 	if resp.Error != nil {
 		t.Fatalf("list tools failed: %s", resp.Error.Message)
 	}
@@ -325,6 +325,11 @@ func TestMCPServer_Integration(t *testing.T) {
 			"list_applications",
 			"get_application",
 			"list_environments",
+			"get_team_vulnerabilities",
+			"get_app_vulnerabilities",
+			"get_job_vulnerabilities",
+			"list_alerts",
+			"list_issues",
 		}
 
 		for _, expected := range expectedTools {
@@ -342,7 +347,7 @@ func TestMCPServer_Integration(t *testing.T) {
 	})
 
 	t.Run("whoami", func(t *testing.T) {
-		result := client.CallTool(t, "whoami", map[string]interface{}{})
+		result := client.CallTool(t, "whoami", map[string]any{})
 
 		if result["email"] != "mock-user@example.com" {
 			t.Errorf("expected mock-user@example.com, got %v", result["email"])
@@ -350,9 +355,9 @@ func TestMCPServer_Integration(t *testing.T) {
 	})
 
 	t.Run("get_user_teams", func(t *testing.T) {
-		raw := client.CallToolRaw(t, "get_user_teams", map[string]interface{}{})
+		raw := client.CallToolRaw(t, "get_user_teams", map[string]any{})
 
-		var teams []map[string]interface{}
+		var teams []map[string]any
 		if err := json.Unmarshal([]byte(raw), &teams); err != nil {
 			t.Fatalf("failed to parse teams: %v", err)
 		}
@@ -367,9 +372,9 @@ func TestMCPServer_Integration(t *testing.T) {
 	})
 
 	t.Run("list_teams", func(t *testing.T) {
-		raw := client.CallToolRaw(t, "list_teams", map[string]interface{}{})
+		raw := client.CallToolRaw(t, "list_teams", map[string]any{})
 
-		var teams []map[string]interface{}
+		var teams []map[string]any
 		if err := json.Unmarshal([]byte(raw), &teams); err != nil {
 			t.Fatalf("failed to parse teams: %v", err)
 		}
@@ -380,8 +385,8 @@ func TestMCPServer_Integration(t *testing.T) {
 	})
 
 	t.Run("get_team", func(t *testing.T) {
-		result := client.CallTool(t, "get_team", map[string]interface{}{
-			"slug": "team-alpha",
+		result := client.CallTool(t, "get_team", map[string]any{
+			"team_slug": "team-alpha",
 		})
 
 		if result["slug"] != "team-alpha" {
@@ -394,49 +399,64 @@ func TestMCPServer_Integration(t *testing.T) {
 	})
 
 	t.Run("get_team_members", func(t *testing.T) {
-		raw := client.CallToolRaw(t, "get_team_members", map[string]interface{}{
-			"slug": "team-alpha",
+		result := client.CallTool(t, "get_team_members", map[string]any{
+			"team_slug": "team-alpha",
 		})
 
-		var members []map[string]interface{}
-		if err := json.Unmarshal([]byte(raw), &members); err != nil {
-			t.Fatalf("failed to parse members: %v", err)
+		if result["team_slug"] != "team-alpha" {
+			t.Errorf("expected team-alpha, got %v", result["team_slug"])
 		}
 
-		if len(members) != 2 {
-			t.Errorf("expected 2 members, got %d", len(members))
+		members, ok := result["members"].([]any)
+		if !ok {
+			t.Fatalf("expected members array, got %T", result["members"])
 		}
 
-		if members[0]["name"] != "Alice Owner" {
-			t.Errorf("expected Alice Owner, got %v", members[0]["name"])
+		if len(members) != 4 {
+			t.Errorf("expected 4 members, got %d", len(members))
+		}
+
+		firstMember := members[0].(map[string]any)
+		if firstMember["name"] != "Alice Owner" {
+			t.Errorf("expected Alice Owner, got %v", firstMember["name"])
+		}
+
+		// Check pagination info
+		if result["total_count"].(float64) != 4 {
+			t.Errorf("expected total_count 4, got %v", result["total_count"])
 		}
 	})
 
 	t.Run("list_applications", func(t *testing.T) {
-		raw := client.CallToolRaw(t, "list_applications", map[string]interface{}{
+		result := client.CallTool(t, "list_applications", map[string]any{
 			"team_slug": "team-alpha",
 		})
 
-		var apps []map[string]interface{}
-		if err := json.Unmarshal([]byte(raw), &apps); err != nil {
-			t.Fatalf("failed to parse apps: %v", err)
+		apps, ok := result["applications"].([]any)
+		if !ok {
+			t.Fatalf("expected applications array, got %T", result["applications"])
 		}
 
 		if len(apps) != 1 {
 			t.Errorf("expected 1 app, got %d", len(apps))
 		}
 
-		if apps[0]["name"] != "healthy-app" {
-			t.Errorf("expected healthy-app, got %v", apps[0]["name"])
+		app := apps[0].(map[string]any)
+		if app["name"] != "healthy-app" {
+			t.Errorf("expected healthy-app, got %v", app["name"])
 		}
 
-		if apps[0]["state"] != "RUNNING" {
-			t.Errorf("expected RUNNING, got %v", apps[0]["state"])
+		if app["state"] != "RUNNING" {
+			t.Errorf("expected RUNNING, got %v", app["state"])
+		}
+
+		if result["total_count"].(float64) != 1 {
+			t.Errorf("expected total_count 1, got %v", result["total_count"])
 		}
 	})
 
 	t.Run("get_application", func(t *testing.T) {
-		result := client.CallTool(t, "get_application", map[string]interface{}{
+		result := client.CallTool(t, "get_application", map[string]any{
 			"team_slug":   "team-alpha",
 			"name":        "healthy-app",
 			"environment": "prod",
@@ -452,9 +472,9 @@ func TestMCPServer_Integration(t *testing.T) {
 	})
 
 	t.Run("list_environments", func(t *testing.T) {
-		raw := client.CallToolRaw(t, "list_environments", map[string]interface{}{})
+		raw := client.CallToolRaw(t, "list_environments", map[string]any{})
 
-		var envs []map[string]interface{}
+		var envs []map[string]any
 		if err := json.Unmarshal([]byte(raw), &envs); err != nil {
 			t.Fatalf("failed to parse environments: %v", err)
 		}
@@ -474,6 +494,223 @@ func TestMCPServer_Integration(t *testing.T) {
 			}
 		}
 	})
+
+	t.Run("get_team_vulnerabilities", func(t *testing.T) {
+		result := client.CallTool(t, "get_team_vulnerabilities", map[string]any{
+			"team_slug": "team-alpha",
+		})
+
+		if result["team_slug"] != "team-alpha" {
+			t.Errorf("expected team-alpha, got %v", result["team_slug"])
+		}
+
+		// Check that vulnerability counts are present
+		if _, ok := result["critical"]; !ok {
+			t.Error("expected critical count in response")
+		}
+		if _, ok := result["high"]; !ok {
+			t.Error("expected high count in response")
+		}
+		if _, ok := result["risk_score"]; !ok {
+			t.Error("expected risk_score in response")
+		}
+	})
+
+	t.Run("get_app_vulnerabilities", func(t *testing.T) {
+		result := client.CallTool(t, "get_app_vulnerabilities", map[string]any{
+			"team_slug":   "team-alpha",
+			"name":        "healthy-app",
+			"environment": "prod",
+		})
+
+		if result["team_slug"] != "team-alpha" {
+			t.Errorf("expected team-alpha, got %v", result["team_slug"])
+		}
+
+		if result["application"] != "healthy-app" {
+			t.Errorf("expected healthy-app, got %v", result["application"])
+		}
+
+		if result["environment"] != "prod" {
+			t.Errorf("expected prod, got %v", result["environment"])
+		}
+
+		// Check that vulnerabilities array is present
+		vulns, ok := result["vulnerabilities"].([]any)
+		if !ok {
+			t.Fatalf("expected vulnerabilities array, got %T", result["vulnerabilities"])
+		}
+
+		if len(vulns) == 0 {
+			t.Error("expected at least one vulnerability in mock data")
+		}
+
+		// Check first vulnerability has expected fields
+		if len(vulns) > 0 {
+			vuln := vulns[0].(map[string]any)
+			if _, ok := vuln["identifier"]; !ok {
+				t.Error("expected identifier field in vulnerability")
+			}
+			if _, ok := vuln["severity"]; !ok {
+				t.Error("expected severity field in vulnerability")
+			}
+		}
+
+		// Check pagination info
+		pagination, ok := result["pagination"].(map[string]any)
+		if !ok {
+			t.Error("expected pagination object in response")
+		} else {
+			if _, ok := pagination["total_count"]; !ok {
+				t.Error("expected total_count in pagination")
+			}
+		}
+	})
+
+	t.Run("get_job_vulnerabilities", func(t *testing.T) {
+		result := client.CallTool(t, "get_job_vulnerabilities", map[string]any{
+			"team_slug":   "team-alpha",
+			"name":        "backup-job",
+			"environment": "prod",
+		})
+
+		if result["team_slug"] != "team-alpha" {
+			t.Errorf("expected team-alpha, got %v", result["team_slug"])
+		}
+
+		if result["job"] != "backup-job" {
+			t.Errorf("expected backup-job, got %v", result["job"])
+		}
+
+		// Check that vulnerabilities array is present
+		vulns, ok := result["vulnerabilities"].([]any)
+		if !ok {
+			t.Fatalf("expected vulnerabilities array, got %T", result["vulnerabilities"])
+		}
+
+		if len(vulns) == 0 {
+			t.Error("expected at least one vulnerability in mock data")
+		}
+	})
+
+	t.Run("list_alerts", func(t *testing.T) {
+		result := client.CallTool(t, "list_alerts", map[string]any{
+			"team_slug": "team-alpha",
+		})
+
+		if result["team_slug"] != "team-alpha" {
+			t.Errorf("expected team-alpha, got %v", result["team_slug"])
+		}
+
+		alerts, ok := result["alerts"].([]any)
+		if !ok {
+			t.Fatalf("expected alerts array, got %T", result["alerts"])
+		}
+
+		if len(alerts) == 0 {
+			t.Error("expected at least one alert in mock data")
+		}
+
+		// Check first alert has expected fields
+		if len(alerts) > 0 {
+			alert := alerts[0].(map[string]any)
+			if _, ok := alert["name"]; !ok {
+				t.Error("expected name field in alert")
+			}
+			if _, ok := alert["state"]; !ok {
+				t.Error("expected state field in alert")
+			}
+			if _, ok := alert["environment"]; !ok {
+				t.Error("expected environment field in alert")
+			}
+		}
+
+		// Check total count
+		if _, ok := result["total_count"]; !ok {
+			t.Error("expected total_count in response")
+		}
+	})
+
+	t.Run("list_alerts_with_state_filter", func(t *testing.T) {
+		result := client.CallTool(t, "list_alerts", map[string]any{
+			"team_slug": "team-alpha",
+			"state":     "FIRING",
+		})
+
+		alerts, ok := result["alerts"].([]any)
+		if !ok {
+			t.Fatalf("expected alerts array, got %T", result["alerts"])
+		}
+
+		// All returned alerts should be FIRING
+		for _, a := range alerts {
+			alert := a.(map[string]any)
+			if alert["state"] != "FIRING" {
+				t.Errorf("expected FIRING state, got %v", alert["state"])
+			}
+		}
+	})
+
+	t.Run("list_issues", func(t *testing.T) {
+		result := client.CallTool(t, "list_issues", map[string]any{
+			"team_slug": "team-alpha",
+		})
+
+		if result["team_slug"] != "team-alpha" {
+			t.Errorf("expected team-alpha, got %v", result["team_slug"])
+		}
+
+		issues, ok := result["issues"].([]any)
+		if !ok {
+			t.Fatalf("expected issues array, got %T", result["issues"])
+		}
+
+		if len(issues) == 0 {
+			t.Error("expected at least one issue in mock data")
+		}
+
+		// Check first issue has expected fields
+		if len(issues) > 0 {
+			issue := issues[0].(map[string]any)
+			if _, ok := issue["type"]; !ok {
+				t.Error("expected type field in issue")
+			}
+			if _, ok := issue["severity"]; !ok {
+				t.Error("expected severity field in issue")
+			}
+			if _, ok := issue["message"]; !ok {
+				t.Error("expected message field in issue")
+			}
+			if _, ok := issue["environment"]; !ok {
+				t.Error("expected environment field in issue")
+			}
+		}
+
+		// Check total count
+		if _, ok := result["total_count"]; !ok {
+			t.Error("expected total_count in response")
+		}
+	})
+
+	t.Run("list_issues_with_severity_filter", func(t *testing.T) {
+		result := client.CallTool(t, "list_issues", map[string]any{
+			"team_slug": "team-alpha",
+			"severity":  "CRITICAL",
+		})
+
+		issues, ok := result["issues"].([]any)
+		if !ok {
+			t.Fatalf("expected issues array, got %T", result["issues"])
+		}
+
+		// All returned issues should be CRITICAL
+		for _, i := range issues {
+			issue := i.(map[string]any)
+			if issue["severity"] != "CRITICAL" {
+				t.Errorf("expected CRITICAL severity, got %v", issue["severity"])
+			}
+		}
+	})
 }
 
 // TestMCPServer_ToolValidation tests tool input validation
@@ -487,9 +724,9 @@ func TestMCPServer_ToolValidation(t *testing.T) {
 
 	t.Run("get_team_missing_slug", func(t *testing.T) {
 		// Call without required slug parameter
-		params := map[string]interface{}{
+		params := map[string]any{
 			"name":      "get_team",
-			"arguments": map[string]interface{}{},
+			"arguments": map[string]any{},
 		}
 
 		resp := client.SendRequest(t, "tools/call", params)
@@ -517,9 +754,9 @@ func TestMCPServer_ToolValidation(t *testing.T) {
 
 	t.Run("get_application_missing_params", func(t *testing.T) {
 		// Call with missing required parameters
-		params := map[string]interface{}{
+		params := map[string]any{
 			"name": "get_application",
-			"arguments": map[string]interface{}{
+			"arguments": map[string]any{
 				"team_slug": "team-alpha",
 				// missing name and environment
 			},
@@ -557,10 +794,10 @@ func TestMCPServer_ServerInfo(t *testing.T) {
 	client := StartMCPServer(t)
 
 	// Initialize and capture response
-	params := map[string]interface{}{
+	params := map[string]any{
 		"protocolVersion": "2024-11-05",
-		"capabilities":    map[string]interface{}{},
-		"clientInfo": map[string]interface{}{
+		"capabilities":    map[string]any{},
+		"clientInfo": map[string]any{
 			"name":    "test-client",
 			"version": "1.0.0",
 		},
@@ -578,8 +815,8 @@ func TestMCPServer_ServerInfo(t *testing.T) {
 			Version string `json:"version"`
 		} `json:"serverInfo"`
 		Capabilities struct {
-			Tools     interface{} `json:"tools"`
-			Resources interface{} `json:"resources"`
+			Tools     any `json:"tools"`
+			Resources any `json:"resources"`
 		} `json:"capabilities"`
 	}
 

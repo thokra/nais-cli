@@ -5,6 +5,8 @@ package client
 
 import (
 	"context"
+	"fmt"
+	"time"
 
 	"github.com/nais/cli/internal/naisapi"
 	"github.com/nais/cli/internal/naisapi/gql"
@@ -69,6 +71,11 @@ func (c *LiveClient) GetTeamMembers(ctx context.Context, slug string) ([]gql.Tea
 	return resp.Team.Members.Nodes, nil
 }
 
+// GetTeamMembersPaginated returns the members of a team with pagination support.
+func (c *LiveClient) GetTeamMembersPaginated(ctx context.Context, slug string, first int, after string) (*gql.GetTeamMembersPaginatedResponse, error) {
+	return naisapi.GetTeamMembersPaginated(ctx, slug, first, after)
+}
+
 // GetTeamEnvironments returns the environments for a team.
 func (c *LiveClient) GetTeamEnvironments(ctx context.Context, slug string) (*gql.GetTeamEnvironmentsResponse, error) {
 	return naisapi.GetTeamEnvironments(ctx, slug)
@@ -82,6 +89,11 @@ func (c *LiveClient) ListApplications(ctx context.Context, teamSlug string, orde
 	}
 
 	return gql.GetTeamApplications(ctx, client, teamSlug, orderBy, filter)
+}
+
+// ListApplicationsPaginated returns a paginated list of applications with minimal data.
+func (c *LiveClient) ListApplicationsPaginated(ctx context.Context, teamSlug string, first int, after string, orderField string, orderDir string, envFilter string) (*gql.ListApplicationsPaginatedResponse, error) {
+	return naisapi.ListApplicationsPaginated(ctx, teamSlug, first, after, orderField, orderDir, envFilter)
 }
 
 // GetApplication returns a specific application.
@@ -150,6 +162,21 @@ func (c *LiveClient) ListJobs(ctx context.Context, teamSlug string) ([]Job, erro
 	return jobs, nil
 }
 
+// ListJobsPaginated returns a paginated list of jobs with minimal data.
+func (c *LiveClient) ListJobsPaginated(ctx context.Context, teamSlug string, first int, after string, orderField string, orderDir string, envFilter string) (*gql.ListJobsPaginatedResponse, error) {
+	return naisapi.ListJobsPaginated(ctx, teamSlug, first, after, orderField, orderDir, envFilter)
+}
+
+// ListDeploymentsPaginated returns a paginated list of deployments with minimal data.
+func (c *LiveClient) ListDeploymentsPaginated(ctx context.Context, teamSlug string, first int, after string) (*gql.ListDeploymentsPaginatedResponse, error) {
+	return naisapi.ListDeploymentsPaginated(ctx, teamSlug, first, after)
+}
+
+// GetTeamWorkloadCosts returns cost information for all workloads in a team, grouped by environment.
+func (c *LiveClient) GetTeamWorkloadCosts(ctx context.Context, teamSlug string, from, to time.Time) (*gql.GetTeamWorkloadCostsResponse, error) {
+	return naisapi.GetTeamWorkloadCosts(ctx, teamSlug, from, to)
+}
+
 // GetJob returns a specific job.
 func (c *LiveClient) GetJob(ctx context.Context, teamSlug, name, environment string) (*Job, error) {
 	jobs, err := c.ListJobs(ctx, teamSlug)
@@ -179,11 +206,6 @@ func (c *LiveClient) GetTeamDeployments(ctx context.Context, slug string, first 
 // GetTeamIssues returns issues for a team with optional filtering.
 func (c *LiveClient) GetTeamIssues(ctx context.Context, slug string, filter gql.IssueFilter, first int) (*gql.GetTeamIssuesResponse, error) {
 	return naisapi.GetTeamIssues(ctx, slug, filter, first)
-}
-
-// GetTeamSecrets returns secrets for a team with optional filtering.
-func (c *LiveClient) GetTeamSecrets(ctx context.Context, slug string, filter gql.SecretFilter, first int) (*gql.GetTeamSecretsResponse, error) {
-	return naisapi.GetTeamSecrets(ctx, slug, filter, first)
 }
 
 // GetTeamRepositories returns repositories for a team.
@@ -219,4 +241,38 @@ func (c *LiveClient) ListEnvironments(ctx context.Context) (*gql.EnvironmentsRes
 // GetSchema returns the GraphQL schema.
 func (c *LiveClient) GetSchema(ctx context.Context) (string, error) {
 	return naisapi.PullSchema(ctx, nil)
+}
+
+// GetConsoleURL returns the base console URL for the current tenant.
+func (c *LiveClient) GetConsoleURL(ctx context.Context) (string, error) {
+	user, err := naisapi.GetAuthenticatedUser(ctx)
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("https://%s", user.ConsoleHost()), nil
+}
+
+// GetAppVulnerabilities returns detailed vulnerability information for an application's image.
+func (c *LiveClient) GetAppVulnerabilities(ctx context.Context, teamSlug, appName, environment string, first int, severity *gql.ImageVulnerabilitySeverity) (*gql.GetAppVulnerabilitiesResponse, error) {
+	return naisapi.GetAppVulnerabilities(ctx, teamSlug, appName, environment, first, severity)
+}
+
+// GetJobVulnerabilities returns detailed vulnerability information for a job's image.
+func (c *LiveClient) GetJobVulnerabilities(ctx context.Context, teamSlug, jobName, environment string, first int, severity *gql.ImageVulnerabilitySeverity) (*gql.GetJobVulnerabilitiesResponse, error) {
+	return naisapi.GetJobVulnerabilities(ctx, teamSlug, jobName, environment, first, severity)
+}
+
+// GetTeamAlerts returns alerts for a team with optional filtering.
+func (c *LiveClient) GetTeamAlerts(ctx context.Context, slug string, first int, envFilter string, stateFilter []gql.AlertState) (*gql.GetTeamAlertsResponse, error) {
+	return naisapi.GetTeamAlerts(ctx, slug, first, envFilter, stateFilter)
+}
+
+// GetTeamIssuesDetailed returns issues for a team with workload information.
+func (c *LiveClient) GetTeamIssuesDetailed(ctx context.Context, slug string, first int, envFilter string, severityFilter *gql.Severity) (*gql.GetTeamIssuesDetailedResponse, error) {
+	return naisapi.GetTeamIssuesDetailed(ctx, slug, first, envFilter, severityFilter)
+}
+
+// GetTeamWorkloadUtilization returns CPU and memory utilization for all workloads in a team.
+func (c *LiveClient) GetTeamWorkloadUtilization(ctx context.Context, slug string) (*gql.GetTeamWorkloadUtilizationResponse, error) {
+	return naisapi.GetTeamWorkloadUtilization(ctx, slug)
 }

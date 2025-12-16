@@ -14,13 +14,13 @@ import (
 func registerUserTools(s *server.MCPServer, ctx *toolContext) {
 	// whoami tool
 	whoamiTool := mcp.NewTool("whoami",
-		mcp.WithDescription("Get information about the currently authenticated user"),
+		mcp.WithDescription("Get the currently authenticated user's name and email. Use this to verify authentication and understand the current user context."),
 	)
 	s.AddTool(whoamiTool, ctx.handleWhoami)
 
 	// get_user_teams tool
 	getUserTeamsTool := mcp.NewTool("get_user_teams",
-		mcp.WithDescription("Get the teams the current user is a member of"),
+		mcp.WithDescription("Get all teams the current user is a member of, including their role (owner or member) in each team. Use this to discover which teams the user has access to."),
 	)
 	s.AddTool(getUserTeamsTool, ctx.handleGetUserTeams)
 }
@@ -39,10 +39,9 @@ func (ctx *toolContext) handleWhoami(reqCtx context.Context, req mcp.CallToolReq
 		return mcp.NewToolResultError(fmt.Sprintf("failed to get current user: %v", err)), nil
 	}
 
-	result := map[string]interface{}{
-		"name":     user.Name,
-		"email":    user.Email,
-		"is_admin": user.IsAdmin,
+	result := map[string]any{
+		"name":  user.Name,
+		"email": user.Email,
 	}
 
 	jsonData, err := json.MarshalIndent(result, "", "  ")
@@ -68,9 +67,9 @@ func (ctx *toolContext) handleGetUserTeams(reqCtx context.Context, req mcp.CallT
 	}
 
 	// Transform to a simpler structure for output
-	var result []map[string]interface{}
+	var result []map[string]any
 	for _, tm := range teams {
-		result = append(result, map[string]interface{}{
+		result = append(result, map[string]any{
 			"slug":    tm.Team.Slug,
 			"purpose": tm.Team.Purpose,
 			"role":    string(tm.Role),

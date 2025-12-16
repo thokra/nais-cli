@@ -30,8 +30,7 @@ func serveCommand(parentFlags *flag.MCP) *naistrix.Command {
 		MCP:        parentFlags,
 		Transport:  "stdio",
 		ListenAddr: ":8080",
-		RateLimit:  10,
-		LogLevel:   "info",
+		RateLimit:  25,
 	}
 
 	return &naistrix.Command{
@@ -73,14 +72,14 @@ func runServe(ctx context.Context, flags *flag.Serve, out *naistrix.OutputWriter
 		logOutput = f
 	}
 
-	logLevel := slog.LevelInfo
-	switch flags.LogLevel {
-	case "debug":
+	// Map verbose flag to log level:
+	// -v (verbose) = Info, -vv (debug) = Debug, -vvv (trace) = Debug with more detail
+	logLevel := slog.LevelWarn
+	if flags.IsVerbose() {
+		logLevel = slog.LevelInfo
+	}
+	if flags.IsDebug() {
 		logLevel = slog.LevelDebug
-	case "warn":
-		logLevel = slog.LevelWarn
-	case "error":
-		logLevel = slog.LevelError
 	}
 
 	logger := slog.New(slog.NewJSONHandler(logOutput, &slog.HandlerOptions{

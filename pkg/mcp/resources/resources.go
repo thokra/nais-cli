@@ -19,6 +19,9 @@ func RegisterResources(s *server.MCPServer, c client.Client, logger *slog.Logger
 
 	// Register schema resource
 	registerSchemaResource(s, ctx)
+
+	// Register best practices resource
+	registerBestPracticesResource(s, ctx)
 }
 
 // resourceContext holds shared dependencies for resource handlers.
@@ -50,6 +53,145 @@ func registerSchemaResource(s *server.MCPServer, ctx *resourceContext) {
 				URI:      req.Params.URI,
 				MIMEType: "text/plain",
 				Text:     schema,
+			},
+		}, nil
+	})
+}
+
+// registerBestPracticesResource registers the API best practices resource.
+func registerBestPracticesResource(s *server.MCPServer, ctx *resourceContext) {
+	bestPracticesResource := mcp.NewResource(
+		"nais://api-best-practices",
+		"API Best Practices",
+		mcp.WithResourceDescription("Best practices and guidelines for using the Nais API, including pagination limits and query optimization"),
+		mcp.WithMIMEType("text/markdown"),
+	)
+
+	s.AddResource(bestPracticesResource, func(reqCtx context.Context, req mcp.ReadResourceRequest) ([]mcp.ResourceContents, error) {
+		ctx.logger.Debug("Reading best practices resource")
+
+		content := `# Nais API Best Practices
+
+## Pagination
+
+When querying paginated connections (lists), always use reasonable page sizes:
+
+- **Recommended page size**: 20-50 items
+- **Maximum recommended**: 100 items
+- **Never use**: 1000 or unlimited queries
+
+### Example - Correct pagination:
+
+` + "```" + `graphql
+query TeamWorkloads($slug: Slug!, $first: Int!, $after: Cursor) {
+  team(slug: $slug) {
+    workloads(first: $first, after: $after) {
+      nodes {
+        name
+        image { name tag }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}
+` + "```" + `
+
+Call with ` + "`first: 50`" + ` and use ` + "`endCursor`" + ` to fetch subsequent pages.
+
+### Why pagination matters:
+
+1. **Performance**: Large queries are slow and may timeout
+2. **Resource usage**: Reduces load on the API server
+3. **Reliability**: Smaller pages are less likely to fail
+
+## Query Optimization
+
+### Request only needed fields
+
+Instead of requesting all fields, specify only what you need:
+
+` + "```" + `graphql
+# Good - only request needed fields
+query {
+  team(slug: "my-team") {
+    applications(first: 50) {
+      nodes {
+        name
+        state
+      }
+    }
+  }
+}
+` + "```" + `
+
+### Use filters when available
+
+Most connections support filtering to reduce result size:
+
+` + "```" + `graphql
+query {
+  team(slug: "my-team") {
+    applications(first: 50, filter: { environments: ["prod"] }) {
+      nodes { name state }
+    }
+  }
+}
+` + "```" + `
+
+## Rate Limiting
+
+- The API has rate limits to ensure fair usage
+- If you receive rate limit errors, wait before retrying
+- Use exponential backoff for retries
+
+## Common Patterns
+
+### Iterating over all teams
+
+` + "```" + `graphql
+query MyTeams {
+  me {
+    ... on User {
+      teams(first: 50) {
+        nodes {
+          team { slug }
+        }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+  }
+}
+` + "```" + `
+
+### Getting workloads across environments
+
+` + "```" + `graphql
+query TeamWorkloads($slug: Slug!) {
+  team(slug: $slug) {
+    workloads(first: 50) {
+      nodes {
+        __typename
+        name
+        teamEnvironment {
+          environment { name }
+        }
+        image { name tag }
+      }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+}
+` + "```" + `
+`
+
+		return []mcp.ResourceContents{
+			mcp.TextResourceContents{
+				URI:      req.Params.URI,
+				MIMEType: "text/markdown",
+				Text:     content,
 			},
 		}, nil
 	})

@@ -5,9 +5,10 @@ package client
 
 import (
 	"context"
+	"slices"
 	"time"
 
-	"github.com/nais/cli/internal/naisapi/gql"
+	gql "github.com/nais/cli/internal/naisapi/gql"
 )
 
 // Scenario represents a predefined mock scenario.
@@ -52,9 +53,8 @@ func (c *MockClient) SetScenario(scenario Scenario) {
 // GetCurrentUser returns the current authenticated user (mock).
 func (c *MockClient) GetCurrentUser(ctx context.Context) (*User, error) {
 	return &User{
-		Name:    "mock-user@example.com",
-		Email:   "mock-user@example.com",
-		IsAdmin: false,
+		Name:  "Mock User",
+		Email: "mock-user@example.com",
 	}, nil
 }
 
@@ -173,6 +173,78 @@ func (c *MockClient) GetTeamMembers(ctx context.Context, slug string) ([]gql.Tea
 			User: gql.TeamMembersTeamMembersTeamMemberConnectionNodesTeamMemberUser{
 				Name:  "Bob Member",
 				Email: "bob@example.com",
+			},
+		},
+	}, nil
+}
+
+// GetTeamMembersPaginated returns the members of a team with pagination support (mock).
+func (c *MockClient) GetTeamMembersPaginated(ctx context.Context, slug string, first int, after string) (*gql.GetTeamMembersPaginatedResponse, error) {
+	allMembers := []gql.GetTeamMembersPaginatedTeamMembersTeamMemberConnectionNodesTeamMember{
+		{
+			Role: gql.TeamMemberRoleOwner,
+			User: gql.GetTeamMembersPaginatedTeamMembersTeamMemberConnectionNodesTeamMemberUser{
+				Name:  "Alice Owner",
+				Email: "alice@example.com",
+			},
+		},
+		{
+			Role: gql.TeamMemberRoleMember,
+			User: gql.GetTeamMembersPaginatedTeamMembersTeamMemberConnectionNodesTeamMemberUser{
+				Name:  "Bob Member",
+				Email: "bob@example.com",
+			},
+		},
+		{
+			Role: gql.TeamMemberRoleMember,
+			User: gql.GetTeamMembersPaginatedTeamMembersTeamMemberConnectionNodesTeamMemberUser{
+				Name:  "Charlie Dev",
+				Email: "charlie@example.com",
+			},
+		},
+		{
+			Role: gql.TeamMemberRoleMember,
+			User: gql.GetTeamMembersPaginatedTeamMembersTeamMemberConnectionNodesTeamMemberUser{
+				Name:  "Diana Ops",
+				Email: "diana@example.com",
+			},
+		},
+	}
+
+	// Determine starting index based on cursor
+	startIdx := 0
+	if after != "" {
+		for i, m := range allMembers {
+			if m.User.Email == after {
+				startIdx = i + 1
+				break
+			}
+		}
+	}
+
+	// Get the page of members
+	endIdx := startIdx + first
+	if endIdx > len(allMembers) {
+		endIdx = len(allMembers)
+	}
+
+	members := allMembers[startIdx:endIdx]
+	hasNextPage := endIdx < len(allMembers)
+
+	var endCursor string
+	if len(members) > 0 {
+		endCursor = members[len(members)-1].User.Email
+	}
+
+	return &gql.GetTeamMembersPaginatedResponse{
+		Team: gql.GetTeamMembersPaginatedTeam{
+			Members: gql.GetTeamMembersPaginatedTeamMembersTeamMemberConnection{
+				Nodes: members,
+				PageInfo: gql.GetTeamMembersPaginatedTeamMembersTeamMemberConnectionPageInfo{
+					HasNextPage: hasNextPage,
+					EndCursor:   endCursor,
+					TotalCount:  len(allMembers),
+				},
 			},
 		},
 	}, nil
@@ -387,17 +459,99 @@ func (c *MockClient) getMockApplications(teamSlug string) []gql.GetTeamApplicati
 	}
 }
 
+// ListApplicationsPaginated returns a paginated list of applications with minimal data (mock).
+func (c *MockClient) ListApplicationsPaginated(ctx context.Context, teamSlug string, first int, after string, orderField string, orderDir string, envFilter string) (*gql.ListApplicationsPaginatedResponse, error) {
+	apps := c.getMockApplications(teamSlug)
+
+	var nodes []gql.ListApplicationsPaginatedTeamApplicationsApplicationConnectionNodesApplication
+	for _, app := range apps {
+		if envFilter != "" && app.TeamEnvironment.Environment.Name != envFilter {
+			continue
+		}
+		nodes = append(nodes, gql.ListApplicationsPaginatedTeamApplicationsApplicationConnectionNodesApplication{
+			Name:  app.Name,
+			State: app.State,
+			TeamEnvironment: gql.ListApplicationsPaginatedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment{
+				Environment: gql.ListApplicationsPaginatedTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment{
+					Name: app.TeamEnvironment.Environment.Name,
+				},
+			},
+		})
+	}
+
+	// Simple pagination - just return all for mock
+	return &gql.ListApplicationsPaginatedResponse{
+		Team: gql.ListApplicationsPaginatedTeam{
+			Applications: gql.ListApplicationsPaginatedTeamApplicationsApplicationConnection{
+				Nodes: nodes,
+				PageInfo: gql.ListApplicationsPaginatedTeamApplicationsApplicationConnectionPageInfo{
+					HasNextPage: false,
+					EndCursor:   "",
+					TotalCount:  len(nodes),
+				},
+			},
+		},
+	}, nil
+}
+
 // GetApplication returns a specific application (mock).
 func (c *MockClient) GetApplication(ctx context.Context, teamSlug, name, environment string) (*Application, error) {
 	apps := c.getMockApplications(teamSlug)
 
 	for _, app := range apps {
 		if app.Name == name && app.TeamEnvironment.Environment.Name == environment {
+			baseTime := time.Date(2024, 1, 15, 10, 30, 0, 0, time.UTC)
 			return &Application{
 				Name:        app.Name,
 				TeamSlug:    teamSlug,
 				Environment: app.TeamEnvironment.Environment.Name,
 				State:       app.State,
+				Image:       "europe-north1-docker.pkg.dev/nais-io/nais/images/" + app.Name,
+				ImageTag:    "2024-01-15-abc123",
+				Ingresses:   []string{"https://" + app.Name + ".nav.no"},
+				Instances: []ApplicationInstance{
+					{
+						Name:     app.Name + "-abc123-xyz",
+						Status:   gql.ApplicationInstanceStateRunning,
+						Restarts: 0,
+						Created:  baseTime.Add(-24 * time.Hour),
+						Message:  "",
+					},
+					{
+						Name:     app.Name + "-abc123-abc",
+						Status:   gql.ApplicationInstanceStateRunning,
+						Restarts: 0,
+						Created:  baseTime.Add(-24 * time.Hour),
+						Message:  "",
+					},
+				},
+				Resources: &ApplicationResources{
+					RequestsCPU:    0.2,
+					RequestsMemory: 268435456,
+					LimitsCPU:      1.0,
+					LimitsMemory:   536870912,
+					MinInstances:   2,
+					MaxInstances:   4,
+				},
+				Vulnerabilities: &VulnerabilitySummary{
+					Total:      5,
+					Critical:   0,
+					High:       2,
+					Medium:     2,
+					Low:        1,
+					Unassigned: 0,
+					RiskScore:  40,
+				},
+				Deployments: []Deployment{
+					{
+						ID:         "deploy-app-1",
+						CreatedAt:  baseTime,
+						Repository: "nais/" + app.Name,
+						Deployer:   "deploy-bot",
+						CommitSha:  "abc123def456",
+						Status:     "SUCCESS",
+					},
+				},
 			}, nil
 		}
 	}
@@ -407,10 +561,118 @@ func (c *MockClient) GetApplication(ctx context.Context, teamSlug, name, environ
 
 // GetApplicationDetails returns detailed information about a specific application (mock).
 func (c *MockClient) GetApplicationDetails(ctx context.Context, teamSlug, appName string, environments []string) (*gql.GetApplicationDetailsResponse, error) {
+	// Simple check - we only have "healthy-app" in our mock
+	if appName != "healthy-app" {
+		return &gql.GetApplicationDetailsResponse{
+			Team: gql.GetApplicationDetailsTeam{
+				Applications: gql.GetApplicationDetailsTeamApplicationsApplicationConnection{
+					Nodes: []gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication{},
+				},
+			},
+		}, nil
+	}
+
+	env := "prod"
+	if len(environments) > 0 {
+		env = environments[0]
+	}
+
+	baseTime := time.Date(2024, 1, 15, 10, 30, 0, 0, time.UTC)
+
 	return &gql.GetApplicationDetailsResponse{
 		Team: gql.GetApplicationDetailsTeam{
 			Applications: gql.GetApplicationDetailsTeamApplicationsApplicationConnection{
-				Nodes: []gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication{},
+				Nodes: []gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplication{
+					{
+						Id:    "app-" + appName,
+						Name:  appName,
+						State: gql.ApplicationStateRunning,
+						TeamEnvironment: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment{
+							Environment: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment{
+								Name: env,
+							},
+						},
+						Image: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage{
+							Name: "europe-north1-docker.pkg.dev/nais-io/nais/images/" + appName,
+							Tag:  "2024-01-15-abc123",
+							VulnerabilitySummary: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitySummary{
+								Total:      5,
+								Critical:   0,
+								High:       2,
+								Medium:     2,
+								Low:        1,
+								Unassigned: 0,
+								RiskScore:  40,
+							},
+						},
+						Resources: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResources{
+							Requests: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesRequestsWorkloadResourceQuantity{
+								Cpu:    0.2,
+								Memory: 268435456,
+							},
+							Limits: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesLimitsWorkloadResourceQuantity{
+								Cpu:    1.0,
+								Memory: 536870912,
+							},
+							Scaling: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationResourcesScalingApplicationScaling{
+								MinInstances: 2,
+								MaxInstances: 4,
+							},
+						},
+						Ingresses: []gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIngressesIngress{
+							{
+								Url: "https://" + appName + ".nav.no",
+							},
+						},
+						Instances: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnection{
+							Nodes: []gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstance{
+								{
+									Id:       "instance-1",
+									Name:     appName + "-abc123-xyz",
+									Created:  baseTime.Add(-24 * time.Hour),
+									Restarts: 0,
+									Status: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus{
+										State:   gql.ApplicationInstanceStateRunning,
+										Message: "",
+									},
+								},
+								{
+									Id:       "instance-2",
+									Name:     appName + "-abc123-abc",
+									Created:  baseTime.Add(-24 * time.Hour),
+									Restarts: 0,
+									Status: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationInstancesApplicationInstanceConnectionNodesApplicationInstanceStatus{
+										State:   gql.ApplicationInstanceStateRunning,
+										Message: "",
+									},
+								},
+							},
+						},
+						Issues: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnection{
+							Nodes: []gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationIssuesIssueConnectionNodesIssue{},
+						},
+						Deployments: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnection{
+							Nodes: []gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeployment{
+								{
+									Id:               "deploy-app-1",
+									CreatedAt:        baseTime,
+									Repository:       "nais/" + appName,
+									DeployerUsername: "deploy-bot",
+									CommitSha:        "abc123def456",
+									Statuses: gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection{
+										Nodes: []gql.GetApplicationDetailsTeamApplicationsApplicationConnectionNodesApplicationDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus{
+											{
+												State:     gql.DeploymentStatusStateSuccess,
+												Message:   "Deployment successful",
+												CreatedAt: baseTime.Add(30 * time.Second),
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 		},
 	}, nil
@@ -436,6 +698,77 @@ func (c *MockClient) ListWorkloads(ctx context.Context, teamSlug string, filter 
 				PageInfo: gql.GetTeamWorkloadsWithFilterTeamWorkloadsWorkloadConnectionPageInfo{
 					HasNextPage: false,
 					TotalCount:  0,
+				},
+			},
+		},
+	}, nil
+}
+
+// ListJobsPaginated returns a paginated list of jobs with minimal data (mock).
+func (c *MockClient) ListJobsPaginated(ctx context.Context, teamSlug string, first int, after string, orderField string, orderDir string, envFilter string) (*gql.ListJobsPaginatedResponse, error) {
+	jobs, _ := c.ListJobs(ctx, teamSlug)
+
+	var nodes []gql.ListJobsPaginatedTeamJobsJobConnectionNodesJob
+	for _, job := range jobs {
+		if envFilter != "" && job.Environment != envFilter {
+			continue
+		}
+		nodes = append(nodes, gql.ListJobsPaginatedTeamJobsJobConnectionNodesJob{
+			Name:  job.Name,
+			State: job.State,
+			TeamEnvironment: gql.ListJobsPaginatedTeamJobsJobConnectionNodesJobTeamEnvironment{
+				Environment: gql.ListJobsPaginatedTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment{
+					Name: job.Environment,
+				},
+			},
+		})
+	}
+
+	return &gql.ListJobsPaginatedResponse{
+		Team: gql.ListJobsPaginatedTeam{
+			Jobs: gql.ListJobsPaginatedTeamJobsJobConnection{
+				Nodes: nodes,
+				PageInfo: gql.ListJobsPaginatedTeamJobsJobConnectionPageInfo{
+					HasNextPage: false,
+					EndCursor:   "",
+					TotalCount:  len(nodes),
+				},
+			},
+		},
+	}, nil
+}
+
+// ListDeploymentsPaginated returns a paginated list of deployments with minimal data (mock).
+func (c *MockClient) ListDeploymentsPaginated(ctx context.Context, teamSlug string, first int, after string) (*gql.ListDeploymentsPaginatedResponse, error) {
+	baseTime := time.Date(2024, 1, 15, 10, 30, 0, 0, time.UTC)
+
+	nodes := []gql.ListDeploymentsPaginatedTeamDeploymentsDeploymentConnectionNodesDeployment{
+		{
+			Id:               "deploy-1",
+			CreatedAt:        baseTime,
+			EnvironmentName:  "prod",
+			Repository:       "nais/mock-app",
+			DeployerUsername: "deploy-bot",
+			CommitSha:        "abc123def456",
+		},
+		{
+			Id:               "deploy-2",
+			CreatedAt:        baseTime.Add(-24 * time.Hour),
+			EnvironmentName:  "dev",
+			Repository:       "nais/mock-app",
+			DeployerUsername: "developer",
+			CommitSha:        "def789abc012",
+		},
+	}
+
+	return &gql.ListDeploymentsPaginatedResponse{
+		Team: gql.ListDeploymentsPaginatedTeam{
+			Deployments: gql.ListDeploymentsPaginatedTeamDeploymentsDeploymentConnection{
+				Nodes: nodes,
+				PageInfo: gql.ListDeploymentsPaginatedTeamDeploymentsDeploymentConnectionPageInfo{
+					HasNextPage: false,
+					EndCursor:   "",
+					TotalCount:  len(nodes),
 				},
 			},
 		},
@@ -473,10 +806,127 @@ func (c *MockClient) GetJob(ctx context.Context, teamSlug, name, environment str
 
 // GetJobDetails returns detailed information about a specific job (mock).
 func (c *MockClient) GetJobDetails(ctx context.Context, teamSlug, jobName string, environments []string) (*gql.GetJobDetailsResponse, error) {
+	// Check if the job exists in our mock data
+	jobs, _ := c.ListJobs(ctx, teamSlug)
+	var foundJob *Job
+	for _, j := range jobs {
+		if j.Name == jobName {
+			if len(environments) == 0 || slices.Contains(environments, j.Environment) {
+				foundJob = &j
+				break
+			}
+		}
+	}
+
+	if foundJob == nil {
+		return &gql.GetJobDetailsResponse{
+			Team: gql.GetJobDetailsTeam{
+				Jobs: gql.GetJobDetailsTeamJobsJobConnection{
+					Nodes: []gql.GetJobDetailsTeamJobsJobConnectionNodesJob{},
+				},
+			},
+		}, nil
+	}
+
+	baseTime := time.Date(2024, 1, 15, 10, 30, 0, 0, time.UTC)
+
+	// Build schedule based on job name
+	var schedule gql.GetJobDetailsTeamJobsJobConnectionNodesJobSchedule
+	if jobName == "cron-job" {
+		schedule = gql.GetJobDetailsTeamJobsJobConnectionNodesJobSchedule{
+			Expression: "0 */6 * * *",
+			TimeZone:   "Europe/Oslo",
+		}
+	}
+
 	return &gql.GetJobDetailsResponse{
 		Team: gql.GetJobDetailsTeam{
 			Jobs: gql.GetJobDetailsTeamJobsJobConnection{
-				Nodes: []gql.GetJobDetailsTeamJobsJobConnectionNodesJob{},
+				Nodes: []gql.GetJobDetailsTeamJobsJobConnectionNodesJob{
+					{
+						Id:       "job-" + jobName,
+						Name:     jobName,
+						State:    foundJob.State,
+						Schedule: schedule,
+						TeamEnvironment: gql.GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironment{
+							Environment: gql.GetJobDetailsTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment{
+								Name: foundJob.Environment,
+							},
+						},
+						Image: gql.GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImage{
+							Name: "europe-north1-docker.pkg.dev/nais-io/nais/images/" + jobName,
+							Tag:  "2024-01-15-abc123",
+							VulnerabilitySummary: gql.GetJobDetailsTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitySummary{
+								Total:      3,
+								Critical:   0,
+								High:       1,
+								Medium:     2,
+								Low:        0,
+								Unassigned: 0,
+								RiskScore:  25,
+							},
+						},
+						Resources: gql.GetJobDetailsTeamJobsJobConnectionNodesJobResources{
+							Requests: gql.GetJobDetailsTeamJobsJobConnectionNodesJobResourcesRequestsWorkloadResourceQuantity{
+								Cpu:    0.1,
+								Memory: 268435456,
+							},
+							Limits: gql.GetJobDetailsTeamJobsJobConnectionNodesJobResourcesLimitsWorkloadResourceQuantity{
+								Cpu:    0.5,
+								Memory: 536870912,
+							},
+						},
+						Runs: gql.GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnection{
+							Nodes: []gql.GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRun{
+								{
+									Id:             "run-1",
+									Name:           jobName + "-abc123",
+									StartTime:      baseTime,
+									CompletionTime: baseTime.Add(5 * time.Minute),
+									Duration:       300,
+									Status: gql.GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus{
+										State:   gql.JobRunStateSucceeded,
+										Message: "",
+									},
+								},
+								{
+									Id:             "run-2",
+									Name:           jobName + "-def456",
+									StartTime:      baseTime.Add(-6 * time.Hour),
+									CompletionTime: baseTime.Add(-6*time.Hour + 3*time.Minute),
+									Duration:       180,
+									Status: gql.GetJobDetailsTeamJobsJobConnectionNodesJobRunsJobRunConnectionNodesJobRunStatus{
+										State:   gql.JobRunStateSucceeded,
+										Message: "",
+									},
+								},
+							},
+						},
+						Issues: gql.GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnection{
+							Nodes: []gql.GetJobDetailsTeamJobsJobConnectionNodesJobIssuesIssueConnectionNodesIssue{},
+						},
+						Deployments: gql.GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnection{
+							Nodes: []gql.GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeployment{
+								{
+									Id:               "deploy-job-1",
+									CreatedAt:        baseTime,
+									Repository:       "nais/" + jobName,
+									DeployerUsername: "deploy-bot",
+									CommitSha:        "abc123def456",
+									Statuses: gql.GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnection{
+										Nodes: []gql.GetJobDetailsTeamJobsJobConnectionNodesJobDeploymentsDeploymentConnectionNodesDeploymentStatusesDeploymentStatusConnectionNodesDeploymentStatus{
+											{
+												State:     gql.DeploymentStatusStateSuccess,
+												Message:   "Deployment successful",
+												CreatedAt: baseTime.Add(30 * time.Second),
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 		},
 	}, nil
@@ -525,21 +975,6 @@ func (c *MockClient) GetTeamIssues(ctx context.Context, slug string, filter gql.
 	}, nil
 }
 
-// GetTeamSecrets returns secrets for a team with optional filtering (mock).
-func (c *MockClient) GetTeamSecrets(ctx context.Context, slug string, filter gql.SecretFilter, first int) (*gql.GetTeamSecretsResponse, error) {
-	return &gql.GetTeamSecretsResponse{
-		Team: gql.GetTeamSecretsTeam{
-			Secrets: gql.GetTeamSecretsTeamSecretsSecretConnection{
-				Nodes: []gql.GetTeamSecretsTeamSecretsSecretConnectionNodesSecret{},
-				PageInfo: gql.GetTeamSecretsTeamSecretsSecretConnectionPageInfo{
-					HasNextPage: false,
-					TotalCount:  0,
-				},
-			},
-		},
-	}, nil
-}
-
 // GetTeamRepositories returns repositories for a team (mock).
 func (c *MockClient) GetTeamRepositories(ctx context.Context, slug string, first int) (*gql.GetTeamRepositoriesResponse, error) {
 	return &gql.GetTeamRepositoriesResponse{
@@ -576,6 +1011,109 @@ func (c *MockClient) GetTeamVulnerabilitySummary(ctx context.Context, slug strin
 	}, nil
 }
 
+// GetTeamWorkloadCosts returns cost information for all workloads in a team, grouped by environment (mock).
+func (c *MockClient) GetTeamWorkloadCosts(ctx context.Context, teamSlug string, from, to time.Time) (*gql.GetTeamWorkloadCostsResponse, error) {
+	baseDate := time.Date(2024, 1, 15, 0, 0, 0, 0, time.UTC)
+
+	return &gql.GetTeamWorkloadCostsResponse{
+		Team: gql.GetTeamWorkloadCostsTeam{
+			Environments: []gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironment{
+				{
+					Environment: gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentEnvironment{
+						Name: "prod",
+					},
+					Cost: gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCost{
+						Daily: gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriod{
+							Sum: 650.75,
+							Series: []gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries{
+								{
+									Date: baseDate,
+									Sum:  21.69,
+									Workloads: []gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSample{
+										{
+											Cost: 15.00,
+											Workload: &gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSampleWorkloadApplication{
+												Name:     "healthy-app",
+												Typename: "Application",
+											},
+										},
+										{
+											Cost: 4.19,
+											Workload: &gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSampleWorkloadJob{
+												Name:     "batch-job",
+												Typename: "Job",
+											},
+										},
+										{
+											Cost: 2.50,
+											Workload: &gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSampleWorkloadJob{
+												Name:     "cron-job",
+												Typename: "Job",
+											},
+										},
+									},
+								},
+								{
+									Date: baseDate.Add(-24 * time.Hour),
+									Sum:  20.50,
+									Workloads: []gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSample{
+										{
+											Cost: 14.50,
+											Workload: &gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSampleWorkloadApplication{
+												Name:     "healthy-app",
+												Typename: "Application",
+											},
+										},
+										{
+											Cost: 4.00,
+											Workload: &gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSampleWorkloadJob{
+												Name:     "batch-job",
+												Typename: "Job",
+											},
+										},
+										{
+											Cost: 2.00,
+											Workload: &gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSampleWorkloadJob{
+												Name:     "cron-job",
+												Typename: "Job",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					Environment: gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentEnvironment{
+						Name: "dev",
+					},
+					Cost: gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCost{
+						Daily: gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriod{
+							Sum: 50.00,
+							Series: []gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeries{
+								{
+									Date: baseDate,
+									Sum:  1.67,
+									Workloads: []gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSample{
+										{
+											Cost: 1.67,
+											Workload: &gql.GetTeamWorkloadCostsTeamEnvironmentsTeamEnvironmentCostDailyTeamEnvironmentCostPeriodSeriesWorkloadCostSeriesWorkloadsWorkloadCostSampleWorkloadApplication{
+												Name:     "healthy-app",
+												Typename: "Application",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}, nil
+}
+
 // GetTeamCost returns cost information for a team (mock).
 func (c *MockClient) GetTeamCost(ctx context.Context, slug string) (*gql.GetTeamCostResponse, error) {
 	return &gql.GetTeamCostResponse{
@@ -596,12 +1134,53 @@ func (c *MockClient) GetTeamCost(ctx context.Context, slug string) (*gql.GetTeam
 
 // Search performs a search across entities in the Nais API (mock).
 func (c *MockClient) Search(ctx context.Context, filter gql.SearchFilter, first int) (*gql.SearchResponse, error) {
+	// Return mock results based on query
+	var nodes []gql.SearchSearchSearchNodeConnectionNodesSearchNode
+
+	query := filter.Query
+	if query == "" {
+		return &gql.SearchResponse{
+			Search: gql.SearchSearchSearchNodeConnection{
+				Nodes:    nodes,
+				PageInfo: gql.SearchSearchSearchNodeConnectionPageInfo{TotalCount: 0},
+			},
+		}, nil
+	}
+
+	// Add matching mock data
+	nodes = append(nodes, &gql.SearchSearchSearchNodeConnectionNodesApplication{
+		Typename:         "Application",
+		Id:               "app-healthy-app",
+		Name:             "healthy-app",
+		ApplicationState: gql.ApplicationStateRunning,
+		Team:             gql.SearchSearchSearchNodeConnectionNodesApplicationTeam{Slug: "team-alpha"},
+		TeamEnvironment: gql.SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironment{
+			Environment: gql.SearchSearchSearchNodeConnectionNodesApplicationTeamEnvironmentEnvironment{Name: "prod"},
+		},
+	})
+
+	nodes = append(nodes, &gql.SearchSearchSearchNodeConnectionNodesJob{
+		Typename: "Job",
+		Id:       "job-batch-job",
+		Name:     "batch-job",
+		JobState: gql.JobStateRunning,
+		Team:     gql.SearchSearchSearchNodeConnectionNodesJobTeam{Slug: "team-alpha"},
+		TeamEnvironment: gql.SearchSearchSearchNodeConnectionNodesJobTeamEnvironment{
+			Environment: gql.SearchSearchSearchNodeConnectionNodesJobTeamEnvironmentEnvironment{Name: "prod"},
+		},
+	})
+
+	nodes = append(nodes, &gql.SearchSearchSearchNodeConnectionNodesTeam{
+		Typename: "Team",
+		Slug:     "team-alpha",
+	})
+
 	return &gql.SearchResponse{
 		Search: gql.SearchSearchSearchNodeConnection{
-			Nodes: []gql.SearchSearchSearchNodeConnectionNodesSearchNode{},
+			Nodes: nodes,
 			PageInfo: gql.SearchSearchSearchNodeConnectionPageInfo{
 				HasNextPage: false,
-				TotalCount:  0,
+				TotalCount:  len(nodes),
 			},
 		},
 	}, nil
@@ -734,4 +1313,471 @@ type TeamCostMonthlySummary {
   series: [TeamCostMonthlySample!]!
 }
 `, nil
+}
+
+// GetConsoleURL returns a mock console URL.
+func (c *MockClient) GetConsoleURL(ctx context.Context) (string, error) {
+	return "https://console.nav.cloud.nais.io", nil
+}
+
+// GetAppVulnerabilities returns mock vulnerability details for an application.
+func (c *MockClient) GetAppVulnerabilities(ctx context.Context, teamSlug, appName, environment string, first int, severity *gql.ImageVulnerabilitySeverity) (*gql.GetAppVulnerabilitiesResponse, error) {
+	return &gql.GetAppVulnerabilitiesResponse{
+		Team: gql.GetAppVulnerabilitiesTeam{
+			Applications: gql.GetAppVulnerabilitiesTeamApplicationsApplicationConnection{
+				Nodes: []gql.GetAppVulnerabilitiesTeamApplicationsApplicationConnectionNodesApplication{
+					{
+						Name: appName,
+						TeamEnvironment: gql.GetAppVulnerabilitiesTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironment{
+							Environment: gql.GetAppVulnerabilitiesTeamApplicationsApplicationConnectionNodesApplicationTeamEnvironmentEnvironment{
+								Name: environment,
+							},
+						},
+						Image: gql.GetAppVulnerabilitiesTeamApplicationsApplicationConnectionNodesApplicationImageContainerImage{
+							Name: "europe-north1-docker.pkg.dev/nais-io/nais/images/" + appName,
+							Tag:  "2024-01-15-abc123",
+							Vulnerabilities: gql.GetAppVulnerabilitiesTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitiesImageVulnerabilityConnection{
+								Nodes: []gql.GetAppVulnerabilitiesTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitiesImageVulnerabilityConnectionNodesImageVulnerability{
+									{
+										Id:                       "vuln-1",
+										Identifier:               "CVE-2024-1234",
+										Severity:                 gql.ImageVulnerabilitySeverityHigh,
+										Description:              "A critical vulnerability in the OpenSSL library allowing remote code execution.",
+										Package:                  "openssl",
+										VulnerabilityDetailsLink: "https://nvd.nist.gov/vuln/detail/CVE-2024-1234",
+									},
+									{
+										Id:                       "vuln-2",
+										Identifier:               "CVE-2024-5678",
+										Severity:                 gql.ImageVulnerabilitySeverityHigh,
+										Description:              "Buffer overflow in zlib compression library.",
+										Package:                  "zlib",
+										VulnerabilityDetailsLink: "https://nvd.nist.gov/vuln/detail/CVE-2024-5678",
+									},
+									{
+										Id:                       "vuln-3",
+										Identifier:               "CVE-2024-9012",
+										Severity:                 gql.ImageVulnerabilitySeverityMedium,
+										Description:              "Information disclosure vulnerability in curl.",
+										Package:                  "curl",
+										VulnerabilityDetailsLink: "https://nvd.nist.gov/vuln/detail/CVE-2024-9012",
+									},
+									{
+										Id:                       "vuln-4",
+										Identifier:               "CVE-2024-3456",
+										Severity:                 gql.ImageVulnerabilitySeverityMedium,
+										Description:              "Denial of service in libxml2 XML parser.",
+										Package:                  "libxml2",
+										VulnerabilityDetailsLink: "https://nvd.nist.gov/vuln/detail/CVE-2024-3456",
+									},
+									{
+										Id:                       "vuln-5",
+										Identifier:               "CVE-2024-7890",
+										Severity:                 gql.ImageVulnerabilitySeverityLow,
+										Description:              "Minor information leak in libc.",
+										Package:                  "glibc",
+										VulnerabilityDetailsLink: "https://nvd.nist.gov/vuln/detail/CVE-2024-7890",
+									},
+								},
+								PageInfo: gql.GetAppVulnerabilitiesTeamApplicationsApplicationConnectionNodesApplicationImageContainerImageVulnerabilitiesImageVulnerabilityConnectionPageInfo{
+									HasNextPage: false,
+									EndCursor:   "",
+									TotalCount:  5,
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}, nil
+}
+
+// GetJobVulnerabilities returns mock vulnerability details for a job.
+func (c *MockClient) GetJobVulnerabilities(ctx context.Context, teamSlug, jobName, environment string, first int, severity *gql.ImageVulnerabilitySeverity) (*gql.GetJobVulnerabilitiesResponse, error) {
+	return &gql.GetJobVulnerabilitiesResponse{
+		Team: gql.GetJobVulnerabilitiesTeam{
+			Jobs: gql.GetJobVulnerabilitiesTeamJobsJobConnection{
+				Nodes: []gql.GetJobVulnerabilitiesTeamJobsJobConnectionNodesJob{
+					{
+						Name: jobName,
+						TeamEnvironment: gql.GetJobVulnerabilitiesTeamJobsJobConnectionNodesJobTeamEnvironment{
+							Environment: gql.GetJobVulnerabilitiesTeamJobsJobConnectionNodesJobTeamEnvironmentEnvironment{
+								Name: environment,
+							},
+						},
+						Image: gql.GetJobVulnerabilitiesTeamJobsJobConnectionNodesJobImageContainerImage{
+							Name: "europe-north1-docker.pkg.dev/nais-io/nais/images/" + jobName,
+							Tag:  "2024-01-15-abc123",
+							Vulnerabilities: gql.GetJobVulnerabilitiesTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitiesImageVulnerabilityConnection{
+								Nodes: []gql.GetJobVulnerabilitiesTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitiesImageVulnerabilityConnectionNodesImageVulnerability{
+									{
+										Id:                       "vuln-j1",
+										Identifier:               "CVE-2024-1111",
+										Severity:                 gql.ImageVulnerabilitySeverityHigh,
+										Description:              "Remote code execution in job scheduler library.",
+										Package:                  "cron-utils",
+										VulnerabilityDetailsLink: "https://nvd.nist.gov/vuln/detail/CVE-2024-1111",
+									},
+									{
+										Id:                       "vuln-j2",
+										Identifier:               "CVE-2024-2222",
+										Severity:                 gql.ImageVulnerabilitySeverityMedium,
+										Description:              "Path traversal in file handling.",
+										Package:                  "path-utils",
+										VulnerabilityDetailsLink: "https://nvd.nist.gov/vuln/detail/CVE-2024-2222",
+									},
+									{
+										Id:                       "vuln-j3",
+										Identifier:               "CVE-2024-3333",
+										Severity:                 gql.ImageVulnerabilitySeverityMedium,
+										Description:              "SQL injection in database connector.",
+										Package:                  "db-connector",
+										VulnerabilityDetailsLink: "https://nvd.nist.gov/vuln/detail/CVE-2024-3333",
+									},
+								},
+								PageInfo: gql.GetJobVulnerabilitiesTeamJobsJobConnectionNodesJobImageContainerImageVulnerabilitiesImageVulnerabilityConnectionPageInfo{
+									HasNextPage: false,
+									EndCursor:   "",
+									TotalCount:  3,
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}, nil
+}
+
+// GetTeamAlerts returns mock alerts for a team.
+func (c *MockClient) GetTeamAlerts(ctx context.Context, slug string, first int, envFilter string, stateFilter []gql.AlertState) (*gql.GetTeamAlertsResponse, error) {
+	now := time.Now()
+
+	alerts := []gql.GetTeamAlertsTeamAlertsAlertConnectionNodesAlert{
+		&gql.GetTeamAlertsTeamAlertsAlertConnectionNodesPrometheusAlert{
+			Id:       "alert-1",
+			Name:     "HighErrorRate",
+			State:    gql.AlertStateFiring,
+			Query:    "sum(rate(http_requests_total{status=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m])) > 0.05",
+			Duration: 300,
+			TeamEnvironment: gql.GetTeamAlertsTeamAlertsAlertConnectionNodesAlertTeamEnvironment{
+				Environment: gql.GetTeamAlertsTeamAlertsAlertConnectionNodesAlertTeamEnvironmentEnvironment{
+					Name: "prod",
+				},
+			},
+			RuleGroup: "application-alerts",
+			Alarms: []gql.GetTeamAlertsTeamAlertsAlertConnectionNodesPrometheusAlertAlarmsPrometheusAlarm{
+				{
+					Action:      "Check application logs and recent deployments",
+					Consequence: "Users may experience errors when using the service",
+					Summary:     "Error rate is above 5% for the last 5 minutes",
+					State:       gql.AlertStateFiring,
+					Value:       0.082,
+					Since:       now.Add(-15 * time.Minute),
+				},
+			},
+		},
+		&gql.GetTeamAlertsTeamAlertsAlertConnectionNodesPrometheusAlert{
+			Id:       "alert-2",
+			Name:     "HighMemoryUsage",
+			State:    gql.AlertStatePending,
+			Query:    "container_memory_usage_bytes / container_spec_memory_limit_bytes > 0.9",
+			Duration: 600,
+			TeamEnvironment: gql.GetTeamAlertsTeamAlertsAlertConnectionNodesAlertTeamEnvironment{
+				Environment: gql.GetTeamAlertsTeamAlertsAlertConnectionNodesAlertTeamEnvironmentEnvironment{
+					Name: "prod",
+				},
+			},
+			RuleGroup: "resource-alerts",
+			Alarms:    []gql.GetTeamAlertsTeamAlertsAlertConnectionNodesPrometheusAlertAlarmsPrometheusAlarm{},
+		},
+		&gql.GetTeamAlertsTeamAlertsAlertConnectionNodesPrometheusAlert{
+			Id:       "alert-3",
+			Name:     "PodRestartLoop",
+			State:    gql.AlertStateInactive,
+			Query:    "increase(kube_pod_container_status_restarts_total[1h]) > 5",
+			Duration: 300,
+			TeamEnvironment: gql.GetTeamAlertsTeamAlertsAlertConnectionNodesAlertTeamEnvironment{
+				Environment: gql.GetTeamAlertsTeamAlertsAlertConnectionNodesAlertTeamEnvironmentEnvironment{
+					Name: "dev",
+				},
+			},
+			RuleGroup: "kubernetes-alerts",
+			Alarms:    []gql.GetTeamAlertsTeamAlertsAlertConnectionNodesPrometheusAlertAlarmsPrometheusAlarm{},
+		},
+	}
+
+	// Apply filters
+	var filteredAlerts []gql.GetTeamAlertsTeamAlertsAlertConnectionNodesAlert
+	for _, alert := range alerts {
+		// Type assert to access fields
+		pa, ok := alert.(*gql.GetTeamAlertsTeamAlertsAlertConnectionNodesPrometheusAlert)
+		if !ok {
+			continue
+		}
+
+		// Filter by environment
+		if envFilter != "" && pa.TeamEnvironment.Environment.Name != envFilter {
+			continue
+		}
+
+		// Filter by state
+		if len(stateFilter) > 0 {
+			stateMatch := false
+			for _, s := range stateFilter {
+				if pa.State == s {
+					stateMatch = true
+					break
+				}
+			}
+			if !stateMatch {
+				continue
+			}
+		}
+
+		filteredAlerts = append(filteredAlerts, alert)
+	}
+
+	// Apply limit
+	if first > 0 && len(filteredAlerts) > first {
+		filteredAlerts = filteredAlerts[:first]
+	}
+
+	return &gql.GetTeamAlertsResponse{
+		Team: gql.GetTeamAlertsTeam{
+			Alerts: gql.GetTeamAlertsTeamAlertsAlertConnection{
+				Nodes: filteredAlerts,
+				PageInfo: gql.GetTeamAlertsTeamAlertsAlertConnectionPageInfo{
+					HasNextPage: false,
+					EndCursor:   "",
+					TotalCount:  len(filteredAlerts),
+				},
+			},
+		},
+	}, nil
+}
+
+// GetTeamIssuesDetailed returns mock issues for a team.
+func (c *MockClient) GetTeamIssuesDetailed(ctx context.Context, slug string, first int, envFilter string, severityFilter *gql.Severity) (*gql.GetTeamIssuesDetailedResponse, error) {
+	issues := []gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssue{
+		&gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesNoRunningInstancesIssue{
+			Typename: "NoRunningInstancesIssue",
+			Id:       "issue-1",
+			TeamEnvironment: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssueTeamEnvironment{
+				Environment: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment{
+					Name: "prod",
+				},
+			},
+			Severity: gql.SeverityCritical,
+			Message:  "Application has no running instances",
+			Workload: &gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesNoRunningInstancesIssueWorkloadApplication{
+				Name:     "failing-app",
+				Typename: "Application",
+			},
+		},
+		&gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesVulnerableImageIssue{
+			Typename: "VulnerableImageIssue",
+			Id:       "issue-2",
+			TeamEnvironment: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssueTeamEnvironment{
+				Environment: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment{
+					Name: "prod",
+				},
+			},
+			Severity: gql.SeverityWarning,
+			Message:  "Image has 5 critical vulnerabilities",
+			Workload: &gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesVulnerableImageIssueWorkloadApplication{
+				Name:     "vulnerable-app",
+				Typename: "Application",
+			},
+			RiskScore: 85,
+			Critical:  5,
+		},
+		&gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesLastRunFailedIssue{
+			Typename: "LastRunFailedIssue",
+			Id:       "issue-3",
+			TeamEnvironment: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssueTeamEnvironment{
+				Environment: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment{
+					Name: "dev",
+				},
+			},
+			Severity: gql.SeverityWarning,
+			Message:  "Last job run failed with exit code 1",
+			Job: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesLastRunFailedIssueJob{
+				Name: "backup-job",
+			},
+		},
+		&gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesMissingSbomIssue{
+			Typename: "MissingSbomIssue",
+			Id:       "issue-4",
+			TeamEnvironment: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssueTeamEnvironment{
+				Environment: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssueTeamEnvironmentEnvironment{
+					Name: "prod",
+				},
+			},
+			Severity: gql.SeverityTodo,
+			Message:  "No SBOM found for image",
+			Workload: &gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesMissingSbomIssueWorkloadApplication{
+				Name:     "legacy-app",
+				Typename: "Application",
+			},
+		},
+	}
+
+	// Apply filters
+	var filteredIssues []gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionNodesIssue
+	for _, issue := range issues {
+		// Filter by environment
+		if envFilter != "" && issue.GetTeamEnvironment().Environment.Name != envFilter {
+			continue
+		}
+
+		// Filter by severity
+		if severityFilter != nil && issue.GetSeverity() != *severityFilter {
+			continue
+		}
+
+		filteredIssues = append(filteredIssues, issue)
+	}
+
+	// Apply limit
+	if first > 0 && len(filteredIssues) > first {
+		filteredIssues = filteredIssues[:first]
+	}
+
+	return &gql.GetTeamIssuesDetailedResponse{
+		Team: gql.GetTeamIssuesDetailedTeam{
+			Issues: gql.GetTeamIssuesDetailedTeamIssuesIssueConnection{
+				Nodes: filteredIssues,
+				PageInfo: gql.GetTeamIssuesDetailedTeamIssuesIssueConnectionPageInfo{
+					HasNextPage: false,
+					EndCursor:   "",
+					TotalCount:  len(filteredIssues),
+				},
+			},
+		},
+	}, nil
+}
+
+// GetTeamWorkloadUtilization returns mock CPU and memory utilization for all workloads.
+func (c *MockClient) GetTeamWorkloadUtilization(ctx context.Context, slug string) (*gql.GetTeamWorkloadUtilizationResponse, error) {
+	// Mock CPU utilization data
+	cpuUtilization := []gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationData{
+		{
+			Workload: &gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadApplication{
+				Typename: "Application",
+				Name:     "healthy-app",
+				TeamEnvironment: gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadTeamEnvironment{
+					Environment: gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadTeamEnvironmentEnvironment{
+						Name: "prod",
+					},
+				},
+			},
+			Requested: 0.4,  // 400m CPU requested (2 instances * 200m)
+			Used:      0.08, // 80m CPU actually used - significant waste!
+		},
+		{
+			Workload: &gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadApplication{
+				Typename: "Application",
+				Name:     "healthy-app",
+				TeamEnvironment: gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadTeamEnvironment{
+					Environment: gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadTeamEnvironmentEnvironment{
+						Name: "dev",
+					},
+				},
+			},
+			Requested: 0.2,  // 200m CPU requested
+			Used:      0.15, // 150m CPU used - reasonable utilization
+		},
+		{
+			Workload: &gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadJob{
+				Typename: "Job",
+				Name:     "batch-job",
+				TeamEnvironment: gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadTeamEnvironment{
+					Environment: gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadTeamEnvironmentEnvironment{
+						Name: "prod",
+					},
+				},
+			},
+			Requested: 0.5,  // 500m CPU requested
+			Used:      0.45, // 450m CPU used - good utilization
+		},
+		{
+			Workload: &gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadJob{
+				Typename: "Job",
+				Name:     "cron-job",
+				TeamEnvironment: gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadTeamEnvironment{
+					Environment: gql.GetTeamWorkloadUtilizationTeamCpuUtilizationWorkloadUtilizationDataWorkloadTeamEnvironmentEnvironment{
+						Name: "prod",
+					},
+				},
+			},
+			Requested: 0.25, // 250m CPU requested
+			Used:      0.02, // 20m CPU used - very wasteful!
+		},
+	}
+
+	// Mock memory utilization data (in bytes)
+	memoryUtilization := []gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationData{
+		{
+			Workload: &gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadApplication{
+				Typename: "Application",
+				Name:     "healthy-app",
+				TeamEnvironment: gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadTeamEnvironment{
+					Environment: gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadTeamEnvironmentEnvironment{
+						Name: "prod",
+					},
+				},
+			},
+			Requested: 536870912, // 512 MiB requested (2 instances * 256 MiB)
+			Used:      134217728, // 128 MiB used - 75% waste
+		},
+		{
+			Workload: &gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadApplication{
+				Typename: "Application",
+				Name:     "healthy-app",
+				TeamEnvironment: gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadTeamEnvironment{
+					Environment: gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadTeamEnvironmentEnvironment{
+						Name: "dev",
+					},
+				},
+			},
+			Requested: 268435456, // 256 MiB requested
+			Used:      201326592, // 192 MiB used - good utilization
+		},
+		{
+			Workload: &gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadJob{
+				Typename: "Job",
+				Name:     "batch-job",
+				TeamEnvironment: gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadTeamEnvironment{
+					Environment: gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadTeamEnvironmentEnvironment{
+						Name: "prod",
+					},
+				},
+			},
+			Requested: 1073741824, // 1 GiB requested
+			Used:      859832320,  // ~820 MiB used - good utilization
+		},
+		{
+			Workload: &gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadJob{
+				Typename: "Job",
+				Name:     "cron-job",
+				TeamEnvironment: gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadTeamEnvironment{
+					Environment: gql.GetTeamWorkloadUtilizationTeamMemoryUtilizationWorkloadUtilizationDataWorkloadTeamEnvironmentEnvironment{
+						Name: "prod",
+					},
+				},
+			},
+			Requested: 536870912, // 512 MiB requested
+			Used:      52428800,  // 50 MiB used - very wasteful!
+		},
+	}
+
+	return &gql.GetTeamWorkloadUtilizationResponse{
+		Team: gql.GetTeamWorkloadUtilizationTeam{
+			Slug:              slug,
+			CpuUtilization:    cpuUtilization,
+			MemoryUtilization: memoryUtilization,
+		},
+	}, nil
 }

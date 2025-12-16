@@ -4,6 +4,7 @@ package client
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"github.com/nais/cli/internal/naisapi/gql"
@@ -109,6 +110,66 @@ func TestMockClient_GetTeamMembers(t *testing.T) {
 	}
 	if members[0].User.Name != "Alice Owner" {
 		t.Errorf("expected Alice Owner, got %s", members[0].User.Name)
+	}
+}
+
+func TestMockClient_GetTeamMembersPaginated(t *testing.T) {
+	client := NewMockClient(ScenarioHealthy)
+
+	// Test first page
+	resp, err := client.GetTeamMembersPaginated(context.Background(), "team-alpha", 2, "")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if len(resp.Team.Members.Nodes) != 2 {
+		t.Errorf("expected 2 members on first page, got %d", len(resp.Team.Members.Nodes))
+	}
+
+	if resp.Team.Members.PageInfo.TotalCount != 4 {
+		t.Errorf("expected total count 4, got %d", resp.Team.Members.PageInfo.TotalCount)
+	}
+
+	if !resp.Team.Members.PageInfo.HasNextPage {
+		t.Error("expected has_next_page to be true")
+	}
+
+	// Check first member is owner
+	if resp.Team.Members.Nodes[0].Role != gql.TeamMemberRoleOwner {
+		t.Errorf("expected owner role, got %s", resp.Team.Members.Nodes[0].Role)
+	}
+
+	// Test second page using cursor
+	cursor := resp.Team.Members.PageInfo.EndCursor
+	resp, err = client.GetTeamMembersPaginated(context.Background(), "team-alpha", 2, cursor)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if len(resp.Team.Members.Nodes) != 2 {
+		t.Errorf("expected 2 members on second page, got %d", len(resp.Team.Members.Nodes))
+	}
+
+	if resp.Team.Members.PageInfo.HasNextPage {
+		t.Error("expected has_next_page to be false on last page")
+	}
+}
+
+func TestMockClient_GetTeamMembersPaginated_AllAtOnce(t *testing.T) {
+	client := NewMockClient(ScenarioHealthy)
+
+	// Request all members at once
+	resp, err := client.GetTeamMembersPaginated(context.Background(), "team-alpha", 100, "")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if len(resp.Team.Members.Nodes) != 4 {
+		t.Errorf("expected 4 members, got %d", len(resp.Team.Members.Nodes))
+	}
+
+	if resp.Team.Members.PageInfo.HasNextPage {
+		t.Error("expected has_next_page to be false when all members returned")
 	}
 }
 
@@ -371,13 +432,13 @@ func TestMockClient_GetSchema(t *testing.T) {
 	}
 
 	// Check schema contains expected types
-	if !contains(schema, "type Query") {
+	if !strings.Contains(schema, "type Query") {
 		t.Error("expected schema to contain 'type Query'")
 	}
-	if !contains(schema, "type Team") {
+	if !strings.Contains(schema, "type Team") {
 		t.Error("expected schema to contain 'type Team'")
 	}
-	if !contains(schema, "type Application") {
+	if !strings.Contains(schema, "type Application") {
 		t.Error("expected schema to contain 'type Application'")
 	}
 }
@@ -424,18 +485,4 @@ func TestMockClient_AllScenarios(t *testing.T) {
 			}
 		})
 	}
-}
-
-// contains checks if a string contains a substring
-func contains(s, substr string) bool {
-	return len(s) >= len(substr) && (s == substr || len(s) > 0 && containsHelper(s, substr))
-}
-
-func containsHelper(s, substr string) bool {
-	for i := 0; i <= len(s)-len(substr); i++ {
-		if s[i:i+len(substr)] == substr {
-			return true
-		}
-	}
-	return false
 }

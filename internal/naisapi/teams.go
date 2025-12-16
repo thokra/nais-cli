@@ -6,6 +6,37 @@ import (
 	"github.com/nais/cli/internal/naisapi/gql"
 )
 
+// GetTeamMembersPaginated returns the members of a team with pagination support.
+func GetTeamMembersPaginated(ctx context.Context, slug string, first int, after string) (*gql.GetTeamMembersPaginatedResponse, error) {
+	_ = `# @genqlient
+		query GetTeamMembersPaginated($slug: Slug!, $first: Int!, $after: Cursor) {
+			team(slug: $slug) {
+				members(first: $first, after: $after) {
+					nodes {
+						role
+						user {
+							name
+							email
+						}
+					}
+					pageInfo {
+						hasNextPage
+						endCursor
+						totalCount
+					}
+				}
+			}
+		}
+	`
+
+	client, err := GraphqlClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return gql.GetTeamMembersPaginated(ctx, client, slug, first, after)
+}
+
 // GetTeam returns a single team by slug with full details.
 func GetTeam(ctx context.Context, slug string) (*gql.GetTeamBySlugResponse, error) {
 	_ = `# @genqlient
@@ -187,22 +218,90 @@ func GetTeamIssues(ctx context.Context, slug string, filter gql.IssueFilter, fir
 	return gql.GetTeamIssues(ctx, client, slug, filter, first)
 }
 
-// GetTeamSecrets returns secrets for a team with optional filtering.
-func GetTeamSecrets(ctx context.Context, slug string, filter gql.SecretFilter, first int) (*gql.GetTeamSecretsResponse, error) {
+// GetTeamIssuesDetailed returns issues for a team with workload information.
+func GetTeamIssuesDetailed(ctx context.Context, slug string, first int, envFilter string, severityFilter *gql.Severity) (*gql.GetTeamIssuesDetailedResponse, error) {
 	_ = `# @genqlient
-		query GetTeamSecrets($slug: Slug!, $filter: SecretFilter, $first: Int!) {
+		query GetTeamIssuesDetailed($slug: Slug!, $first: Int!, $filter: IssueFilter) {
 			team(slug: $slug) {
-				secrets(filter: $filter, first: $first) {
+				issues(first: $first, filter: $filter) {
 					nodes {
+						__typename
 						id
-						name
-						lastModifiedAt
-						lastModifiedBy {
-							name
-							email
+						teamEnvironment {
+							environment {
+								name
+							}
 						}
-						environment {
-							name
+						severity
+						message
+						... on NoRunningInstancesIssue {
+							workload {
+								name
+								__typename
+							}
+						}
+						... on LastRunFailedIssue {
+							job {
+								name
+							}
+						}
+						... on FailedSynchronizationIssue {
+							workload {
+								name
+								__typename
+							}
+						}
+						... on InvalidSpecIssue {
+							workload {
+								name
+								__typename
+							}
+						}
+						... on MissingSbomIssue {
+							workload {
+								name
+								__typename
+							}
+						}
+						... on VulnerableImageIssue {
+							workload {
+								name
+								__typename
+							}
+							riskScore
+							critical
+						}
+						... on DeprecatedRegistryIssue {
+							workload {
+								name
+								__typename
+							}
+						}
+						... on DeprecatedIngressIssue {
+							application {
+								name
+								__typename
+							}
+						}
+						... on SqlInstanceStateIssue {
+							sqlInstance {
+								name
+							}
+						}
+						... on SqlInstanceVersionIssue {
+							sqlInstance {
+								name
+							}
+						}
+						... on OpenSearchIssue {
+							openSearch {
+								name
+							}
+						}
+						... on ValkeyIssue {
+							valkey {
+								name
+							}
 						}
 					}
 					pageInfo {
@@ -220,7 +319,15 @@ func GetTeamSecrets(ctx context.Context, slug string, filter gql.SecretFilter, f
 		return nil, err
 	}
 
-	return gql.GetTeamSecrets(ctx, client, slug, filter, first)
+	var filter gql.IssueFilter
+	if envFilter != "" {
+		filter.Environments = []string{envFilter}
+	}
+	if severityFilter != nil {
+		filter.Severity = *severityFilter
+	}
+
+	return gql.GetTeamIssuesDetailed(ctx, client, slug, first, filter)
 }
 
 // GetTeamRepositories returns repositories for a team.
@@ -302,4 +409,221 @@ func GetTeamCost(ctx context.Context, slug string) (*gql.GetTeamCostResponse, er
 	}
 
 	return gql.GetTeamCost(ctx, client, slug)
+}
+
+// GetAppVulnerabilities returns detailed vulnerability information for an application's image.
+func GetAppVulnerabilities(ctx context.Context, teamSlug, appName, environment string, first int, severity *gql.ImageVulnerabilitySeverity) (*gql.GetAppVulnerabilitiesResponse, error) {
+	_ = `# @genqlient
+	# @genqlient(for: "ImageVulnerabilityFilter.severity", omitempty: true)
+	query GetAppVulnerabilities(
+		$teamSlug: Slug!,
+		$appName: String!,
+		$env: [String!],
+		$first: Int!,
+		$filter: ImageVulnerabilityFilter
+	) {
+		team(slug: $teamSlug) {
+			applications(filter: { name: $appName, environments: $env }, first: 1) {
+				nodes {
+					name
+					teamEnvironment {
+						environment {
+							name
+						}
+					}
+					image {
+						name
+						tag
+						vulnerabilities(first: $first, filter: $filter) {
+							nodes {
+								id
+								identifier
+								severity
+								description
+								package
+								vulnerabilityDetailsLink
+							}
+							pageInfo {
+								hasNextPage
+								endCursor
+								totalCount
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	`
+
+	client, err := GraphqlClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	envs := []string{environment}
+	var filter gql.ImageVulnerabilityFilter
+	if severity != nil {
+		filter.Severity = *severity
+	}
+
+	return gql.GetAppVulnerabilities(ctx, client, teamSlug, appName, envs, first, filter)
+}
+
+// GetTeamAlerts returns alerts for a team with optional filtering.
+func GetTeamAlerts(ctx context.Context, slug string, first int, envFilter string, stateFilter []gql.AlertState) (*gql.GetTeamAlertsResponse, error) {
+	_ = `# @genqlient
+		query GetTeamAlerts($slug: Slug!, $first: Int!, $filter: TeamAlertsFilter) {
+			team(slug: $slug) {
+				alerts(first: $first, filter: $filter) {
+					nodes {
+						id
+						name
+						state
+						query
+						duration
+						teamEnvironment {
+							environment {
+								name
+							}
+						}
+						... on PrometheusAlert {
+							ruleGroup
+							alarms {
+								action
+								consequence
+								summary
+								state
+								value
+								since
+							}
+						}
+					}
+					pageInfo {
+						hasNextPage
+						endCursor
+						totalCount
+					}
+				}
+			}
+		}
+	`
+
+	client, err := GraphqlClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	var filter gql.TeamAlertsFilter
+	if envFilter != "" {
+		filter.Environments = []string{envFilter}
+	}
+	if len(stateFilter) > 0 {
+		filter.States = stateFilter
+	}
+
+	return gql.GetTeamAlerts(ctx, client, slug, first, filter)
+}
+
+// GetJobVulnerabilities returns detailed vulnerability information for a job's image.
+func GetJobVulnerabilities(ctx context.Context, teamSlug, jobName, environment string, first int, severity *gql.ImageVulnerabilitySeverity) (*gql.GetJobVulnerabilitiesResponse, error) {
+	_ = `# @genqlient
+	# @genqlient(for: "ImageVulnerabilityFilter.severity", omitempty: true)
+	query GetJobVulnerabilities(
+		$teamSlug: Slug!,
+		$jobName: String!,
+		$env: [String!],
+		$first: Int!,
+		$filter: ImageVulnerabilityFilter
+	) {
+		team(slug: $teamSlug) {
+			jobs(filter: { name: $jobName, environments: $env }, first: 1) {
+				nodes {
+					name
+					teamEnvironment {
+						environment {
+							name
+						}
+					}
+					image {
+						name
+						tag
+						vulnerabilities(first: $first, filter: $filter) {
+							nodes {
+								id
+								identifier
+								severity
+								description
+								package
+								vulnerabilityDetailsLink
+							}
+							pageInfo {
+								hasNextPage
+								endCursor
+								totalCount
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	`
+
+	client, err := GraphqlClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	envs := []string{environment}
+	var filter gql.ImageVulnerabilityFilter
+	if severity != nil {
+		filter.Severity = *severity
+	}
+
+	return gql.GetJobVulnerabilities(ctx, client, teamSlug, jobName, envs, first, filter)
+}
+
+// GetTeamWorkloadUtilization returns CPU and memory utilization for all workloads in a team.
+func GetTeamWorkloadUtilization(ctx context.Context, slug string) (*gql.GetTeamWorkloadUtilizationResponse, error) {
+	_ = `# @genqlient
+		query GetTeamWorkloadUtilization($slug: Slug!) {
+			team(slug: $slug) {
+				slug
+				cpuUtilization: workloadUtilization(resourceType: CPU) {
+					workload {
+						__typename
+						name
+						teamEnvironment {
+							environment {
+								name
+							}
+						}
+					}
+					requested
+					used
+				}
+				memoryUtilization: workloadUtilization(resourceType: MEMORY) {
+					workload {
+						__typename
+						name
+						teamEnvironment {
+							environment {
+								name
+							}
+						}
+					}
+					requested
+					used
+				}
+			}
+		}
+	`
+
+	client, err := GraphqlClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return gql.GetTeamWorkloadUtilization(ctx, client, slug)
 }

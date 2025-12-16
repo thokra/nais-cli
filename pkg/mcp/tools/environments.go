@@ -14,7 +14,7 @@ import (
 func registerEnvironmentTools(s *server.MCPServer, ctx *toolContext) {
 	// list_environments tool
 	listEnvironmentsTool := mcp.NewTool("list_environments",
-		mcp.WithDescription("List all available Nais environments"),
+		mcp.WithDescription("List all available Nais environments (e.g., dev, prod). Environments are clusters where applications and jobs can be deployed."),
 	)
 	s.AddTool(listEnvironmentsTool, ctx.handleListEnvironments)
 }
@@ -33,9 +33,9 @@ func (ctx *toolContext) handleListEnvironments(reqCtx context.Context, req mcp.C
 		return mcp.NewToolResultError(fmt.Sprintf("failed to list environments: %v", err)), nil
 	}
 
-	var result []map[string]interface{}
+	var result []map[string]any
 	for _, env := range resp.Environments.Nodes {
-		result = append(result, map[string]interface{}{
+		result = append(result, map[string]any{
 			"name": env.Name,
 		})
 	}

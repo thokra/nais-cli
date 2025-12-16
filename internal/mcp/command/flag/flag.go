@@ -27,5 +27,4 @@ type Serve struct {
 	Teams      []string  `name:"team" usage:"Restrict operations to specific teams. Can be repeated."`
 	RateLimit  int       `name:"rate-limit" short:"r" usage:"Maximum requests per minute (0 = unlimited)."`
 	LogFile    string    `name:"log-file" usage:"Write logs to file instead of stderr."`
-	LogLevel   string    `name:"log-level" usage:"Log level (debug, info, warn, error)."`
 }
